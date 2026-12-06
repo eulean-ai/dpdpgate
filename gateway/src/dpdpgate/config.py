@@ -8,14 +8,16 @@ Secrets never live in the config file in plaintext:
 from __future__ import annotations
 
 import hashlib
+import os
 import secrets
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
 import yaml
 from cryptography.fernet import Fernet
-from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from .inspect import Inspector
@@ -29,6 +31,9 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="DPDPGATE_", extra="ignore")
 
     config_path: Path = Path("config/gateway.yaml")
+    # Inline registry YAML, wins over config_path. For PaaS (Railway) where files are awkward.
+    # Holds only key hashes and env-var names, never secrets.
+    config_yaml: str | None = None
     extra_pack_dirs: list[Path] = Field(default_factory=list)
     master_key: SecretStr | None = None  # Fernet key; required only if any app stores a key
     audit_hmac_key: SecretStr  # keys the value hashes in audit records; required
@@ -53,8 +58,19 @@ class _Strict(BaseModel):
 class UpstreamConfig(_Strict):
     # OpenAI-compatible: base URL including /v1 (as SDKs take it). Anthropic: without /v1.
     base_url: str
-    key_mode: Literal["passthrough", "stored"] = "passthrough"
-    key_enc: str | None = None  # Fernet token when key_mode == stored
+    # passthrough: client sends its provider key; stored: Fernet-encrypted in key_enc;
+    # env: read from the env var named in key_env (PaaS secret store, e.g. Railway variables)
+    key_mode: Literal["passthrough", "stored", "env"] = "passthrough"
+    key_enc: str | None = None
+    key_env: str | None = Field(default=None, pattern=r"^[A-Z][A-Z0-9_]*$")
+
+    @model_validator(mode="after")
+    def _mode_fields(self) -> UpstreamConfig:
+        if self.key_mode == "stored" and not self.key_enc:
+            raise ValueError("key_mode stored needs key_enc")
+        if self.key_mode == "env" and not self.key_env:
+            raise ValueError("key_mode env needs key_env")
+        return self
 
     @field_validator("base_url")
     @classmethod
@@ -94,9 +110,15 @@ class AppRuntime:
 
 class Registry:
     def __init__(
-        self, cfg: GatewayConfig, packs: dict[str, RulePack], master_key: SecretStr | None
+        self,
+        cfg: GatewayConfig,
+        packs: dict[str, RulePack],
+        master_key: SecretStr | None,
+        env: Mapping[str, str] | None = None,
     ) -> None:
         self.packs = packs
+        env = os.environ if env is None else env
+        self._env_keys: dict[str, str] = {}
         self._fernet = Fernet(master_key.get_secret_value().encode()) if master_key else None
         self._by_hash: dict[str, AppRuntime] = {}
         for app in cfg.apps:
@@ -109,6 +131,12 @@ class Registry:
                             f"app {app.id}/{kind}: stored key needs key_enc + master_key"
                         )
                     self._fernet.decrypt(up.key_enc.encode())  # fail fast on bad token
+                elif up.key_mode == "env":
+                    assert up.key_env is not None
+                    val = env.get(up.key_env, "").strip()
+                    if not val:  # fail fast: a missing key must not surface as upstream 401s
+                        raise ValueError(f"app {app.id}/{kind}: env var {up.key_env} is not set")
+                    self._env_keys[up.key_env] = val
             compiled = compile_policy(app.policy, packs)
             self._by_hash[app.key_sha256] = AppRuntime(app, compiled, Inspector(compiled))
 
@@ -116,12 +144,16 @@ class Registry:
         return self._by_hash.get(hash_key(gateway_key))
 
     def upstream_key(self, up: UpstreamConfig) -> str:
+        if up.key_mode == "env":
+            assert up.key_env is not None
+            return self._env_keys[up.key_env]
         assert self._fernet is not None and up.key_enc is not None
         return self._fernet.decrypt(up.key_enc.encode()).decode()
 
     @classmethod
     def from_settings(cls, s: Settings) -> Registry:
-        raw = yaml.safe_load(s.config_path.read_text(encoding="utf-8"))
+        text = s.config_yaml or s.config_path.read_text(encoding="utf-8")
+        raw = yaml.safe_load(text)
         return cls(
             GatewayConfig.model_validate(raw), load_builtin_packs(s.extra_pack_dirs), s.master_key
         )

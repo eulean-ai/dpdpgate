@@ -2,6 +2,8 @@
 # Secrets are never stored here in plaintext:
 #   key_sha256  sha256 of the gateway key           -> `dpdpgate new-key`
 #   key_enc     provider key, Fernet-encrypted      -> `dpdpgate encrypt-key` (needs DPDPGATE_MASTER_KEY)
+#   key_env     name of an env var holding the provider key (PaaS secret stores, e.g. Railway)
+# On a PaaS, put this whole file in the DPDPGATE_CONFIG_YAML variable instead of mounting it.
 apps:
   - id: support-bot
     tenant: acme-bank
@@ -14,8 +16,8 @@ apps:
         key_mode: passthrough    # client sends its own provider key; we forward it
       anthropic:
         base_url: https://api.anthropic.com
-        key_mode: stored
-        key_enc: "gAAAA...replace"
+        key_mode: env
+        key_env: ANTHROPIC_API_KEY   # or: key_mode: stored + key_enc: "gAAAA..."
     policy:
       packs: [dpdp, secrets]
       inspect_response: true
