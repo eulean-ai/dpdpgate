@@ -1,0 +1,39 @@
+# Self-host (in-VPC). Gateway only in M1; Postgres + web UI join in M2/M3.
+#   cp gateway/.env.example deploy/.env  and fill it in
+#   put your registry at deploy/config/gateway.yaml (see gateway/config/gateway.example.yaml)
+#   docker compose -f deploy/docker-compose.yml up -d
+# Demo mode with the mock LLM (no provider key needed):
+#   docker compose -f deploy/docker-compose.yml --profile demo up
+services:
+  gateway:
+    build: ../gateway
+    image: dpdpgate/gateway:local
+    env_file: .env
+    environment:
+      DPDPGATE_CONFIG_PATH: /etc/dpdpgate/gateway.yaml
+      DPDPGATE_AUDIT_LOG_PATH: /var/log/dpdpgate/audit.jsonl
+      WORKERS: "2"
+    volumes:
+      - ./config:/etc/dpdpgate:ro
+      - audit:/var/log/dpdpgate
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  mock-llm:
+    profiles: [demo]
+    build:
+      context: ../gateway
+      dockerfile: tools/Dockerfile.mock
+    environment:
+      MOCK_CHUNK: "4"
+      MOCK_DELAY_MS: "15"
+    read_only: true
+    cap_drop: [ALL]
+
+volumes:
+  audit:

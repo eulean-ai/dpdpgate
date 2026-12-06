@@ -6,3 +6,12 @@ node_modules/
 dist/
 *.pem
 *.key
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.jsonl
+gateway/config/*.yaml
+!gateway/config/gateway.example.yaml
+deploy/config/
+deploy/.env

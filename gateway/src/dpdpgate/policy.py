@@ -1,0 +1,150 @@
+"""Rule packs and per-app policy.
+
+Pack = data (YAML): which detector, which legal category, default action/threshold, why.
+Policy = per app: which packs, plus per-rule overrides. compile_policy() turns both into
+a lookup the inspector uses per request.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import StrEnum
+from importlib import resources
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field
+
+from .detect import all_detectors, get_detector
+
+
+class Action(StrEnum):
+    ALLOW = "allow"
+    FLAG = "flag"
+    TOKENISE = "tokenise"
+    REDACT = "redact"
+    BLOCK = "block"
+
+    @property
+    def severity(self) -> int:
+        return _SEVERITY[self]
+
+
+_SEVERITY = {
+    Action.ALLOW: 0,
+    Action.FLAG: 1,
+    Action.TOKENISE: 2,
+    Action.REDACT: 3,
+    Action.BLOCK: 4,
+}
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Rule(_Strict):
+    id: str
+    detector: str
+    category: str
+    action: Action
+    min_confidence: float = Field(ge=0, le=1)
+    reason: str
+    reference: str = ""
+
+
+class RulePack(_Strict):
+    id: str
+    name: str
+    version: str
+    description: str = ""
+    rules: list[Rule]
+
+
+class RuleOverride(_Strict):
+    action: Action | None = None
+    min_confidence: float | None = Field(default=None, ge=0, le=1)
+    enabled: bool = True
+
+
+class Policy(_Strict):
+    packs: list[str]
+    overrides: dict[str, RuleOverride] = Field(default_factory=dict)
+    # Response inspection (v1): record personal data the model generated. Never blocks.
+    inspect_response: bool = True
+
+
+@dataclass(frozen=True, slots=True)
+class EffectiveRule:
+    rule_id: str
+    pack_id: str
+    detector: str
+    label: str
+    category: str
+    action: Action
+    min_confidence: float
+    reason: str
+    reference: str
+
+
+@dataclass(frozen=True, slots=True)
+class CompiledPolicy:
+    by_detector: dict[str, tuple[EffectiveRule, ...]]
+
+    @property
+    def detector_ids(self) -> tuple[str, ...]:
+        return tuple(self.by_detector)
+
+
+def load_pack_file(path: Path) -> RulePack:
+    pack = RulePack.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    known = all_detectors()
+    for r in pack.rules:
+        if r.detector not in known:
+            raise ValueError(f"pack {pack.id}: rule {r.id} uses unknown detector {r.detector}")
+    return pack
+
+
+def load_builtin_packs(extra_dirs: list[Path] | None = None) -> dict[str, RulePack]:
+    packs: dict[str, RulePack] = {}
+    dirs: list[Path] = [Path(str(resources.files("dpdpgate") / "packs"))]
+    dirs += extra_dirs or []
+    for d in dirs:
+        for f in sorted(d.glob("*.yaml")):
+            pack = load_pack_file(f)
+            if pack.id in packs:
+                raise ValueError(f"duplicate pack id {pack.id}")
+            packs[pack.id] = pack
+    return packs
+
+
+def compile_policy(policy: Policy, packs: dict[str, RulePack]) -> CompiledPolicy:
+    missing = [p for p in policy.packs if p not in packs]
+    if missing:
+        raise ValueError(f"unknown packs: {missing}")
+    rule_ids = {r.id for p in policy.packs for r in packs[p].rules}
+    unknown = set(policy.overrides) - rule_ids
+    if unknown:
+        raise ValueError(f"overrides for rules not in selected packs: {sorted(unknown)}")
+
+    by_det: dict[str, list[EffectiveRule]] = {}
+    for pid in policy.packs:
+        for r in packs[pid].rules:
+            ov = policy.overrides.get(r.id)
+            if ov is not None and not ov.enabled:
+                continue
+            eff = EffectiveRule(
+                rule_id=r.id,
+                pack_id=pid,
+                detector=r.detector,
+                label=get_detector(r.detector).label,
+                category=r.category,
+                action=ov.action if ov and ov.action else r.action,
+                min_confidence=(
+                    ov.min_confidence if ov and ov.min_confidence is not None else r.min_confidence
+                ),
+                reason=r.reason,
+                reference=r.reference,
+            )
+            by_det.setdefault(r.detector, []).append(eff)
+    return CompiledPolicy({k: tuple(v) for k, v in by_det.items()})
