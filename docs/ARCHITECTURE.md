@@ -122,7 +122,17 @@ after the switch, one worker holds 1000 req/s at +0.3 ms p95. httpx remains a de
 | **M5 demo + hardening** | Railway demo, provider matrix (Azure OpenAI deployments, Gemini OpenAI endpoint, Bedrock SigV4, vLLM, Ollama), self-host guide, threat model, load test on a Linux host | demo URL live; every provider in the matrix tested |
 | later | MCP + A2A inspection, agent discovery, human Y/N approvals, LLM judge, GDPR/HIPAA packs | - |
 
-## 9. Known limits in M1
+## 9. Licensing and business model
+
+Open core (decided 2026-12-07). Apache-2.0 core: gateway, all detectors including M4 ML
+(names, addresses, injection), all packs, tokenise/redact/block, JSONL audit, CSV export,
+single-tenant UI, Docker/Helm. `ee/` (source visible, license key): multi-tenant admin,
+SSO/SAML/SCIM, RBAC, tamper-evident signed audit, DPO evidence PDF, retention, alerting,
+cross-app dashboards. Rule: developer needs -> free; CISO/DPO/auditor needs -> paid.
+Core never imports `ee/`. Revenue: hosted cloud (India region), managed deployment in the
+customer's cloud (BYOC), enterprise license + support SLA. Contributions under DCO.
+
+## 10. Known limits in M1
 
 - Response inspection flags only (never rewrites or blocks model output).
 - Images/files in prompts pass through uninspected (no OCR).

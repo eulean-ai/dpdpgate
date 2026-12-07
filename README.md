@@ -52,3 +52,11 @@ DPDPGATE_AUDIT_HMAC_KEY=... DPDPGATE_CONFIG_PATH=config/gateway.yaml uv run dpdp
 Railway demo infra in `.railway/railway.ts` (`npm ci && railway config plan`).
 
 Only synthetic personal data is used anywhere in this repo (`dpdpgate.fakes`).
+
+## License
+
+Open core. Everything is [Apache-2.0](LICENSE) (including all detectors, ML ones too, and
+all rule packs) except `ee/` directories, which hold enterprise features (SSO, RBAC,
+signed audit, DPO evidence reports) under [ee/LICENSE](ee/LICENSE).
+Eulean AI offers a hosted cloud, managed deployment in your network, and support.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
