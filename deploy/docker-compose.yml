@@ -1,13 +1,14 @@
-# Self-host (in-VPC). Gateway only in M1; Postgres + web UI join in M2/M3.
+# Self-host (in your network). Guide: docs/DEPLOY.md
 #   cp gateway/.env.example deploy/.env  and fill it in
-#   put your registry at deploy/config/gateway.yaml (see gateway/config/gateway.example.yaml)
+#   put your config at deploy/config/gateway.yaml (see gateway/config/gateway.example.yaml)
 #   docker compose -f deploy/docker-compose.yml up -d
+# Pin a release: DPDPGATE_IMAGE=ghcr.io/eulean-ai/dpdpgate:0.1.0 (or :0.1.0-ner for names).
+# Build from source instead: docker build -t dpdpgate:local gateway && DPDPGATE_IMAGE=dpdpgate:local
 # Demo mode with the mock LLM (no provider key needed):
 #   docker compose -f deploy/docker-compose.yml --profile demo up
 services:
   gateway:
-    build: ../gateway
-    image: dpdpgate/gateway:local
+    image: ${DPDPGATE_IMAGE:-ghcr.io/eulean-ai/dpdpgate:latest}
     env_file: .env
     environment:
       DPDPGATE_CONFIG_PATH: /etc/dpdpgate/gateway.yaml

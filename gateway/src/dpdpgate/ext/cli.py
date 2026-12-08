@@ -175,11 +175,23 @@ def cmd_list(a: argparse.Namespace) -> int:
         return 1
     dets = [{"id": k, "label": v.label} for k, v in sorted(cat.detectors.items())]
     packs = [
-        {"id": p.id, "version": p.version, "rules": [r.id for r in p.rules]}
+        {
+            "id": p.id,
+            "version": p.version,
+            "rules": [
+                {"id": r.id, "detector": r.detector, "action": r.action.value} for r in p.rules
+            ],
+        }
         for p in cat.packs.values()
     ]
-    text = "detectors:\n" + "\n".join(f"  {d['id']:<28} [{d['label']}]" for d in dets)
-    text += "\npacks:\n" + "\n".join(f"  {p['id']} {p['version']}" for p in packs)
+    lines = ["Packs and their rules (use rule ids in policy overrides):"]
+    for p in packs:
+        lines.append(f"  {p['id']} {p['version']}")
+        w = max((len(r["id"]) for r in p["rules"]), default=0)
+        lines += [f"    {r['id']:<{w}}  {r['action']:<9} {r['detector']}" for r in p["rules"]]
+    lines.append("Detectors:")
+    lines += [f"  {d['id']:<28} [{d['label']}]" for d in dets]
+    text = "\n".join(lines)
     _out({"detectors": dets, "packs": packs}, a.json, text)
     return 0
 

@@ -46,7 +46,7 @@ Provider key modes:
 | `env` | in an env var of the gateway (PaaS secret store) | `api_key="dpg_..."` only |
 | `stored` | in the config, encrypted with `DPDPGATE_MASTER_KEY` (`dpdpgate encrypt-key`) | `api_key="dpg_..."` only |
 
-Rule ids for overrides: `dpdpgate ext list`. Full example: `gateway/config/gateway.example.yaml`.
+Rule ids for overrides (and each rule's default action): `dpdpgate ext list`. Full example: `gateway/config/gateway.example.yaml`.
 
 ## 3. Run it
 
@@ -60,7 +60,8 @@ The compose file runs the container read-only, non-root, with all capabilities d
 binds to 127.0.0.1: put your own TLS proxy or load balancer in front. Health: `GET /healthz`.
 
 Images: `ghcr.io/eulean-ai/dpdpgate:<version>` (core) and `:<version>-ner` (with the name
-model). Pin a version or digest in production; `:main` follows the main branch.
+model), for amd64 and arm64. Pin a version in production with `DPDPGATE_IMAGE` (see the top of
+the compose file); `:main` follows the main branch.
 
 ## Settings
 
