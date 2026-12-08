@@ -3,7 +3,7 @@
 DPDP Gate sits in the path of personal data, so we treat security reports as top priority.
 
 ## Reporting
-Report privately via GitHub: Security tab -> "Report a vulnerability".
+Report privately to security@euleanai.com, or via GitHub: Security tab -> "Report a vulnerability".
 Do not open public issues, and never include real personal data in a report.
 
 We aim to acknowledge within 2 business days and to ship a fix or mitigation for
