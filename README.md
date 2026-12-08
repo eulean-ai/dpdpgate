@@ -4,7 +4,7 @@
   <b>Use any LLM without handing it your customers' Aadhaar numbers.</b><br>
   Open source AI gateway that swaps Indian personal data for placeholders before prompts reach
   OpenAI, Anthropic or any compatible model, and restores the real values in the answer.
-  An open source alternative to commercial AI privacy vaults such as Protecto, Skyflow and Private AI.
+  An open source alternative to Protecto, and an India-ready alternative to LiteLLM + Presidio guardrails.
   <br><br>
   <a href="https://euleanai.com">Website</a> ·
   <a href="docs/ARCHITECTURE.md">Docs</a> ·
