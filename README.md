@@ -35,10 +35,25 @@ Your user gets the model's answer with the real values back, streamed or not. AP
 credentials in a prompt stop the request instead. Every decision goes to an audit log that never
 contains the personal data itself. You keep your own model provider and your own API key.
 
-Why it matters: under India's DPDP Act 2023, the company that sends customer data to a model
-provider is responsible for protecting it, and failing to take reasonable security safeguards
-can cost up to ₹250 crore (section 8(5) and the Schedule). DPDP Gate is one such safeguard, not
-compliance by itself: see [what it does not cover](#what-it-does-not-cover).
+## Why it matters: the DPDP Act
+
+India's [Digital Personal Data Protection Act, 2023](https://egazette.gov.in/WriteReadData/2023/248045.pdf)
+covers every company that handles personal data of people in India, of any size. Its
+[Rules](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf)
+were notified in November 2025, and most duties apply from around May 2027. For AI this means:
+
+- **Sending data to a model provider does not move the responsibility.** Your company stays
+  accountable for what the provider does with it (section 8(1)).
+- **Use only the data the purpose needs**, and protect it with reasonable security safeguards
+  (sections 4 to 8).
+- **Breaches must be reported** to the Data Protection Board and to every affected person
+  (section 8(6)).
+- **Penalties go up to ₹250 crore** per breach for failing to take security safeguards, and up
+  to ₹200 crore for not reporting a breach (the Schedule).
+
+DPDP Gate is one such safeguard: the model never sees the identifiers, and the audit log is your
+evidence. It is not compliance by itself. Plain-language guide, with the official texts:
+[docs/DPDP.md](docs/DPDP.md). Also see [what it does not cover](#what-it-does-not-cover).
 
 ## Try it in two minutes
 
