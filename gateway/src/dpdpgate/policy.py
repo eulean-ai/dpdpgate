@@ -99,9 +99,9 @@ class CompiledPolicy:
         return tuple(self.by_detector)
 
 
-def load_pack_file(path: Path) -> RulePack:
+def load_pack_file(path: Path, known: Mapping[str, Detector] | None = None) -> RulePack:
     pack = RulePack.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
-    known = all_detectors()
+    known = all_detectors() if known is None else known
     for r in pack.rules:
         if r.detector not in known:
             raise ValueError(f"pack {pack.id}: rule {r.id} uses unknown detector {r.detector}")
@@ -125,10 +125,18 @@ class _Catalog(Protocol):
     def packs(self) -> Mapping[str, RulePack]: ...
 
 
+NAMES_PACK_HINT = (
+    "pack 'names' needs the name model: run `dpdpgate models fetch --dir DIR` "
+    "(install with the ner extra) and set DPDPGATE_NER_MODEL_DIR=DIR"
+)
+
+
 def compile_policy(policy: Policy, catalog: _Catalog) -> CompiledPolicy:
     packs = catalog.packs
     missing = [p for p in policy.packs if p not in packs]
     if missing:
+        if "names" in missing:
+            raise ValueError(NAMES_PACK_HINT)
         raise ValueError(f"unknown packs: {missing}")
     rule_ids = {r.id for p in policy.packs for r in packs[p].rules}
     unknown = set(policy.overrides) - rule_ids

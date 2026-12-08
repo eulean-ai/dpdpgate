@@ -23,6 +23,11 @@ class Span:
     value: str = field(repr=False)
 
 
+class DetectionRefused(Exception):
+    """A detector cannot inspect this text within its limits. The request is refused, never
+    passed through unchecked."""
+
+
 class Detector(Protocol):
     id: str
     label: str  # placeholder label, e.g. AADHAAR -> [AADHAAR_1]

@@ -1,0 +1,14 @@
+id: names
+name: Person names
+version: "1"
+description: >-
+  Names of people, found by a local ML model (no data leaves the gateway). Requires the name
+  model: dpdpgate models fetch, then DPDPGATE_NER_MODEL_DIR.
+rules:
+  - id: names.person
+    detector: ner.person
+    category: personal data (name)
+    action: tokenise
+    min_confidence: 0.4
+    reason: A name identifies a person (DPDP Act 2023, s. 2(t)); the model can still refer to them by placeholder.
+    reference: DPDP Act 2023 s. 2(t)

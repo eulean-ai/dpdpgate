@@ -128,5 +128,6 @@ Paid: signed extensions, central fleet management, per-department extension roll
 
 Today detectors are Python classes registered in `detect/`; packs are YAML. Step 1: validator
 library + YAML detector loader. Step 2: re-express simple Indian detectors as YAML in an `in-core`
-extension (Aadhaar keeps its Python for digit-run guards). Step 3: names NER ships as the first
-code extension (`in-names`), optional install (`dpdpgate[ner]`).
+extension (Aadhaar keeps its Python for digit-run guards). Step 3 (done, as a built-in optional
+detector rather than an extension until Python plugins land): names NER, `dpdpgate[ner]`, pack
+`names`; see [NAMES.md](NAMES.md).

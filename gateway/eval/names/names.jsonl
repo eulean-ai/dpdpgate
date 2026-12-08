@@ -1,0 +1,1246 @@
+{"text": "bhai Mary Thomas ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mrs. Vikas Sharma was treated for dengue and is stable.", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Dr. Mary, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Amarjit Singh.", "spans": [{"start": 43, "end": 56, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Kumari Anita's salary was not credited?", "spans": [{"start": 25, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Chirag Deshmukh: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Ms. Murugan's salary was not credited?", "spans": [{"start": 22, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. Amarjit Sandhu was treated for dengue and is stable.", "spans": [{"start": 24, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. Sheela Thomas says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. T. Kulkarni prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Sneha Desai, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Kumari Navjot: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 28, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Lalchhanhima Singsit ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Kumari Zoya Siddiqui: strong in SQL, weak in system design.", "spans": [{"start": 30, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Kumari Lalremruata says the branch refused to accept the cheque deposit.", "spans": [{"start": 17, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Kavita Saxena says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Ms. Reena D'Souza prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Swathi Iyer prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Ramesh Subramanian has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Suresh Nair says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Sneha Mehta.", "spans": [{"start": 48, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from J. Sandhu: pension not credited for three months.", "spans": [{"start": 15, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Karthik R. Nair called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mrs. arif siddiqui: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Shri Francis D'Souza; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Dr. V. Srivastava says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Ayesha Khan about the overdue EMI.", "spans": [{"start": 34, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Amarjit Singh's salary was not credited?", "spans": [{"start": 18, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mr. George, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mrs. Bijoy, Shri Thangjam M. Singsit and the vendor team.", "spans": [{"start": 32, "end": 37, "label": "PERSON"}, {"start": 44, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Shri Murugan Menon from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nKavita Verma\nRelationship Manager", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. Zoya Pathan from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Smt. Shabnam Pathan: pension not credited for three months.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. Anita Fernandes has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Shri Mohammed Pathan, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Shri R. Shah from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Ayesha prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mr. S. Siddiqui says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Ayesha Pathan called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Dr. Debashish Sen was treated for dengue and is stable.", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mary Rodrigues ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Arun about the overdue EMI.", "spans": [{"start": 34, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Pema Lepcha, Smt. Divya and the vendor team.", "spans": [{"start": 34, "end": 45, "label": "PERSON"}, {"start": 52, "end": 57, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Dr. Rituparna Chatterjee for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mr. Rutuja Shah from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. Joseph Rodrigues from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nShri Thomas Thomas\nRelationship Manager", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Pooja Saxena for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Divya called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. Lalremruata Sangma; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. Ananya A. Saikia; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Amarjit Sandhu: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Shri Thangjam Meitei from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. Debashish Sen, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Dr. Lalchhanhima R. Lepcha was treated for dengue and is stable.", "spans": [{"start": 23, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mr. Tejas Shah, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Ms. anitha reddy for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri anitha nair (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Anita Pereira.", "spans": [{"start": 48, "end": 61, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Arif ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 9, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty George Thomas prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient ananya banerjee, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Ms. Pooja Mishra from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Dr. Chirag Pawar for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Shri Mohammed's salary was not credited?", "spans": [{"start": 23, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. Gurpreet S. Kaur about the overdue EMI.", "spans": [{"start": 38, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Ananya, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mrs. George Thomas called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Debashish Ghosh for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Subhajit Saikia; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Thangjam Bhutia has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSiddharth\nRelationship Manager", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mr. B. Singsit: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Shri george rodrigues.", "spans": [{"start": 48, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. I. Qureshi has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSuresh\nRelationship Manager", "spans": [{"start": 20, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Navjot Dhillon about the overdue EMI.", "spans": [{"start": 34, "end": 48, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mr. Tejas, Ms. Pema and the vendor team.", "spans": [{"start": 31, "end": 36, "label": "PERSON"}, {"start": 42, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mrs. Subhajit: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nAmit Srivastava\nRelationship Manager", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. S. Banerjee from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Lakshmi Subramanian from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Ms. Aditi Pawar called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Kumari Sheela Fernandes for cashless hospitalisation at the network hospital.", "spans": [{"start": 22, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Kumari Bhavani: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 28, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Arjun Agarwal for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Sunita, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri Meenakshi Agarwal (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. Amit Tiwari says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Baljit Dhillon: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Rituparna Das, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Shri George prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mr. Kuldeep Dhillon, Ms. Lakshmi and the vendor team.", "spans": [{"start": 31, "end": 46, "label": "PERSON"}, {"start": 52, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Subhajit Saikia from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Shri Lalremruata Sangma: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 44, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Gurpreet Dhillon has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty bijoy lepcha prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Simranjeet has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 10, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSneha Kulkarni\nRelationship Manager", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Shri Joseph says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Dr. Hardik Shah prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mrs. Gurpreet Grewal (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Jaspreet Singh ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Ms. Faizan: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Sameer Pathan's salary was not credited?", "spans": [{"start": 18, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Ms. Gurminder; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Ms. Anita Pereira: pension not credited for three months.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Anita Rodrigues.", "spans": [{"start": 43, "end": 58, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Thomas Rodrigues, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Shri Meenakshi Gupta: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri George Pereira about the overdue EMI.", "spans": [{"start": 39, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Dr. Biswajit N. Sen from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to B. Sandhu about the overdue EMI.", "spans": [{"start": 34, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Rinchen Lepcha prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Venkatesh Krishnan: pension not credited for three months.", "spans": [{"start": 15, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mrs. Gauri Patil: pension not credited for three months.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Dr. Anita Mathew.", "spans": [{"start": 47, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Arjun Yadav from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Rituparna for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri joseph fernandes (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. bijoy singsit; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Dr. thangjam singsit, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Divya Naidu: pension not credited for three months.", "spans": [{"start": 15, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Smt. Rohit, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why omkar pawar's salary was not credited?", "spans": [{"start": 18, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Simranjeet.", "spans": [{"start": 43, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Ms. Soumitra Chatterjee (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Ms. Pema A. Meitei: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. Soumitra Sen says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. R. Verma: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mr. Anita Mathew from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. Francis Fernandes; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Ms. J. Dhillon called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. P. Singsit has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Shri Swathi Subramanian, Lakshmi Pillai and the vendor team.", "spans": [{"start": 32, "end": 50, "label": "PERSON"}, {"start": 52, "end": 66, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Lakshmi Nair called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri Ayesha Shaikh (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mr. Arun Iyer ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. nazia shaikh: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Kuldeep N. Sidhu was treated for dengue and is stable.", "spans": [{"start": 19, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mr. George Mathew: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient R. Hmar, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Mrs. Nazia Khan has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mr. Joseph.", "spans": [{"start": 47, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient A. Shah, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMs. shabnam khan\nRelationship Manager", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Rutuja R. Deshmukh from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Bijoy Hmar: pension not credited for three months.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Dr. Bijoy from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Ms. Prakash Krishnan called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Navjot Gill prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Baljit Grewal: pension not credited for three months.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. gurminder kaur about the overdue EMI.", "spans": [{"start": 38, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Sheela Fernandes has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Anita Rodrigues: pension not credited for three months.", "spans": [{"start": 15, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Rutuja S. Patel: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Ms. Debashish Das from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Rutuja Kulkarni: pension not credited for three months.", "spans": [{"start": 15, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Anita R. Thomas ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from lalremruata singsit: pension not credited for three months.", "spans": [{"start": 15, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mr. Lalremruata Bhutia says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from A. Agarwal: pension not credited for three months.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mrs. Suresh Iyer, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Kumari Z. Ansari was treated for dengue and is stable.", "spans": [{"start": 26, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by soumitra das for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mrs. Thomas Thomas called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Tanushree: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Francis says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Navjot Dhillon: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Ms. Siddharth Patel.", "spans": [{"start": 47, "end": 62, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Reena Rodrigues's salary was not credited?", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. J. Mathew has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. Navjot Grewal about the overdue EMI.", "spans": [{"start": 38, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Srinivas prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Imran Shaikh, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMs. Venkatesh Reddy\nRelationship Manager", "spans": [{"start": 24, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri Soumitra M. Mahapatra (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Kumari Thomas; address proof uploaded but photo is blurry.", "spans": [{"start": 23, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Kumari Anita Mathew: pension not credited for three months.", "spans": [{"start": 22, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Kumari Biswajit about the overdue EMI.", "spans": [{"start": 41, "end": 49, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mrs. Jaspreet (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Shabnam: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Ms. Anita D. Mathew: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nShri L. Sangma\nRelationship Manager", "spans": [{"start": 25, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Shri Sayantani Mahapatra says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri Thomas about the overdue EMI.", "spans": [{"start": 39, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mrs. Simranjeet Singh.", "spans": [{"start": 48, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Kuldeep Kaur; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Thomas D'Souza; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari B. Dhillon, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mr. Amarjit Dhillon about the overdue EMI.", "spans": [{"start": 38, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. Komal Joshi about the overdue EMI.", "spans": [{"start": 39, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. P. Sangma from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mr. Fatima Shaikh, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Hardik Joshi (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Sunita Srivastava from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Smt. Simranjeet S. Sidhu: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Dr. Zoya Ansari from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Shri S. Ghosh, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. Rutuja Shah, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Sayantani called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Imran Qureshi.", "spans": [{"start": 48, "end": 61, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Kumari Rahul: pension not credited for three months.", "spans": [{"start": 22, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMs. Simranjeet Sandhu\nRelationship Manager", "spans": [{"start": 24, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Kumari Gauri Shah.", "spans": [{"start": 50, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Shri Anitha, Shri Manjeet and the vendor team.", "spans": [{"start": 32, "end": 38, "label": "PERSON"}, {"start": 45, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Ms. Meenakshi (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Rinchen Meitei, Shri S. Chatterjee and the vendor team.", "spans": [{"start": 34, "end": 48, "label": "PERSON"}, {"start": 55, "end": 68, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Anjali Gupta; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Vikas Gupta; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mr. Thomas Thomas.", "spans": [{"start": 47, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Komal Pawar: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Dr. Sheela D'Souza called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty subhajit das prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Sameer Mirza; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Ms. George Pereira; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "A. Agarwal has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 10, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. Moumita Das about the overdue EMI.", "spans": [{"start": 39, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Smt. Rinchen Meitei (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer anita thomas called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mr. Mary Thomas: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Neha about the overdue EMI.", "spans": [{"start": 34, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. Karthik Iyer about the overdue EMI.", "spans": [{"start": 39, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Harpreet Grewal for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Smt. Navjot Kaur has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mr. Soumitra: pension not credited for three months.", "spans": [{"start": 19, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Shri Jaspreet: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Reena K. Pereira ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. Shabnam Siddiqui; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. Rahul Chauhan says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mohammed Siddiqui, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mr. Gurminder Gill's salary was not credited?", "spans": [{"start": 22, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Soumitra S. Chatterjee.", "spans": [{"start": 43, "end": 65, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Thangjam Hmar says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Tejas Patel's salary was not credited?", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. L. Singsit has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. Kuldeep Kaur says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. Gurpreet Grewal (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Chirag Pawar has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. Debashish Saikia about the overdue EMI.", "spans": [{"start": 38, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Manoj Tiwari, Lalchhanhima Bhutia and the vendor team.", "spans": [{"start": 34, "end": 46, "label": "PERSON"}, {"start": 48, "end": 67, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri Pema Sangma about the overdue EMI.", "spans": [{"start": 39, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Fatima Siddiqui: pension not credited for three months.", "spans": [{"start": 15, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Rutuja Joshi has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mr. Zoya Shaikh for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mrs. Ananya N. Mukherjee: pension not credited for three months.", "spans": [{"start": 20, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. revathi rao has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Ms. Ananya.", "spans": [{"start": 47, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Bijoy has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 9, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Smt. Tejas Patel: pension not credited for three months.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Dr. Ritu Saxena, Kumari Anita Rodrigues and the vendor team.", "spans": [{"start": 31, "end": 42, "label": "PERSON"}, {"start": 51, "end": 66, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Pema Meitei about the overdue EMI.", "spans": [{"start": 34, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Dr. Debashish Ghosh was treated for dengue and is stable.", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Shri Bijoy.", "spans": [{"start": 48, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. Shalini Verma about the overdue EMI.", "spans": [{"start": 39, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Ms. R. Saikia; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nLalchhanhima Hmar\nRelationship Manager", "spans": [{"start": 20, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Faizan Mirza, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mr. Divya Gowda prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nHardik R. Patil\nRelationship Manager", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Dr. Reena Thomas, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Arindam A. Saikia from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri A. Das (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. Debashish Bose says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Shri Tejas Desai.", "spans": [{"start": 48, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. Omkar Mehta\nRelationship Manager", "spans": [{"start": 24, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri Sandeep Yadav about the overdue EMI.", "spans": [{"start": 39, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Ms. Faizan Siddiqui: pension not credited for three months.", "spans": [{"start": 19, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mrs. Ramesh Iyer, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Imran Siddiqui, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nKumari Vikas Verma\nRelationship Manager", "spans": [{"start": 27, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Ms. Jaspreet Gill: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. R. Menon prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Kumari Simranjeet Dhillon about the overdue EMI.", "spans": [{"start": 41, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Shri Tanushree Banerjee has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Tejas Desai: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. Rohit Srivastava says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Shri Karthik Nair: pension not credited for three months.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Shri Bijoy Bhutia ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Dr. K. Singh.", "spans": [{"start": 47, "end": 55, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Manoj Verma called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Shri Thangjam Singsit, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Kavya Krishnan has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. Moumita S. Sen says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Komal M. Mehta: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. nazia pathan, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mrs. Subhajit A. Mukherjee was treated for dengue and is stable.", "spans": [{"start": 24, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Francis Thomas, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Joseph V. D'Souza's salary was not credited?", "spans": [{"start": 18, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Kumari Meenakshi Saxena says the branch refused to accept the cheque deposit.", "spans": [{"start": 17, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Venkatesh Pillai (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Shri Meera; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Rohit Mishra.", "spans": [{"start": 43, "end": 55, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Ms. S. Shah: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Dr. Rajesh Sharma called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Dr. Joseph Rodrigues was treated for dengue and is stable.", "spans": [{"start": 23, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Bhavani Menon (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: T. Meitei was treated for dengue and is stable.", "spans": [{"start": 19, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Dr. Neha called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Suresh Gowda has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 12, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Shri Kavya Nair: pension not credited for three months.", "spans": [{"start": 20, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Pema Singsit, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Simran; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Ms. Tejas Desai (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Shabnam Mirza, Shri Thangjam Singsit and the vendor team.", "spans": [{"start": 27, "end": 40, "label": "PERSON"}, {"start": 47, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSheela Pereira\nRelationship Manager", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Rutuja S. Shah's salary was not credited?", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Gauri Mehta called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. Subhajit Chatterjee (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Ms. Rutuja Patil ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Swathi M. Krishnan: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Smt. Thangjam Meitei, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Ms. Ankit Agarwal: pension not credited for three months.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari Ankit Tiwari from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Smt. Fatima Qureshi, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Smt. Chirag Shah's salary was not credited?", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. R. Banerjee says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Ms. Zoya Qureshi about the overdue EMI.", "spans": [{"start": 38, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Tanushree, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mrs. Thangjam Bhutia was treated for dengue and is stable.", "spans": [{"start": 24, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Shabnam N. Khan, sayantani mahapatra and the vendor team.", "spans": [{"start": 27, "end": 42, "label": "PERSON"}, {"start": 44, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Kumari Subhajit N. Sen's salary was not credited?", "spans": [{"start": 25, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Kumari Lakshmi V. Krishnan prescribed paracetamol and rest.", "spans": [{"start": 22, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. Gurpreet about the overdue EMI.", "spans": [{"start": 38, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Shri Navjot Kaur prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Ayesha Mirza, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Meera Krishnan, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mr. Suresh: pension not credited for three months.", "spans": [{"start": 19, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Priya Mishra; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Shri Manoj, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Lalremruata Hmar has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Sneha Desai ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: T. Meitei (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Debashish Das called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Imran Pathan, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mary Mathew prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Moumita Mukherjee ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mr. A. Tiwari ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Shri Bhavani R. Pillai for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Ms. Tejas Patel called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Nazia Khan says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Vikas Tiwari for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. Jaspreet R. Grewal says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mr. Subhajit from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Siddharth about the overdue EMI.", "spans": [{"start": 34, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mrs. Revathi Nair, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. Vikas Mishra\nRelationship Manager", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Anitha Nair's salary was not credited?", "spans": [{"start": 18, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari Amarjit Bajwa has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Rituparna from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Simranjeet Sidhu has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Nazia Khan; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Dr. Lalchhanhima called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Zoya: pension not credited for three months.", "spans": [{"start": 15, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Nazia Siddiqui, Jaspreet Grewal and the vendor team.", "spans": [{"start": 27, "end": 41, "label": "PERSON"}, {"start": 43, "end": 58, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Neha A. Srivastava (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Venkatesh, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Suresh, Vikas and the vendor team.", "spans": [{"start": 27, "end": 33, "label": "PERSON"}, {"start": 35, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Lalchhanhima Hmar called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mrs. Gurpreet Dhillon was treated for dengue and is stable.", "spans": [{"start": 24, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Pema Singsit was treated for dengue and is stable.", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Anita Fernandes was treated for dengue and is stable.", "spans": [{"start": 19, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Kumari Thangjam Singsit for cashless hospitalisation at the network hospital.", "spans": [{"start": 22, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. Priya Yadav (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Arindam Bose ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Smt. Rohit Yadav (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Rajesh Gupta: pension not credited for three months.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mrs. J. Fernandes, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Dr. Sheela Rodrigues for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Simran Mishra; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Ms. Sandeep Verma, Smt. Priya Mishra and the vendor team.", "spans": [{"start": 31, "end": 44, "label": "PERSON"}, {"start": 51, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Ms. Ayesha Khan was treated for dengue and is stable.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Smt. Rutuja, Thangjam and the vendor team.", "spans": [{"start": 32, "end": 38, "label": "PERSON"}, {"start": 40, "end": 48, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Kumari Aditi K. Pawar.", "spans": [{"start": 50, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Kumari Rituparna Saikia prescribed paracetamol and rest.", "spans": [{"start": 22, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nShri Komal Patel\nRelationship Manager", "spans": [{"start": 25, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mr. A. Siddiqui called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Reena (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mrs. Sameer Shaikh: pension not credited for three months.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. A. Saxena: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nShri Ankit Yadav\nRelationship Manager", "spans": [{"start": 25, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. debashish sen was treated for dengue and is stable.", "spans": [{"start": 24, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Suresh Menon ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Tejas Mehta was treated for dengue and is stable.", "spans": [{"start": 24, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mary Mathew was treated for dengue and is stable.", "spans": [{"start": 19, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Suresh Gowda (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Sheela Pereira, Mrs. Chirag Pawar and the vendor team.", "spans": [{"start": 27, "end": 41, "label": "PERSON"}, {"start": 48, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Dr. Nazia, Shri O. Joshi and the vendor team.", "spans": [{"start": 31, "end": 36, "label": "PERSON"}, {"start": 43, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Kumari Mary Pereira.", "spans": [{"start": 50, "end": 62, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Kumari rituparna sen ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 12, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shalini M. Mishra called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Smt. Francis Mathew: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Sunita Srivastava prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Moumita called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Smt. Bhavani Naidu (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri Ayesha Shaikh (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMrs. sameer siddiqui\nRelationship Manager", "spans": [{"start": 25, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Chirag Mehta about the overdue EMI.", "spans": [{"start": 34, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Smt. Gauri Pawar about the overdue EMI.", "spans": [{"start": 39, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Divya has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 9, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Joseph's salary was not credited?", "spans": [{"start": 18, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Aditi Patil: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mr. Suresh Menon called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ananya Mukherjee, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Smt. Harpreet about the overdue EMI.", "spans": [{"start": 39, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Shri Lalremruata Meitei, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 48, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Fatima called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Neha A. Saxena from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. Lalremruata Singsit\nRelationship Manager", "spans": [{"start": 24, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Simran Agarwal: pension not credited for three months.", "spans": [{"start": 19, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mr. A. Gupta: pension not credited for three months.", "spans": [{"start": 19, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Rinchen S. Bhutia ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mr. Anita Mathew, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. Thangjam: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mohammed Ansari about the overdue EMI.", "spans": [{"start": 34, "end": 49, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Smt. Arif (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mrs. Mary Mathew (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSmt. Tanushree Ghosh\nRelationship Manager", "spans": [{"start": 25, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. Joseph\nRelationship Manager", "spans": [{"start": 24, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mr. Suresh for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Thangjam Lepcha for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMrs. Arindam Das\nRelationship Manager", "spans": [{"start": 25, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Shri T. Mukherjee: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari Pema Sangma from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Ananya: pension not credited for three months.", "spans": [{"start": 19, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Smt. Hardik Patil, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Aditi's salary was not credited?", "spans": [{"start": 18, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mrs. Ananya Banerjee: pension not credited for three months.", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mrs. O. Deshmukh: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Ms. Ramesh Rao: pension not credited for three months.", "spans": [{"start": 19, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. Lalchhanhima Lepcha\nRelationship Manager", "spans": [{"start": 24, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Sunita Chauhan from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri arindam bose called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Rutuja was treated for dengue and is stable.", "spans": [{"start": 19, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. Ritu Agarwal; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. George Rodrigues: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Kumari Biswajit Ghosh about the overdue EMI.", "spans": [{"start": 41, "end": 55, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Kumari Ayesha Pathan.", "spans": [{"start": 50, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. neha sharma: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mr. Ayesha Qureshi ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Ananya R. Bose (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Lalchhanhima Meitei prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Murugan Iyer has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Ms. Anitha Menon: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mr. S. Chauhan from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mr. Komal, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mr. Ankit Gupta: pension not credited for three months.", "spans": [{"start": 19, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMs. Srinivas Gowda\nRelationship Manager", "spans": [{"start": 24, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mr. Ayesha Siddiqui's salary was not credited?", "spans": [{"start": 22, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Arun Subramanian.", "spans": [{"start": 43, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Komal has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 5, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Aditi A. Patel; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shabnam Ansari was treated for dengue and is stable.", "spans": [{"start": 19, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Baljit: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mrs. Komal, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mr. Ayesha says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Kumari Aditi Joshi: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 28, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer George Pereira called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Smt. Revathi about the overdue EMI.", "spans": [{"start": 39, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Kavya Krishnan ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mrs. Kavya Rao: pension not credited for three months.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Deepak: pension not credited for three months.", "spans": [{"start": 15, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Shri Thomas Pereira has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Jaspreet, Bijoy Singsit and the vendor team.", "spans": [{"start": 34, "end": 42, "label": "PERSON"}, {"start": 44, "end": 57, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Shri L. Bhutia; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mary called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Mary Mathew; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Karthik Naidu called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Biswajit Bose's salary was not credited?", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Shri thomas mathew, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Gurpreet Grewal, Kumari Hardik Shah and the vendor team.", "spans": [{"start": 34, "end": 49, "label": "PERSON"}, {"start": 58, "end": 69, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Chirag Patil says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. Thangjam Meitei has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Anita Thomas's salary was not credited?", "spans": [{"start": 23, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Dr. Tejas prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Subhajit Banerjee: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Smt. Gauri Pawar has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mr. Amarjit Kaur prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Rinchen.", "spans": [{"start": 43, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Navjot Gill, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari Thangjam Bhutia has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: R. D'Souza, Ananya Mukherjee and the vendor team.", "spans": [{"start": 27, "end": 37, "label": "PERSON"}, {"start": 39, "end": 55, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Moumita Mukherjee.", "spans": [{"start": 43, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMrs. Neha Agarwal\nRelationship Manager", "spans": [{"start": 25, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSmt. Mohammed Pathan\nRelationship Manager", "spans": [{"start": 25, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mrs. Kuldeep Kaur, Rituparna R. Mahapatra and the vendor team.", "spans": [{"start": 32, "end": 44, "label": "PERSON"}, {"start": 46, "end": 68, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Shri Baljit Kaur's salary was not credited?", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. R. Subramanian, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Kumari Omkar Desai for cashless hospitalisation at the network hospital.", "spans": [{"start": 22, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer nazia siddiqui called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Simran says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri Arun Subramanian (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Kumari Simranjeet Sandhu: pension not credited for three months.", "spans": [{"start": 22, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. S. Srivastava: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Kumari Pema Bhutia ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 12, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mrs. Lalremruata Lepcha called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Kumari Rohit Mishra prescribed paracetamol and rest.", "spans": [{"start": 22, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Ms. Gurminder Grewal (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Kumari lakshmi menon's salary was not credited?", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mr. Mary Pereira was treated for dengue and is stable.", "spans": [{"start": 23, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mr. Revathi Krishnan: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSmt. Biswajit Sen\nRelationship Manager", "spans": [{"start": 25, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Nazia Siddiqui ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. debashish mukherjee\nRelationship Manager", "spans": [{"start": 24, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Bijoy Sangma has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 12, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Gurminder: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Smt. Fatima's salary was not credited?", "spans": [{"start": 23, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Kavya S. Naidu, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Thangjam S. Bhutia.", "spans": [{"start": 43, "end": 61, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Anitha Iyer: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "George Thomas has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mr. Debashish Chatterjee was treated for dengue and is stable.", "spans": [{"start": 23, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mohammed Shaikh, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. Rahul Agarwal from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Deepak Saxena ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Priya Verma ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mrs. bijoy bhutia, Shri Manoj and the vendor team.", "spans": [{"start": 32, "end": 44, "label": "PERSON"}, {"start": 51, "end": 56, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Reena Fernandes ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient V. Krishnan, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. Shabnam Pathan\nRelationship Manager", "spans": [{"start": 24, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for S. Ansari: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Chirag Desai says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Ms. Sameer Shaikh: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Pema from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Amarjit Gill: pension not credited for three months.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Debashish Ghosh was treated for dengue and is stable.", "spans": [{"start": 19, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mrs. Meera Menon, Fatima Qureshi and the vendor team.", "spans": [{"start": 32, "end": 43, "label": "PERSON"}, {"start": 45, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mr. Faizan Qureshi says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Mrs. Rahul has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 10, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mrs. D. Chauhan (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mr. Sandeep A. Chauhan (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mrs. Arindam Ghosh: pension not credited for three months.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Shri debashish mahapatra: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Sneha S. Patil from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Shabnam Qureshi: pension not credited for three months.", "spans": [{"start": 15, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari Vikas Yadav has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Shri Srinivas Rao; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer karthik nair called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Imran: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Francis Pereira (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Kumari S. Chatterjee; address proof uploaded but photo is blurry.", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Ananya Chatterjee for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. Harpreet Bajwa; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Anita for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Baljit Kaur: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. Subhajit Mukherjee\nRelationship Manager", "spans": [{"start": 24, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Ms. Siddharth called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Reena Pereira, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mrs. Meenakshi Mishra called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mrs. george mathew: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mrs. Thomas Mathew.", "spans": [{"start": 48, "end": 61, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. Karthik Pillai (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Smt. Hardik Kulkarni, Mr. Amarjit and the vendor team.", "spans": [{"start": 32, "end": 47, "label": "PERSON"}, {"start": 53, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. Nazia Siddiqui; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Shri Shalini Tiwari ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Kumari F. Pereira ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 12, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Dr. Sneha Deshmukh, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mr. Komal R. Shah: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Shri ananya saikia's salary was not credited?", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSmt. Moumita Das\nRelationship Manager", "spans": [{"start": 25, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to L. Singsit about the overdue EMI.", "spans": [{"start": 34, "end": 44, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Faizan Khan ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Sneha Shah.", "spans": [{"start": 43, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Smt. Aditi Patel, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Ms. Bijoy Meitei (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Srinivas says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Smt. Biswajit Bose says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Ms. Rahul Saxena (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Suresh S. Krishnan from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Ms. Lalchhanhima: pension not credited for three months.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mr. Revathi Gowda, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nLalremruata Meitei\nRelationship Manager", "spans": [{"start": 20, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. George Pereira: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Murugan Gowda: pension not credited for three months.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nAnanya Banerjee\nRelationship Manager", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Dr. Sheela Rodrigues prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Lalchhanhima Hmar called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Shri Arun Subramanian.", "spans": [{"start": 48, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Vikas Chauhan says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Hardik Desai: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Sayantani Chatterjee was treated for dengue and is stable.", "spans": [{"start": 19, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Jaspreet Bajwa was treated for dengue and is stable.", "spans": [{"start": 24, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. Mohammed Siddiqui; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Kumari lakshmi nair.", "spans": [{"start": 50, "end": 62, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Soumitra Mukherjee ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Ms. Hardik: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Smt. Francis Rodrigues: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Ms. H. Mehta; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Ms. S. Kulkarni: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mrs. Lalchhanhima Sangma: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mrs. A. Mirza for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. Ritu Saxena; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai K. Patel ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. Lalchhanhima Hmar has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. N. Sharma has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by L. Sangma for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri Subhajit Das about the overdue EMI.", "spans": [{"start": 39, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Murugan Menon: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri H. Singh was treated for dengue and is stable.", "spans": [{"start": 24, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mr. Komal Mehta.", "spans": [{"start": 47, "end": 58, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Arun for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Kumari Imran Ansari: pension not credited for three months.", "spans": [{"start": 22, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. R. Sen from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. G. Fernandes; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Debashish Sen: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Kuldeep ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Smt. Kuldeep S. Singh has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mr. Pema A. Sangma, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Subhajit: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Ms. Neha Sharma's salary was not credited?", "spans": [{"start": 22, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. Lakshmi Nair\nRelationship Manager", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Pema Meitei ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nGurminder Kaur\nRelationship Manager", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Shri Harpreet Gill: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Dr. Lalremruata, Kumari Manjeet Sidhu and the vendor team.", "spans": [{"start": 31, "end": 42, "label": "PERSON"}, {"start": 51, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Manjeet Grewal's salary was not credited?", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Nazia about the overdue EMI.", "spans": [{"start": 34, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Ms. Jaspreet for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Shri Aditi Shah for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mr. Lakshmi Menon prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Biswajit R. Das from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Smt. Soumitra Banerjee: pension not credited for three months.", "spans": [{"start": 20, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Shri Rituparna Banerjee; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to hardik mehta about the overdue EMI.", "spans": [{"start": 34, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Smt. Harpreet A. Kaur, Mr. B. Chatterjee and the vendor team.", "spans": [{"start": 32, "end": 48, "label": "PERSON"}, {"start": 54, "end": 67, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from mohammed shaikh: pension not credited for three months.", "spans": [{"start": 15, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Komal Joshi, Faizan Pathan and the vendor team.", "spans": [{"start": 27, "end": 38, "label": "PERSON"}, {"start": 40, "end": 53, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Manjeet Gill.", "spans": [{"start": 43, "end": 55, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mrs. A. Krishnan for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Rinchen, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari G. Grewal, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Nazia Mirza.", "spans": [{"start": 43, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Omkar Patil says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Kumari Revathi Gowda prescribed paracetamol and rest.", "spans": [{"start": 22, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for gurminder sandhu: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mr. Bijoy Sangma: pension not credited for three months.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. Reena Mathew; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Moumita Sen (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Siddharth Deshmukh: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Dr. Sheela Fernandes says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Smt. Arindam ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Omkar Joshi, Shri Anita D'Souza and the vendor team.", "spans": [{"start": 27, "end": 38, "label": "PERSON"}, {"start": 45, "end": 58, "label": "PERSON"}], "kind": "en"}
+{"text": "Thomas Mathew has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Anitha Krishnan from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Dr. Chirag Kulkarni, Joseph Fernandes and the vendor team.", "spans": [{"start": 31, "end": 46, "label": "PERSON"}, {"start": 48, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mr. Lalchhanhima Bhutia was treated for dengue and is stable.", "spans": [{"start": 23, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nGeorge\nRelationship Manager", "spans": [{"start": 20, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Sameer Ansari.", "spans": [{"start": 43, "end": 56, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. Shalini Srivastava: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nNeha Tiwari\nRelationship Manager", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Shri Tejas Desai (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. Pema; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari pooja saxena has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mr. Siddharth Mehta from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Dr. Navjot Bajwa: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMs. S. Qureshi\nRelationship Manager", "spans": [{"start": 24, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Fatima Siddiqui; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Tejas Patel; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Kumari sneha joshi; address proof uploaded but photo is blurry.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Ms. P. Hmar from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Sneha Mehta (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. A. Bajwa says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Prakash Iyer, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Ms. Lalchhanhima Hmar for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Francis Thomas, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Siddharth Patil: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Kumari Sneha Patel: strong in SQL, weak in system design.", "spans": [{"start": 30, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Navjot Kaur: pension not credited for three months.", "spans": [{"start": 15, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. divya subramanian: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mrs. Reena Pereira (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to George Fernandes about the overdue EMI.", "spans": [{"start": 34, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Mrs. Harpreet Singh has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mr. George Rodrigues's salary was not credited?", "spans": [{"start": 22, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Rituparna Saikia for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Ms. Deepak Mishra was treated for dengue and is stable.", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Dr. Rutuja Pawar for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari Subhajit Banerjee from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nKumari Simranjeet Kaur\nRelationship Manager", "spans": [{"start": 27, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mrs. Debashish was treated for dengue and is stable.", "spans": [{"start": 24, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. arjun tiwari from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Ankit Verma, Shri Moumita R. Bose and the vendor team.", "spans": [{"start": 27, "end": 38, "label": "PERSON"}, {"start": 45, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mr. Rituparna Ghosh's salary was not credited?", "spans": [{"start": 22, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Smt. P. Sharma's salary was not credited?", "spans": [{"start": 23, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. George Rodrigues, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Simranjeet Sidhu, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from zoya mirza: pension not credited for three months.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Bijoy Hmar from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Shri Rituparna Banerjee, Dr. Murugan R. Reddy and the vendor team.", "spans": [{"start": 32, "end": 50, "label": "PERSON"}, {"start": 56, "end": 72, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Rituparna Ghosh called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Smt. Siddharth Patil has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mrs. Biswajit Ghosh, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mrs. Prakash Krishnan: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 44, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Sunita Chauhan: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Manjeet Grewal called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Shri Kuldeep Bajwa says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Gauri Shah for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Biswajit Sen from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Joseph (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari Mary has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 11, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. Kuldeep Bajwa; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mr. S. Chauhan says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Arun Naidu was treated for dengue and is stable.", "spans": [{"start": 19, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Kumari Rinchen Meitei's salary was not credited?", "spans": [{"start": 25, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Shri Anitha Naidu; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Kumari Swathi says the branch refused to accept the cheque deposit.", "spans": [{"start": 17, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Rituparna Chatterjee (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Soumitra Das (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mr. Priya was treated for dengue and is stable.", "spans": [{"start": 23, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mr. Arjun Chauhan: pension not credited for three months.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Swathi Reddy from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Meera Gowda was treated for dengue and is stable.", "spans": [{"start": 19, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mrs. Navjot Singh, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Amarjit Kaur, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Siddharth Pawar; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Arun Pillai has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 11, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mr. mary thomas was treated for dengue and is stable.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mrs. Jaspreet, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mrs. Omkar S. Joshi, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Mohammed Khan, Simran and the vendor team.", "spans": [{"start": 34, "end": 47, "label": "PERSON"}, {"start": 49, "end": 55, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. rinchen sangma, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Rahul Gupta has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 11, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Revathi Naidu.", "spans": [{"start": 43, "end": 56, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Sneha Patil from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. M. Bajwa ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mrs. Siddharth Mehta, Smt. Meenakshi Yadav and the vendor team.", "spans": [{"start": 32, "end": 47, "label": "PERSON"}, {"start": 54, "end": 69, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Ananya Saikia ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Manoj Chauhan about the overdue EMI.", "spans": [{"start": 34, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Baljit Gill ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Smt. Meenakshi Agarwal has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Jaspreet Dhillon.", "spans": [{"start": 48, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Ms. Thomas Thomas called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Kumari Revathi Subramanian prescribed paracetamol and rest.", "spans": [{"start": 22, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mrs. aditi kulkarni: pension not credited for three months.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari Venkatesh Subramanian from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Simranjeet Singh: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mrs. Harpreet, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. L. Bhutia, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. Thomas Mathew: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Fatima Khan was treated for dengue and is stable.", "spans": [{"start": 24, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mr. Kuldeep Grewal (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari Amit Verma from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Kumari Tejas Patil about the overdue EMI.", "spans": [{"start": 41, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Shri Gurpreet Sidhu for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Subhajit from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Imran Shaikh from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMs. Arif Mirza\nRelationship Manager", "spans": [{"start": 24, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mr. Ramesh A. Iyer was treated for dengue and is stable.", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. Anita Rodrigues has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. Deepak says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Ms. Shalini Verma: pension not credited for three months.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Lalremruata was treated for dengue and is stable.", "spans": [{"start": 24, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Soumitra Banerjee says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Komal Kulkarni has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Smt. Anjali ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari Francis has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. Prakash Pillai; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Bijoy R. Meitei was treated for dengue and is stable.", "spans": [{"start": 19, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Shri Sameer, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nBaljit Bajwa\nRelationship Manager", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Rajesh Sharma from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Sayantani Mukherjee says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nReena Rodrigues\nRelationship Manager", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mrs. Karthik Gowda; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty L. Bhutia prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Moumita A. Das prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Swathi (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Shri Nazia Mirza, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari T. Das has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Shri S. Patil: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mohammed Siddiqui.", "spans": [{"start": 43, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSoumitra Mukherjee\nRelationship Manager", "spans": [{"start": 20, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Ms. Rinchen Meitei, Dr. Divya R. Rao and the vendor team.", "spans": [{"start": 31, "end": 45, "label": "PERSON"}, {"start": 51, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Lakshmi Nair for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Arun: pension not credited for three months.", "spans": [{"start": 19, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari Subhajit Sen from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mary D'Souza was treated for dengue and is stable.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Tejas Joshi: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mary Mathew.", "spans": [{"start": 43, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Shri Arif Shaikh: pension not credited for three months.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Tejas Patel.", "spans": [{"start": 43, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. sameer mirza: pension not credited for three months.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient P. Singsit, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Shri Imran Qureshi prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mr. Anita ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Dr. Anitha Krishnan.", "spans": [{"start": 47, "end": 62, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. Thangjam Lepcha\nRelationship Manager", "spans": [{"start": 24, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Manjeet has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 11, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Dr. Baljit Grewal, Kumari Faizan Ansari and the vendor team.", "spans": [{"start": 31, "end": 44, "label": "PERSON"}, {"start": 53, "end": 66, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri Pooja Chauhan about the overdue EMI.", "spans": [{"start": 39, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nGauri Kulkarni\nRelationship Manager", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mr. Sameer Mirza's salary was not credited?", "spans": [{"start": 22, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Amarjit Singh from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "George D'Souza has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Anitha, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mr. Anitha R. Iyer about the overdue EMI.", "spans": [{"start": 38, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: manjeet bajwa was treated for dengue and is stable.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Faizan Mirza ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. Ayesha says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Ms. Gurpreet about the overdue EMI.", "spans": [{"start": 38, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mrs. Imran Shaikh for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Smt. Ritu Chauhan, Ms. A. Srivastava and the vendor team.", "spans": [{"start": 32, "end": 44, "label": "PERSON"}, {"start": 50, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: A. Naidu was treated for dengue and is stable.", "spans": [{"start": 19, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Kumari Baljit Sidhu: pension not credited for three months.", "spans": [{"start": 22, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Rituparna Banerjee for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mr. Chirag Pawar prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai R. Agarwal ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. Tanushree Das, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mr. omkar joshi about the overdue EMI.", "spans": [{"start": 38, "end": 49, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Moumita Ghosh about the overdue EMI.", "spans": [{"start": 34, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Mrs. Rutuja (spouse). Please update the policy records.", "spans": [{"start": 14, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Anjali Gupta, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mr. Pema about the overdue EMI.", "spans": [{"start": 38, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Smt. Nazia Siddiqui, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 44, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Amarjit Sidhu: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Shri Simranjeet A. Sandhu.", "spans": [{"start": 48, "end": 68, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Shri Reena Thomas ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Ankit prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Meenakshi Gupta from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Shri Amit R. Yadav, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Divya Iyer, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Ms. Venkatesh Krishnan; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Smt. T. Mathew about the overdue EMI.", "spans": [{"start": 39, "end": 48, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mrs. Fatima.", "spans": [{"start": 48, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Navjot A. Bajwa: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Kumari Hardik Kulkarni about the overdue EMI.", "spans": [{"start": 41, "end": 56, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mr. Rinchen for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Tejas Shah: pension not credited for three months.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Faizan Khan ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mr. Sameer called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Z. Pathan; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Sneha Mehta from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Ms. Gurpreet Sidhu (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mr. pooja gupta's salary was not credited?", "spans": [{"start": 22, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Ms. Sameer Shaikh: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Smt. Mohammed Ansari: pension not credited for three months.", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. Lakshmi Menon about the overdue EMI.", "spans": [{"start": 39, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Lalchhanhima Lepcha prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Ananya ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Sayantani Banerjee called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Arindam Ghosh says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Dr. Rutuja Desai says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Sneha Deshmukh ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Navjot Singh, Mr. B. Bose and the vendor team.", "spans": [{"start": 34, "end": 46, "label": "PERSON"}, {"start": 52, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Kumari Arjun Chauhan was treated for dengue and is stable.", "spans": [{"start": 26, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer thomas thomas called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Smt. Shabnam: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. Faizan Shaikh; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: G. Pereira (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Rinchen Singsit, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Kumari thomas fernandes for cashless hospitalisation at the network hospital.", "spans": [{"start": 22, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Smt. Kuldeep Singh called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. Vikas Tiwari; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Tanushree prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Gauri Mehta.", "spans": [{"start": 43, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Smt. Lalremruata has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mr. T. Kulkarni about the overdue EMI.", "spans": [{"start": 38, "end": 49, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: ananya mahapatra, Kumari Arindam P. Saikia and the vendor team.", "spans": [{"start": 27, "end": 43, "label": "PERSON"}, {"start": 52, "end": 69, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Lalremruata Sangma says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Fatima Siddiqui.", "spans": [{"start": 43, "end": 58, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. rituparna mukherjee ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mrs. Thomas V. Rodrigues.", "spans": [{"start": 48, "end": 67, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty P. Reddy prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. Arun Gowda, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Shri Gauri Desai says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Smt. Anitha Reddy's salary was not credited?", "spans": [{"start": 23, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. Kuldeep Sidhu\nRelationship Manager", "spans": [{"start": 24, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Sheela Thomas ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Shalini Yadav: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Thomas Thomas, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Faizan Pathan called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Kumari Debashish Saikia ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 12, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Dr. Srinivas S. Iyer: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Shri Pema Sangma ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mrs. Nazia Khan called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Ms. George D'Souza ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. Simranjeet Singh\nRelationship Manager", "spans": [{"start": 24, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Tejas Mehta from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer D. Mukherjee called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mr. Subhajit: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Manjeet Sidhu was treated for dengue and is stable.", "spans": [{"start": 19, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Bijoy Hmar has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 10, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient lakshmi reddy, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Kuldeep; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Murugan was treated for dengue and is stable.", "spans": [{"start": 24, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. Faizan\nRelationship Manager", "spans": [{"start": 24, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. Komal Patil (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Kavya Iyer about the overdue EMI.", "spans": [{"start": 34, "end": 44, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Smt. Meenakshi Saxena prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Rinchen Meitei called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Srinivas Naidu ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. Karthik Menon about the overdue EMI.", "spans": [{"start": 38, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Fatima Siddiqui, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. shabnam siddiqui (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. A. Rodrigues about the overdue EMI.", "spans": [{"start": 39, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Arif S. Ansari, Mrs. Swathi Rao and the vendor team.", "spans": [{"start": 27, "end": 41, "label": "PERSON"}, {"start": 48, "end": 58, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Shri Amit, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Ms. Joseph D'Souza.", "spans": [{"start": 47, "end": 61, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Harpreet Sidhu's salary was not credited?", "spans": [{"start": 18, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Ms. Kuldeep Kaur prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Shri O. Patel; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. George Mathew\nRelationship Manager", "spans": [{"start": 24, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. lalremruata meitei ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Ms. Meenakshi Gupta for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. Biswajit A. Chatterjee\nRelationship Manager", "spans": [{"start": 24, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Gurpreet says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Kumari Lalremruata Meitei prescribed paracetamol and rest.", "spans": [{"start": 22, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mrs. divya nair: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Ms. F. Qureshi, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Ms. Gauri Joshi: pension not credited for three months.", "spans": [{"start": 19, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Ms. Simranjeet Bajwa, Mr. Baljit Grewal and the vendor team.", "spans": [{"start": 31, "end": 47, "label": "PERSON"}, {"start": 53, "end": 66, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. Tanushree Saikia; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Divya Menon has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Swathi Naidu ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. Nazia says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Divya Krishnan's salary was not credited?", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Revathi Krishnan (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Karthik V. Krishnan (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Sneha Shah prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mr. Murugan Rao says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mr. Jaspreet Kaur: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Smt. Jaspreet Kaur has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Soumitra Ghosh: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. kuldeep singh; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Shabnam Siddiqui, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to rituparna banerjee about the overdue EMI.", "spans": [{"start": 34, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Chirag Shah has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 11, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. Ritu (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. Karthik Iyer from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. R. Thomas; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mrs. Imran P. Shaikh for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Harpreet Gill for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Smt. Navjot Bajwa: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for R. Agarwal: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mr. A. Pathan called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Kumari Sheela D'Souza says the branch refused to accept the cheque deposit.", "spans": [{"start": 17, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from thangjam singsit: pension not credited for three months.", "spans": [{"start": 15, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Ananya, Faizan Pathan and the vendor team.", "spans": [{"start": 27, "end": 33, "label": "PERSON"}, {"start": 35, "end": 48, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. T. Lepcha: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. Ayesha Mirza: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Swathi Reddy, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Sneha Patil about the overdue EMI.", "spans": [{"start": 34, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. Debashish Das was treated for dengue and is stable.", "spans": [{"start": 24, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Aditi Kulkarni has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Ananya Das prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of sneha kulkarni.", "spans": [{"start": 43, "end": 57, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Arindam from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Simranjeet, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Sheela Pereira from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Bijoy Bhutia has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 12, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Lalremruata, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Arjun Sharma.", "spans": [{"start": 43, "end": 55, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient F. Siddiqui, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Kavya Subramanian from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Lalremruata Lepcha from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Smt. Thomas Rodrigues, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Harpreet Sandhu from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Amit Mishra called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. lalchhanhima sangma's salary was not credited?", "spans": [{"start": 23, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mr. Komal Shah: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mrs. Shabnam Shaikh for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Ms. Bhavani Subramanian, Kumari Revathi and the vendor team.", "spans": [{"start": 31, "end": 50, "label": "PERSON"}, {"start": 59, "end": 66, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Fatima Mirza was treated for dengue and is stable.", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Smt. George Mathew, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Ms. Lalchhanhima Lepcha; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Aditi Shah prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. George Rodrigues has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSneha Shah\nRelationship Manager", "spans": [{"start": 20, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of george fernandes.", "spans": [{"start": 43, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Lalchhanhima ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri Gurminder Bajwa about the overdue EMI.", "spans": [{"start": 39, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Nazia Ansari; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of I. Mirza.", "spans": [{"start": 43, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. Gauri about the overdue EMI.", "spans": [{"start": 39, "end": 44, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Vikas Gupta; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSmt. Gurminder\nRelationship Manager", "spans": [{"start": 25, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. hardik mehta, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. Neha Yadav about the overdue EMI.", "spans": [{"start": 38, "end": 48, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Vikas Agarwal ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Rituparna A. Das called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Kumari Shabnam says the branch refused to accept the cheque deposit.", "spans": [{"start": 17, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Kumari Harpreet Sandhu, your appointment is confirmed for Monday.", "spans": [{"start": 32, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "Shri sneha patil has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from fatima mirza: pension not credited for three months.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mr. Faizan Mirza.", "spans": [{"start": 47, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Komal R. Desai; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Dr. R. Lepcha; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Shri M. Pereira, Shri Jaspreet A. Singh and the vendor team.", "spans": [{"start": 32, "end": 42, "label": "PERSON"}, {"start": 49, "end": 66, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Bhavani Subramanian, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Shri Sneha Pawar, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nBaljit Kaur\nRelationship Manager", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMs. A. Bose\nRelationship Manager", "spans": [{"start": 24, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Kumari Aditi N. Shah ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 12, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSmt. Ayesha\nRelationship Manager", "spans": [{"start": 25, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Dr. sunita agarwal about the overdue EMI.", "spans": [{"start": 38, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: murugan menon (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Thomas A. Rodrigues prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mrs. Anjali about the overdue EMI.", "spans": [{"start": 39, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Thangjam Sangma (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Suresh Menon about the overdue EMI.", "spans": [{"start": 34, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Kumari Prakash Rao for cashless hospitalisation at the network hospital.", "spans": [{"start": 22, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Smt. Divya Nair: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Ms. Chirag Kulkarni from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Mrs. Kavya Naidu prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Smt. Divya Reddy prescribed paracetamol and rest.", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Rajesh Gupta, Ms. S. Singh and the vendor team.", "spans": [{"start": 34, "end": 46, "label": "PERSON"}, {"start": 52, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Tanushree Saikia called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Moumita R. Chatterjee: pension not credited for three months.", "spans": [{"start": 15, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mrs. Gurpreet Kaur ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Omkar Deshmukh; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Shri Siddharth Patil has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mr. Chirag: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Kumari Arun Subramanian, Shri Rituparna Ghosh and the vendor team.", "spans": [{"start": 34, "end": 50, "label": "PERSON"}, {"start": 57, "end": 72, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Smt. Subhajit from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. K. Bajwa; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mrs. Lalchhanhima, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nDr. T. Sen\nRelationship Manager", "spans": [{"start": 24, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Smt. Meera Naidu about the overdue EMI.", "spans": [{"start": 39, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mr. Rituparna Bose, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Aditi K. Desai's salary was not credited?", "spans": [{"start": 18, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Kumari Soumitra S. Ghosh (spouse). Please update the policy records.", "spans": [{"start": 16, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Meera Rao for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Dr. Lalchhanhima Meitei was treated for dengue and is stable.", "spans": [{"start": 23, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mr. M. Gill.", "spans": [{"start": 47, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mr. Thomas D'Souza ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Kumari S. Saikia about the overdue EMI.", "spans": [{"start": 41, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Shri Lalremruata Lepcha has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Jaspreet Dhillon prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Mr. Kavya Reddy, Shri manjeet dhillon and the vendor team.", "spans": [{"start": 31, "end": 42, "label": "PERSON"}, {"start": 49, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Ms. Amarjit for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. Subhajit has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 12, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Shri Revathi A. Naidu from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nMr. Anita\nRelationship Manager", "spans": [{"start": 24, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mrs. Baljit Singh was treated for dengue and is stable.", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Mr. Faizan: pension not credited for three months.", "spans": [{"start": 19, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Dr. Ananya A. Saikia: strong in SQL, weak in system design.", "spans": [{"start": 27, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Kumari Bijoy V. Hmar.", "spans": [{"start": 50, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Smt. Sayantani Das; address proof uploaded but photo is blurry.", "spans": [{"start": 21, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Smt. Kuldeep: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Tejas Kulkarni called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Gauri Joshi says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Komal (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 14, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Kumari Debashish Chatterjee, your appointment is confirmed for Monday.", "spans": [{"start": 32, "end": 52, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Kavita Tiwari, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Harpreet Dhillon about the overdue EMI.", "spans": [{"start": 34, "end": 50, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mrs. Bhavani Reddy called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. Bijoy N. Hmar was treated for dengue and is stable.", "spans": [{"start": 24, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mr. reena mathew.", "spans": [{"start": 47, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Dr. Rutuja Patil (spouse). Please update the policy records.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Ms. A. Ghosh prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSuresh Pillai\nRelationship Manager", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. Priya Saxena was treated for dengue and is stable.", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Ms. Lalremruata Singsit prescribed paracetamol and rest.", "spans": [{"start": 19, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Dr. Siddharth Mehta was treated for dengue and is stable.", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nLalremruata\nRelationship Manager", "spans": [{"start": 20, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mr. Simranjeet Sandhu, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: Smt. Navjot, Ms. Soumitra M. Banerjee and the vendor team.", "spans": [{"start": 32, "end": 38, "label": "PERSON"}, {"start": 44, "end": 64, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Ms. Neha Chauhan.", "spans": [{"start": 47, "end": 59, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Subhajit Mahapatra, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Sheela: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Ms. Chirag Deshmukh ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. Pema Singsit was treated for dengue and is stable.", "spans": [{"start": 24, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Smt. Sneha Kulkarni ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Rutuja Kulkarni.", "spans": [{"start": 48, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Shri Rutuja Kulkarni.", "spans": [{"start": 48, "end": 63, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. Karthik Reddy for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Shabnam D. Shaikh from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Harpreet S. Gill prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Deepak Chauhan, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 43, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Mr. Arif Mirza.", "spans": [{"start": 47, "end": 57, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. Anita Mathew: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Smt. nazia khan for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Mr. Manjeet Grewal, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Shri Rinchen Bhutia from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Smt. S. Gowda about the overdue EMI.", "spans": [{"start": 39, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Mr. Lalremruata Sangma, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 47, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by moumita ghosh for cashless hospitalisation at the network hospital.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. S. Mehta: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Dr. Lalchhanhima: pension not credited for three months.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Rituparna Chatterjee called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Rinchen Meitei's salary was not credited?", "spans": [{"start": 18, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Rituparna Chatterjee, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 45, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nKumari Neha Saxena\nRelationship Manager", "spans": [{"start": 27, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Bijoy Lepcha called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Shri Tejas Kulkarni: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Kumari Fatima Pathan, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Kumari Arif: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 28, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Sandeep Mishra, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Bijoy Sangma.", "spans": [{"start": 48, "end": 60, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Anitha Nair ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Moumita Das has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 11, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Shri Lalchhanhima Lepcha ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 10, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Bijoy; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Mary Mathew called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Anjali Yadav: pension not credited for three months.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Shri Joseph Pereira: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Kumari R. D'Souza; address proof uploaded but photo is blurry.", "spans": [{"start": 23, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shalini Srivastava called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nJoseph Mathew\nRelationship Manager", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Dr. Simranjeet Sidhu from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Shri Harpreet Bajwa was treated for dengue and is stable.", "spans": [{"start": 24, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Simran.", "spans": [{"start": 48, "end": 54, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. George Rodrigues: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Tanushree Sen called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Ms. Meenakshi Agarwal was treated for dengue and is stable.", "spans": [{"start": 23, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Dr. Meenakshi Saxena's salary was not credited?", "spans": [{"start": 22, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Kumari Rinchen K. Singsit for cashless hospitalisation at the network hospital.", "spans": [{"start": 22, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Mohammed Pathan called about a failed UPI refund and wants a callback today.", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Anitha Subramanian: pension not credited for three months.", "spans": [{"start": 15, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Smt. Imran Pathan: pension not credited for three months.", "spans": [{"start": 20, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Mr. Bijoy Bhutia was treated for dengue and is stable.", "spans": [{"start": 23, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Shri Revathi Krishnan for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Smt. Siddharth Deshmukh called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Mary Pereira about the overdue EMI.", "spans": [{"start": 34, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Revathi Menon ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Kumari Baljit Gill; address proof uploaded but photo is blurry.", "spans": [{"start": 23, "end": 34, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Debashish Ghosh says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Sandeep Verma: pension not credited for three months.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Please draft a polite reminder to Shri imran shaikh about the overdue EMI.", "spans": [{"start": 39, "end": 51, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Arun Rao ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari Kavya from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from G. Singh: pension not credited for three months.", "spans": [{"start": 15, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mrs. Baljit Gill: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Manjeet Gill prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Deepak has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 6, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Mr. Bijoy Meitei for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Vikas Agarwal prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Dr. Arif Ansari's salary was not credited?", "spans": [{"start": 22, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Dr. Gurminder N. Dhillon for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Fatima Pathan has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Ms. Mary D'Souza says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Pema Hmar prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Dr. M. Sidhu from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 21, "label": "PERSON"}], "kind": "en"}
+{"text": "Pema Hmar has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 9, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. Manjeet Dhillon was treated for dengue and is stable.", "spans": [{"start": 24, "end": 39, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Arun K. Naidu.", "spans": [{"start": 48, "end": 61, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Shri S. Menon's salary was not credited?", "spans": [{"start": 23, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Dr. Meenakshi S. Srivastava called about a failed UPI refund and wants a callback today.", "spans": [{"start": 13, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Ritu Agarwal has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Rituparna S. Sen, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Shri Mary Fernandes's salary was not credited?", "spans": [{"start": 23, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Baljit Sidhu, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nKumari Anita Rodrigues\nRelationship Manager", "spans": [{"start": 27, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Smt. Francis Pereira's salary was not credited?", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Shri arjun tiwari says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Revathi has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 7, "label": "PERSON"}], "kind": "en"}
+{"text": "Mr. Bijoy Sangma has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Smt. Harpreet.", "spans": [{"start": 48, "end": 56, "label": "PERSON"}], "kind": "en"}
+{"text": "G. Pereira has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 10, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Fatima Khan, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 8, "end": 19, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Lalchhanhima Hmar; address proof uploaded but photo is blurry.", "spans": [{"start": 16, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. pema lepcha from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Doctor on duty Arun Krishnan prescribed paracetamol and rest.", "spans": [{"start": 15, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Kumari Mary Fernandes for cashless hospitalisation at the network hospital.", "spans": [{"start": 22, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Mrs. Aditi Pawar: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 26, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Dr. Moumita Chatterjee ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Shri Reena Pereira called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mr. Moumita S. Saikia says the branch refused to accept the cheque deposit.", "spans": [{"start": 14, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Can you check why Mrs. Joseph's salary was not credited?", "spans": [{"start": 23, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Kumari Reena Mathew called about a failed UPI refund and wants a callback today.", "spans": [{"start": 16, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Dr. Soumitra Mahapatra has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "Mrs. Lalchhanhima Bhutia has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Rinchen Meitei: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 21, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Ms. Lalchhanhima Lepcha has requested closure of the savings account and transfer of balance.", "spans": [{"start": 4, "end": 23, "label": "PERSON"}], "kind": "en"}
+{"text": "Summarise this chat. Dr. Sameer: my card was charged twice. Agent: sorry, checking now.", "spans": [{"start": 25, "end": 31, "label": "PERSON"}], "kind": "en"}
+{"text": "Kumari R. Reddy has requested closure of the savings account and transfer of balance.", "spans": [{"start": 7, "end": 15, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nKumari revathi rao\nRelationship Manager", "spans": [{"start": 27, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Komal Patel, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Mrs. Siddharth Kulkarni: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 46, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Mr. Faizan Ansari ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 9, "end": 22, "label": "PERSON"}], "kind": "en"}
+{"text": "bhai Chirag R. Patel ka loan approve hua ya nahi? customer bahut gussa hai", "spans": [{"start": 5, "end": 20, "label": "PERSON"}], "kind": "en"}
+{"text": "Mrs. Kuldeep Kaur has requested closure of the savings account and transfer of balance.", "spans": [{"start": 5, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Sheela K. Mathew, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nSmt. Simran Mishra\nRelationship Manager", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Thangjam Lepcha: strong in SQL, weak in system design.", "spans": [{"start": 23, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Kumari J. Sandhu from the Pune branch will join the audit call.", "spans": [{"start": 16, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "KYC pending for Mr. Tanushree; address proof uploaded but photo is blurry.", "spans": [{"start": 20, "end": 29, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: Mrs. A. Chauhan says the branch refused to accept the cheque deposit.", "spans": [{"start": 15, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Shri Moumita, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 37, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Ms. Imran, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 12, "end": 17, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Manjeet Sidhu, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 38, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Ms. Moumita Mahapatra for cashless hospitalisation at the network hospital.", "spans": [{"start": 19, "end": 36, "label": "PERSON"}], "kind": "en"}
+{"text": "Patient Shri Fatima Pathan, 54, admitted with chest pain. Refer to cardiology.", "spans": [{"start": 13, "end": 26, "label": "PERSON"}], "kind": "en"}
+{"text": "Thanks and regards,\nThangjam Lepcha\nRelationship Manager", "spans": [{"start": 20, "end": 35, "label": "PERSON"}], "kind": "en"}
+{"text": "Interview feedback for Smt. Baljit Sandhu: strong in SQL, weak in system design.", "spans": [{"start": 28, "end": 41, "label": "PERSON"}], "kind": "en"}
+{"text": "Meeting notes - attendees: ayesha shaikh, Smt. Ayesha Qureshi and the vendor team.", "spans": [{"start": 27, "end": 40, "label": "PERSON"}, {"start": 47, "end": 61, "label": "PERSON"}], "kind": "en"}
+{"text": "Discharge summary: Smt. Deepak S. Srivastava was treated for dengue and is stable.", "spans": [{"start": 24, "end": 44, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Mrs. Siddharth Kulkarni from the Pune branch will join the audit call.", "spans": [{"start": 14, "end": 32, "label": "PERSON"}], "kind": "en"}
+{"text": "Escalate: K. Sidhu says the branch refused to accept the cheque deposit.", "spans": [{"start": 10, "end": 18, "label": "PERSON"}], "kind": "en"}
+{"text": "Gurpreet Gill has requested closure of the savings account and transfer of balance.", "spans": [{"start": 0, "end": 13, "label": "PERSON"}], "kind": "en"}
+{"text": "Customer Smt. Rinchen Meitei called about a failed UPI refund and wants a callback today.", "spans": [{"start": 14, "end": 28, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Ms. Arjun Mishra from the Pune branch will join the audit call.", "spans": [{"start": 13, "end": 25, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Gauri, your appointment is confirmed for Monday.", "spans": [{"start": 25, "end": 30, "label": "PERSON"}], "kind": "en"}
+{"text": "Grievance from Arjun Mishra: pension not credited for three months.", "spans": [{"start": 15, "end": 27, "label": "PERSON"}], "kind": "en"}
+{"text": "Claim filed by Shri Joseph Mathew for cashless hospitalisation at the network hospital.", "spans": [{"start": 20, "end": 33, "label": "PERSON"}], "kind": "en"}
+{"text": "Write a condolence letter to the family of Amarjit Singh.", "spans": [{"start": 43, "end": 56, "label": "PERSON"}], "kind": "en"}
+{"text": "Nominee: Thangjam Lepcha (spouse). Please update the policy records.", "spans": [{"start": 9, "end": 24, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Dr. Bhavani Rao, your appointment is confirmed for Monday.", "spans": [{"start": 29, "end": 40, "label": "PERSON"}], "kind": "en"}
+{"text": "Hi team, Moumita from the Pune branch will join the audit call.", "spans": [{"start": 9, "end": 16, "label": "PERSON"}], "kind": "en"}
+{"text": "Translate to Hindi: Dear Smt. murugan nair, your appointment is confirmed for Monday.", "spans": [{"start": 30, "end": 42, "label": "PERSON"}], "kind": "en"}
+{"text": "मरीज़ राहुल शर्मा को कल डिस्चार्ज किया गया।", "spans": [{"start": 6, "end": 17, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "राहुल शर्मा का लोन आवेदन लंबित है, कृपया जांच करें।", "spans": [{"start": 0, "end": 11, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "ग्राहक राहुल शर्मा ने रिफंड के लिए शिकायत की है।", "spans": [{"start": 7, "end": 18, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "मरीज़ प्रिया वर्मा को कल डिस्चार्ज किया गया।", "spans": [{"start": 6, "end": 18, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "प्रिया वर्मा का लोन आवेदन लंबित है, कृपया जांच करें।", "spans": [{"start": 0, "end": 12, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "ग्राहक प्रिया वर्मा ने रिफंड के लिए शिकायत की है।", "spans": [{"start": 7, "end": 19, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "मरीज़ सुनीता यादव को कल डिस्चार्ज किया गया।", "spans": [{"start": 6, "end": 17, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "सुनीता यादव का लोन आवेदन लंबित है, कृपया जांच करें।", "spans": [{"start": 0, "end": 11, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "ग्राहक सुनीता यादव ने रिफंड के लिए शिकायत की है।", "spans": [{"start": 7, "end": 18, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "मरीज़ अमित गुप्ता को कल डिस्चार्ज किया गया।", "spans": [{"start": 6, "end": 17, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "अमित गुप्ता का लोन आवेदन लंबित है, कृपया जांच करें।", "spans": [{"start": 0, "end": 11, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "ग्राहक अमित गुप्ता ने रिफंड के लिए शिकायत की है।", "spans": [{"start": 7, "end": 18, "label": "PERSON"}], "kind": "native-hi"}
+{"text": "ਗਾਹਕ ਗੁਰਪ੍ਰੀਤ ਕੌਰ ਨੇ ਖਾਤਾ ਬੰਦ ਕਰਨ ਲਈ ਅਰਜ਼ੀ ਦਿੱਤੀ ਹੈ।", "spans": [{"start": 5, "end": 17, "label": "PERSON"}], "kind": "native-pa"}
+{"text": "ਗੁਰਪ੍ਰੀਤ ਕੌਰ ਦੀ ਪਾਲਿਸੀ ਦਾ ਦਾਅਵਾ ਮਨਜ਼ੂਰ ਹੋ ਗਿਆ।", "spans": [{"start": 0, "end": 12, "label": "PERSON"}], "kind": "native-pa"}
+{"text": "ਗਾਹਕ ਹਰਪ੍ਰੀਤ ਸਿੰਘ ਨੇ ਖਾਤਾ ਬੰਦ ਕਰਨ ਲਈ ਅਰਜ਼ੀ ਦਿੱਤੀ ਹੈ।", "spans": [{"start": 5, "end": 17, "label": "PERSON"}], "kind": "native-pa"}
+{"text": "ਹਰਪ੍ਰੀਤ ਸਿੰਘ ਦੀ ਪਾਲਿਸੀ ਦਾ ਦਾਅਵਾ ਮਨਜ਼ੂਰ ਹੋ ਗਿਆ।", "spans": [{"start": 0, "end": 12, "label": "PERSON"}], "kind": "native-pa"}
+{"text": "நோயாளி முருகன் சுப்பிரமணியன் நாளை வீடு திரும்புவார்.", "spans": [{"start": 7, "end": 28, "label": "PERSON"}], "kind": "native-ta"}
+{"text": "வாடிக்கையாளர் முருகன் சுப்பிரமணியன் கடன் விவரங்களை கேட்டார்.", "spans": [{"start": 14, "end": 35, "label": "PERSON"}], "kind": "native-ta"}
+{"text": "நோயாளி லட்சுமி ஐயர் நாளை வீடு திரும்புவார்.", "spans": [{"start": 7, "end": 19, "label": "PERSON"}], "kind": "native-ta"}
+{"text": "வாடிக்கையாளர் லட்சுமி ஐயர் கடன் விவரங்களை கேட்டார்.", "spans": [{"start": 14, "end": 26, "label": "PERSON"}], "kind": "native-ta"}
+{"text": "গ্রাহক সৌমিত্র চ্যাটার্জি অ্যাকাউন্টের বিবরণ চেয়েছেন।", "spans": [{"start": 7, "end": 25, "label": "PERSON"}], "kind": "native-bn"}
+{"text": "রোগী সৌমিত্র চ্যাটার্জি কে আজ ভর্তি করা হয়েছে।", "spans": [{"start": 5, "end": 23, "label": "PERSON"}], "kind": "native-bn"}
+{"text": "গ্রাহক অনন্যা ঘোষ অ্যাকাউন্টের বিবরণ চেয়েছেন।", "spans": [{"start": 7, "end": 17, "label": "PERSON"}], "kind": "native-bn"}
+{"text": "রোগী অনন্যা ঘোষ কে আজ ভর্তি করা হয়েছে।", "spans": [{"start": 5, "end": 15, "label": "PERSON"}], "kind": "native-bn"}
+{"text": "ग्राहक ओंकार पाटील यांनी कर्जाची माहिती मागितली आहे.", "spans": [{"start": 7, "end": 18, "label": "PERSON"}], "kind": "native-mr"}
+{"text": "ఖాతాదారు శ్రీనివాస్ రెడ్డి రుణ వివరాలు అడిగారు.", "spans": [{"start": 9, "end": 26, "label": "PERSON"}], "kind": "native-te"}
+{"text": "Book a cab from Indira Gandhi International Airport to Nehru Place.", "spans": [], "kind": "negative"}
+{"text": "The office moved to Lakshmi Nagar, near the metro station.", "spans": [], "kind": "negative"}
+{"text": "Compare loan offers from Bajaj Finance, Tata Capital and Mahindra Finance.", "spans": [], "kind": "negative"}
+{"text": "Sir Ganga Ram Hospital and Apollo Hospitals both accept this insurer.", "spans": [], "kind": "negative"}
+{"text": "Wish our customers a happy Ganesh Chaturthi and Durga Puja.", "spans": [], "kind": "negative"}
+{"text": "Water levels in the Krishna and Kaveri rivers are rising.", "spans": [], "kind": "negative"}
+{"text": "Explain the benefits of Pradhan Mantri Jan Dhan Yojana for rural accounts.", "spans": [], "kind": "negative"}
+{"text": "Our branch on MG Road will be closed on Saturday.", "spans": [], "kind": "negative"}
+{"text": "Lakshmi Vilas Bank merged with DBS Bank India in 2020.", "spans": [], "kind": "negative"}
+{"text": "Summarise Godrej Properties' quarterly results.", "spans": [], "kind": "negative"}
+{"text": "Gandhinagar and Rajkot are the two new pilot cities.", "spans": [], "kind": "negative"}
+{"text": "Mumbai Indians won the match at Wankhede Stadium.", "spans": [], "kind": "negative"}
+{"text": "Draft a tweet about Diwali offers on Maruti Suzuki cars.", "spans": [], "kind": "negative"}
+{"text": "Rajiv Chowk station has a new exit for Janpath.", "spans": [], "kind": "negative"}
+{"text": "The Birla Institute campus hosts the hackathon.", "spans": [], "kind": "negative"}
+{"text": "Reliance Jio and Bharti Airtel announced new tariffs.", "spans": [], "kind": "negative"}
+{"text": "Shirdi Sai Baba temple trust donated to the relief fund.", "spans": [], "kind": "negative"}
+{"text": "Configure the Kotak Mahindra Bank NEFT integration.", "spans": [], "kind": "negative"}
+{"text": "Our refund policy allows returns within 30 days.", "spans": [], "kind": "negative"}
+{"text": "Patient admitted with fever; continue IV fluids and monitor platelets.", "spans": [], "kind": "negative"}
