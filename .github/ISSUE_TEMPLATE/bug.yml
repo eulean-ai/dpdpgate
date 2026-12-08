@@ -1,0 +1,17 @@
+name: Bug
+description: Something does not work as documented
+body:
+  - type: markdown
+    attributes:
+      value: "Security issue? Do not file it here; see SECURITY.md. Use only fake personal data."
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "Request, response, logs (fake data only)" }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: DPDP Gate version or commit }

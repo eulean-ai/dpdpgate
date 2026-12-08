@@ -1,0 +1,13 @@
+name: Missed or wrong detection
+description: Personal data that was missed, or text wrongly flagged
+body:
+  - type: markdown
+    attributes:
+      value: "Use FAKE values that have the same shape (`dpdpgate ext checkdigit` makes valid fakes). Never paste a real identifier."
+  - type: textarea
+    id: text
+    attributes: { label: Example text (fake data), description: "And what should have happened" }
+    validations: { required: true }
+  - type: input
+    id: detector
+    attributes: { label: Detector or pack, placeholder: "dpdp.aadhaar, names, ..." }
