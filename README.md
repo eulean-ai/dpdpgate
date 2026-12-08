@@ -32,7 +32,7 @@ Blocked requests return 403 with the rule, pack, data type, JSON path and reason
 ```bash
 cd gateway
 uv sync
-uv run pytest                         # 105 tests: detectors, streaming restore, controls, real-SDK e2e
+uv run pytest                         # 108 tests: detectors, streaming restore, controls, real-SDK e2e
 uv run ruff check . && uv run mypy    # lint + strict types
 uv run python bench/latency.py        # latency benchmark
 ```
@@ -49,6 +49,6 @@ DPDPGATE_AUDIT_HMAC_KEY=... DPDPGATE_CONFIG_PATH=config/gateway.yaml uv run dpdp
 ## Self-host
 
 `gateway/Dockerfile` (non-root, read-only FS, digest-pinned) and `deploy/docker-compose.yml`.
-Railway config in `gateway/railway.json`.
+Railway demo infra in `.railway/railway.ts` (`npm ci && railway config plan`).
 
 Only synthetic personal data is used anywhere in this repo (`dpdpgate.fakes`).

@@ -189,7 +189,7 @@ def create_app(
     ) -> dict[str, str]:
         h = {k: v for k in _FWD_REQ if (v := request.headers.get(k)) is not None}
         h["content-type"] = "application/json"
-        if up.key_mode == "stored":
+        if up.key_mode != "passthrough":
             key = reg.upstream_key(up)
             if proto is Anthropic:
                 h["x-api-key"] = key

@@ -42,7 +42,7 @@ Apps and agents point their LLM base URL at DPDP Gate. For every request the gat
 | `proxy/protocols.py` | Where text lives per wire protocol (request walkers, response walkers, stream transformers) for OpenAI chat completions and Anthropic messages, including tool calls (JSON-escaped restore inside arguments). |
 | `proxy/sse.py` | Push-based SSE decoder/encoder; all events from one network read are forwarded as one write. |
 | `proxy/upstream.py` | aiohttp client (see 6.2 for why not httpx). Maps network failures to 502/504. |
-| `config.py` | Env settings + app registry. Gateway keys stored as sha256; stored provider keys Fernet-encrypted with `DPDPGATE_MASTER_KEY`. File-backed in M1, Postgres in M2 behind the same `Registry` shape. |
+| `config.py` | Env settings + app registry (file, or inline YAML in `DPDPGATE_CONFIG_YAML`). Gateway keys stored as sha256; provider keys passthrough, Fernet-encrypted with `DPDPGATE_MASTER_KEY`, or from a named env var. File-backed in M1, Postgres in M2 behind the same `Registry` shape. |
 | `audit.py` | `AuditEvent` per request: tenant, app, protocol, model, decision, findings (rule, detector, category, action, confidence, path, HMAC, masked), response findings, upstream status, gateway ms, total ms. JSONL sink in M1. |
 | `app.py` | FastAPI routes: `POST /v1/chat/completions`, `POST /v1/messages`, `GET /v1/models`, `GET /healthz`. |
 
@@ -73,7 +73,9 @@ Strictest action across findings is the request decision (`x-dpdpgate-decision` 
 
 ## 5. Security posture
 
-- No secrets in repo or config files: gateway keys hashed, provider keys encrypted at rest (Fernet, master key from env).
+- No secrets in repo or config files: gateway keys hashed; provider keys either encrypted at rest (Fernet,
+  master key from env) or read from a named env var backed by the platform secret store (`key_mode: env`).
+  A configured env key that is missing fails startup rather than surfacing as upstream 401s.
 - Audit never stores raw values: HMAC-SHA256 keyed by `DPDPGATE_AUDIT_HMAC_KEY` and scoped per tenant (a plain
   hash of a 12-digit Aadhaar is brute-forceable in minutes), plus masked form (last 4, as UIDAI masks).
 - Request bodies and prompts are never logged. Block errors never echo the value.
@@ -102,7 +104,11 @@ after the switch, one worker holds 1000 req/s at +0.3 ms p95. httpx remains a de
 ## 7. Deploy
 
 - Self-host: `gateway/Dockerfile`, `deploy/docker-compose.yml` (gateway; `--profile demo` adds a mock LLM).
-- Railway demo: `gateway/railway.json` prepared; project not created (needs go-ahead).
+- Railway demo: project `dpdpgate`, service `gateway`, region asia-southeast1 (Singapore, nearest to India).
+  Infra as code in `.railway/railway.ts` (`railway config plan` / `apply`); Railway's old `railway.json`
+  format was retired on 2026-12-01. Variables are unmanaged by IaC: secrets live only in Railway.
+  The registry comes from `DPDPGATE_CONFIG_YAML` (hashes and env-var names only) and the provider key from
+  `ANTHROPIC_API_KEY` via `key_mode: env`.
 - Scale-out: stateless except the in-process rate limiter (M2 moves it to Postgres/Redis).
 
 ## 8. v1 plan
