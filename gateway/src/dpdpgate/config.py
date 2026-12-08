@@ -8,6 +8,7 @@ Secrets never live in the config file in plaintext:
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import secrets
 from collections.abc import Mapping
@@ -42,7 +43,14 @@ class Settings(BaseSettings):
     ner_threads: int = Field(default=2, ge=1, le=64)  # onnxruntime threads per inference
     ner_max_chars: int = Field(default=20_000, ge=1)  # longer texts are refused, not skipped
     master_key: SecretStr | None = None  # Fernet key; required only if any app stores a key
-    audit_hmac_key: SecretStr  # keys the value hashes in audit records; required
+    # Keys the value hashes in audit records. Required, except in quickstart (then generated).
+    audit_hmac_key: SecretStr | None = None
+    # Quickstart: no config file. One app with every loaded pack (built-ins, names, extensions),
+    # OpenAI and Anthropic upstreams with the client's own provider key (passthrough).
+    quickstart: bool = False
+    quickstart_key: SecretStr | None = None  # gateway key to use; generated and logged if unset
+    quickstart_openai_base_url: str = "https://api.openai.com/v1"
+    quickstart_anthropic_base_url: str = "https://api.anthropic.com"
     audit_log_path: Path | None = None  # JSONL audit sink; stdout if unset
     max_body_bytes: int = 2_000_000
     rate_limit_rpm: int = 600  # per app, default if app sets none
@@ -51,10 +59,27 @@ class Settings(BaseSettings):
 
     @field_validator("audit_hmac_key")
     @classmethod
-    def _long_enough(cls, v: SecretStr) -> SecretStr:
-        if len(v.get_secret_value()) < 32:
+    def _long_enough(cls, v: SecretStr | None) -> SecretStr | None:
+        if v is not None and len(v.get_secret_value()) < 32:
             raise ValueError("audit_hmac_key must be at least 32 chars")
         return v
+
+    @field_validator("quickstart_key")
+    @classmethod
+    def _gateway_key(cls, v: SecretStr | None) -> SecretStr | None:
+        if v is not None:
+            k = v.get_secret_value()
+            if not k.startswith(GATEWAY_KEY_PREFIX) or len(k) < 36:
+                raise ValueError("quickstart_key must start with dpg_ and be at least 36 chars")
+        return v
+
+    @model_validator(mode="after")
+    def _modes(self) -> Settings:
+        if self.quickstart and self.config_yaml:
+            raise ValueError("quickstart and config_yaml are both set; use one")
+        if not self.quickstart and self.audit_hmac_key is None:
+            raise ValueError("DPDPGATE_AUDIT_HMAC_KEY is required (or set DPDPGATE_QUICKSTART=1)")
+        return self
 
 
 class _Strict(BaseModel):
@@ -158,10 +183,43 @@ class Registry:
 
     @classmethod
     def from_settings(cls, s: Settings) -> Registry:
-        text = s.config_yaml or s.config_path.read_text(encoding="utf-8")
-        raw = yaml.safe_load(text)
         ner = (
             NerOptions(s.ner_model_dir, s.ner_threads, s.ner_max_chars) if s.ner_model_dir else None
         )
         catalog = load_catalog(s.extension_dirs, ner)
+        if s.quickstart:
+            return cls(quickstart_config(s, catalog), catalog, s.master_key)
+        raw = yaml.safe_load(s.config_yaml or s.config_path.read_text(encoding="utf-8"))
         return cls(GatewayConfig.model_validate(raw), catalog, s.master_key)
+
+
+def quickstart_config(s: Settings, catalog: Catalog) -> GatewayConfig:
+    """Single-app config for trying DPDP Gate with no files. Logs the gateway key if generated."""
+    if s.quickstart_key is not None:
+        key, shown = s.quickstart_key.get_secret_value(), "(from DPDPGATE_QUICKSTART_KEY)"
+    else:
+        key = new_gateway_key()
+        shown = key
+    packs = sorted(catalog.packs)  # every loaded pack: built-ins, names if present, extensions
+    cfg = GatewayConfig(
+        apps=[
+            AppConfig(
+                id="quickstart",
+                tenant="local",
+                key_sha256=hash_key(key),
+                upstreams={
+                    "openai": UpstreamConfig(base_url=s.quickstart_openai_base_url),
+                    "anthropic": UpstreamConfig(base_url=s.quickstart_anthropic_base_url),
+                },
+                policy=Policy(packs=packs),
+            )
+        ]
+    )
+    logging.getLogger("dpdpgate").warning(
+        "QUICKSTART mode: packs %s; your app keeps its own OpenAI/Anthropic key.\n"
+        "  gateway key: %s\n  send it as header x-dpdpgate-key. Not for production: "
+        "use a config file (docs/DEPLOY.md).",
+        ", ".join(packs),
+        shown,
+    )
+    return cfg

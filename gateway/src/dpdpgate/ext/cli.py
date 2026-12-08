@@ -175,11 +175,23 @@ def cmd_list(a: argparse.Namespace) -> int:
         return 1
     dets = [{"id": k, "label": v.label} for k, v in sorted(cat.detectors.items())]
     packs = [
-        {"id": p.id, "version": p.version, "rules": [r.id for r in p.rules]}
+        {
+            "id": p.id,
+            "version": p.version,
+            "rules": [
+                {"id": r.id, "detector": r.detector, "action": r.action.value} for r in p.rules
+            ],
+        }
         for p in cat.packs.values()
     ]
-    text = "detectors:\n" + "\n".join(f"  {d['id']:<28} [{d['label']}]" for d in dets)
-    text += "\npacks:\n" + "\n".join(f"  {p['id']} {p['version']}" for p in packs)
+    lines = ["Packs and their rules (use rule ids in policy overrides):"]
+    for p in packs:
+        lines.append(f"  {p['id']} {p['version']}")
+        w = max((len(r["id"]) for r in p["rules"]), default=0)
+        lines += [f"    {r['id']:<{w}}  {r['action']:<9} {r['detector']}" for r in p["rules"]]
+    lines.append("Detectors:")
+    lines += [f"  {d['id']:<28} [{d['label']}]" for d in dets]
+    text = "\n".join(lines)
     _out({"detectors": dets, "packs": packs}, a.json, text)
     return 0
 
@@ -219,7 +231,10 @@ def cmd_scan(a: argparse.Namespace) -> int:
         Inspector.apply(body, OpenAI.walk_request, res)
         view = str(body["messages"][0]["content"])  # type: ignore[index]
         out["model_sees"] = view
-    lines = [f"{f['action']:<9} {f['rule']:<34} {f['value']!r}" for f in found] or ["nothing found"]
+    w = max((len(str(f["rule"])) for f in found), default=0)
+    lines = [f"{f['action']:<9} {f['rule']:<{w}}  {f['value']!r}" for f in found] or [
+        "nothing found"
+    ]
     _out(out, a.json, "\n".join(lines) + f"\ndecision: {out['decision']}\nmodel sees: {view}")
     return 0
 
@@ -244,7 +259,18 @@ def cmd_schema(a: argparse.Namespace) -> int:
     return 0
 
 
+def add_scan_args(c: argparse.ArgumentParser) -> None:
+    c.add_argument("dirs", type=Path, nargs="*", default=[], help="extension folders to load")
+    c.add_argument("--text", help="text to inspect (default: read stdin)")
+    c.add_argument("--packs", help="comma-separated packs (default: all loaded)")
+    c.add_argument("--json", action="store_true", help="machine-readable output")
+    c.set_defaults(fn=cmd_scan)
+
+
 def add_parser(sub: Any) -> None:
+    add_scan_args(
+        sub.add_parser("scan", help="show what DPDP Gate would remove from --text (no key needed)")
+    )
     ext = sub.add_parser("ext", help="create, test and inspect extensions")
     es = ext.add_subparsers(dest="ext_cmd", required=True)
 

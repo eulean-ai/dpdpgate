@@ -95,7 +95,7 @@ jobs:
         run: |
           bad=0
           for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
-            if ! git log -1 --format=%B "$c" | grep -q '^Signed-off-by: '; then
+            if ! grep -q '^Signed-off-by: ' <<< "$(git log -1 --format=%B "$c")"; then
               echo "missing Signed-off-by: $(git log -1 --format='%h %s' "$c")"; bad=1
             fi
           done

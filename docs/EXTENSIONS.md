@@ -3,9 +3,10 @@
 Status: v1 shipped 2026-12-08 (detectors, validators, rule packs, tooling). Later sections
 mark what is planned.
 
-Goal: any bank, hospital, insurer or government department adds its own identifiers, rules and
-integrations on top of DPDP Gate without forking it, in an afternoon, and keeps them private.
-How easy this is decides adoption.
+Any bank, hospital, insurer or government department can add its own identifiers and rules on
+top of DPDP Gate without forking it, and keep them private. Install the CLI with
+`uv tool install "dpdpgate @ git+https://github.com/eulean-ai/dpdpgate#subdirectory=gateway"`, or run any
+command below through `docker run --rm -v "$PWD:/work" -w /work ghcr.io/eulean-ai/dpdpgate dpdpgate ...`.
 
 ## Principles
 
@@ -16,8 +17,8 @@ How easy this is decides adoption.
    loader refuses an extension whose examples fail. This is what makes extensions safe to share.
 4. **Core knows no country, sector or company.** India itself ships as extensions (`in-core`
    detectors + `dpdp` pack). We use the same mechanism customers use.
-5. **Org extensions live in the org's own repo.** SBI's or Fortis's rules are confidential and
-   their names are trademarks; they mount their folder, they do not commit to ours. Public,
+5. **Org extensions live in the org's own repo.** A bank's or hospital's own rules are
+   confidential; it mounts its folder, it does not commit it to ours. Public,
    reusable sector packs (in-finance, in-health, in-gov) live in our repo or a community registry.
 
 ## Layers (later layers may tighten; loosening needs an explicit app-policy override)
@@ -54,7 +55,7 @@ the agent's work verifiable before anything loads.
 
 ```
 acme-bank/
-  extension.yaml        id, version, requires: dpdpgate>=0.3, owner, description
+  extension.yaml        id, version, requires: >=0.1, owner, description
   detectors/*.yaml      declarative detectors
   packs/*.yaml          rules: detector -> category, action, threshold, reason, legal ref
   plugins/*.py          optional code: detectors, actions, audit sinks, upstreams

@@ -2,24 +2,24 @@
 
 <p align="center">
   <b>Use any LLM without handing it your customers' Aadhaar numbers.</b><br>
-  Open source AI gateway that swaps Indian personal data for placeholders before prompts reach
-  OpenAI, Anthropic or any compatible model, and restores the real values in the answer.
-  An open source alternative to Protecto, and an India-ready alternative to LiteLLM + Presidio guardrails.
+  An open source gateway that sits between your app and the model. It replaces Indian personal
+  data with placeholders before the prompt leaves your network, and puts the real values back in
+  the answer.
   <br><br>
-  <a href="https://euleanai.com">Website</a> ·
-  <a href="docs/ARCHITECTURE.md">Docs</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="docs/DEPLOY.md">Deploy</a> ·
   <a href="https://github.com/eulean-ai/dpdpgate/issues">Issues</a> ·
   <a href="mailto:contact@euleanai.com">Contact</a>
 </p>
 
 <p align="center">
   <img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-17223b?style=for-the-badge">
-  <img alt="Added latency p95 under 5 ms" src="https://img.shields.io/badge/added%20latency-p95%20%3C%205%20ms-5b3e9e?style=for-the-badge">
+  <img alt="Status: early, v0.1" src="https://img.shields.io/badge/status-early%2C%20v0.1-5b3e9e?style=for-the-badge">
 </p>
 
 ## What it does
 
-Your app sends:
+Your app sends (every identifier in this repo is fake):
 
 ```text
 Customer Neha (Aadhaar 3588 1399 8697, PAN RXYPY7973A) says her refund to neha556@okaxis failed.
@@ -28,99 +28,178 @@ Customer Neha (Aadhaar 3588 1399 8697, PAN RXYPY7973A) says her refund to neha55
 The model receives:
 
 ```text
-Customer Neha (Aadhaar [AADHAAR_1], PAN [PAN_1]) says her refund to [UPI_1] failed.
+Customer [PERSON_1] (Aadhaar [AADHAAR_1], PAN [PAN_1]) says her refund to [UPI_1] failed.
 ```
 
-Your user gets the model's answer with the real values put back, streamed or not.
-Credentials in prompts (AWS, OpenAI, Anthropic, Razorpay keys...) are blocked with a 403 that names the
-rule and the location, never the value. Every decision is audited with masked values and keyed hashes,
-never raw personal data. You keep your own model and your own key.
+Your user gets the model's answer with the real values back, streamed or not. API keys and other
+credentials in a prompt stop the request instead. Every decision goes to an audit log that never
+contains the personal data itself. You keep your own model provider and your own API key.
 
-(All identifiers in this repo are synthetic.)
+Why it matters: under India's DPDP Act 2023, the company that sends customer data to a model
+provider is responsible for protecting it, and failing to take reasonable security safeguards
+can cost up to ₹250 crore (section 8(5) and the Schedule). DPDP Gate is one such safeguard, not
+compliance by itself: see [what it does not cover](#what-it-does-not-cover).
 
-## Features
+## Try it in two minutes
 
-- **Drop-in**: OpenAI-compatible `POST /v1/chat/completions` and Anthropic-native `POST /v1/messages`, streaming included. Change the base URL, nothing else.
-- **Validated Indian detectors**: Aadhaar (Verhoeff), PAN (holder type), GSTIN (mod-36 checksum), UPI, IFSC, mobile, card (Luhn), bank account, passport, voter ID, vehicle registration, email, API keys, passwords.
-- **Person names**: opt-in local ML model on CPU (no data leaves the gateway, no GPU), benchmarked on Indian names ([details](docs/NAMES.md)). Free like the rest.
-- **Extensions**: add your bank's or hospital's own identifiers and rules as a folder of YAML, written and tested by your coding agent ([guide](docs/EXTENSIONS.md)).
-- **Your policy**: allow, flag, tokenise and restore, redact or block, per app, with per-rule overrides.
-- **Rule packs are data**: DPDP is one YAML pack, secrets another. Add GDPR or HIPAA without code changes.
-- **Restore everywhere**: placeholders come back in streamed replies and inside tool-call arguments.
-- **Fast**: under 1.5 ms added per request at p95, under 5 ms at p95 up to 1,000 req/s ([benchmark](docs/BENCHMARK.md)).
-- **Secure by default**: gateway keys hashed, provider keys encrypted at rest, rate and size limits, non-root read-only container, pinned dependencies.
+**1. See what it catches.** No keys needed, and nothing leaves your machine:
 
-## Getting started
-
-| Option | For |
-|---|---|
-| **Self-host** (free, below) | Run it in your own network. Personal data never touches us. |
-| **Cloud** (waitlist) | Hosted by Eulean AI in an Indian region. [Join](mailto:contact@euleanai.com?subject=DPDP%20Gate%20cloud%20waitlist) |
-| **Managed in your network** | We run and support it inside your cloud account, with an SLA. [Talk to us](mailto:contact@euleanai.com?subject=DPDP%20Gate%20managed%20deployment) |
-
-### Ask your coding agent
+```bash
+docker run --rm ghcr.io/eulean-ai/dpdpgate dpdpgate scan \
+  --text "Refund for Neha, PAN RXYPY7973A, mobile 98200 12345, UPI neha556@okaxis"
+```
 
 ```text
-Put DPDP Gate (github.com/eulean-ai/dpdpgate) in front of this app's LLM calls:
-run the gateway with Docker, then change the OpenAI/Anthropic client base URL to it.
-Use only fake personal data when testing.
+tokenise  dpdp.pan     'RXYPY7973A'
+tokenise  dpdp.mobile  '98200 12345'
+tokenise  dpdp.upi     'neha556@okaxis'
+decision: tokenise
+model sees: Refund for Neha, PAN [PAN_1], mobile [PHONE_1], UPI [UPI_1]
 ```
 
-### Use it from your app
+Names need the optional ML model: use the `ghcr.io/eulean-ai/dpdpgate:ner` image (about 900 MB
+instead of 300 MB) and "Neha" becomes `[PERSON_1]` too.
+
+**2. Put it in front of your app:**
+
+```bash
+docker run --rm -p 127.0.0.1:8080:8080 -e DPDPGATE_QUICKSTART=1 ghcr.io/eulean-ai/dpdpgate
+```
+
+It prints a gateway key (`dpg_...`), a new one on every start; to keep one, pass
+`-e DPDPGATE_QUICKSTART_KEY=dpg_<at least 32 random characters>`. Your app keeps its own OpenAI
+or Anthropic key. Change the base URL and add one header:
 
 ```python
 from openai import OpenAI
-client = OpenAI(base_url="https://<gate>/v1", api_key="<provider key>",
-                default_headers={"x-dpdpgate-key": "dpg_..."})       # passthrough mode
-# or stored-key mode: OpenAI(base_url="https://<gate>/v1", api_key="dpg_...")
 
-from anthropic import Anthropic
-client = Anthropic(base_url="https://<gate>", api_key="dpg_...")      # stored-key mode
+client = OpenAI(
+    base_url="http://localhost:8080/v1",               # was https://api.openai.com/v1
+    default_headers={"x-dpdpgate-key": "dpg_..."},     # from the gateway's log
+)                                                      # OPENAI_API_KEY works as before
 ```
 
-Blocked requests return 403 with the rule, pack, data type, JSON path and reason (never the value).
+```python
+from anthropic import Anthropic
+
+client = Anthropic(base_url="http://localhost:8080", default_headers={"x-dpdpgate-key": "dpg_..."})
+```
+
+Quickstart is for trying it out. For production (a key and a policy per app, provider keys held
+by the gateway, audit to a file) follow [DEPLOY.md](docs/DEPLOY.md).
+
+Or ask your coding agent:
+
+```text
+Put DPDP Gate (github.com/eulean-ai/dpdpgate) in front of this app's LLM calls. Follow its
+README quickstart, then docs/DEPLOY.md. Use only fake personal data when testing.
+```
+
+## What it detects
+
+| Data | Default action | How it is checked |
+|---|---|---|
+| Aadhaar | placeholder | 12 digits with a valid check digit |
+| PAN / GSTIN | placeholder / flag | format and holder type; GSTIN checksum |
+| Mobile, email, UPI ID | placeholder | Indian number formats; known UPI handles |
+| Bank account / IFSC | placeholder / flag | account numbers only near words like "A/c" |
+| Payment card | removed | card check digit (Luhn) and issuer range |
+| Passport, voter ID, vehicle number | placeholder | format, plus nearby words for weak formats |
+| API keys / passwords | request stopped / removed | known key formats, randomness, nearby words |
+| Person names (optional) | placeholder | local ML model on your CPU ([accuracy](docs/NAMES.md)) |
+| Your own IDs: customer number, patient ID... | you choose | an [extension](docs/EXTENSIONS.md), a folder of YAML your coding agent can write and test |
+
+**placeholder**: the model sees `[AADHAAR_1]`, your user sees the real value. **removed**:
+replaced for good. **request stopped**: refused with a 403. **flag**: sent, and logged.
+
+## Set the policy per app
+
+In the gateway's config file ([DEPLOY.md](docs/DEPLOY.md); quickstart uses every rule set with
+default actions), each app gets its own policy:
+
+```yaml
+policy:
+  packs: [dpdp, secrets, names]             # the rule sets above
+  overrides:
+    dpdp.aadhaar: { action: block }         # this app must never send Aadhaar at all
+    dpdp.ifsc: { enabled: false }
+```
+
+## What a stopped request looks like
+
+```json
+{
+  "error": {
+    "type": "policy_violation",
+    "message": "Blocked by DPDP Gate policy. Rule 'secrets.api_key' (pack 'secrets') found SECRET in messages[0].content. Why: A credential in a prompt leaks to the model provider and its logs. ..."
+  },
+  "dpdpgate": {"blocked": true, "rules": [{"rule_id": "secrets.api_key", "type": "SECRET", "path": "messages[0].content"}]}
+}
+```
+
+It names the rule and where it matched, never the value. The audit record keeps only a masked
+value (`XXXXXXXXXXXXXXXXMNOP`) and a keyed hash.
+
+## Models and providers
+
+Chat Completions on any OpenAI-compatible API (`/v1/chat/completions`, with streaming and tool
+calls) and the Anthropic Messages API (`/v1/messages`). Not yet: the OpenAI Responses API,
+embeddings, legacy completions, AWS Bedrock.
+
+Tested against the live API: Anthropic. Tested with the official OpenAI and Anthropic SDKs
+against a mock server: both, including streaming. Same API, not yet tested by us: OpenAI live,
+Azure OpenAI, Gemini's OpenAI-compatible endpoint, vLLM, Ollama.
+
+## Speed
+
+The standard checks add under 1.5 ms at p95, and under 5 ms at p95 up to 1,000 requests per
+second, measured on one laptop against a mock provider; Linux server numbers are next
+([benchmark](docs/BENCHMARK.md)). Name detection adds about 13 ms for a short message and grows
+with length ([details](docs/NAMES.md#speed)).
+
+## What it does not cover
+
+This is v0.1: new, and not yet reviewed by a third party. Know what passes through:
+
+- **Data it does not detect:** addresses, dates of birth, balances and other free-text details;
+  bank account numbers without a nearby word like "A/c"; names in Indian scripts (Devanagari,
+  Tamil...). Images and files in prompts are not inspected.
+- **Placeholders** are restored when the model copies them exactly (`[PAN_1]`), which current
+  models do; a paraphrased placeholder stays a placeholder in the answer.
+- **Model answers** are checked and logged, not changed.
+- **Compliance:** the rest of each prompt still goes to your model provider, possibly abroad.
+  Consent, purpose limits, cross-border transfer (DPDP Act section 16) and sector rules such as
+  RBI's outsourcing and data-localisation directions remain your responsibility.
+- **Operations:** single node, config read at start, no admin UI; if the audit log cannot be
+  written the request still completes (logged as an error). Roadmap in
+  [ARCHITECTURE.md](docs/ARCHITECTURE.md#8-v1-plan).
+
+## Ways to run it
+
+| | |
+|---|---|
+| **Self-host** (free) | In your own network; personal data never touches us. [DEPLOY.md](docs/DEPLOY.md) |
+| **Cloud** (waitlist) | Hosted by Eulean AI in an Indian region. [Join](mailto:contact@euleanai.com?subject=DPDP%20Gate%20cloud%20waitlist) |
+| **Managed in your network** | We run and support it in your cloud account, with an SLA. [Talk to us](mailto:contact@euleanai.com?subject=DPDP%20Gate%20managed%20deployment) |
 
 ## Develop
 
 ```bash
 cd gateway
-uv sync
-uv run pytest                         # 134 tests: detectors, streaming restore, controls, real-SDK e2e
-uv run ruff check . && uv run mypy    # lint + strict types
-uv run python bench/latency.py        # latency benchmark
+uv sync --all-extras
+uv run pytest                          # tests
+uv run ruff check . && uv run mypy     # lint, strict types
 ```
 
-Run locally against your own config:
+Read [CONTRIBUTING.md](CONTRIBUTING.md) (fake data only, commits signed off), and
+[AGENTS.md](AGENTS.md) if a coding agent does the work. New detectors and rule packs are the most
+useful contributions.
 
-```bash
-uv run dpdpgate new-key               # gateway key + sha256 for the config
-uv run dpdpgate new-master-key        # DPDPGATE_MASTER_KEY (encrypts stored provider keys)
-cp config/gateway.example.yaml config/gateway.yaml   # edit; config/*.yaml is gitignored
-DPDPGATE_AUDIT_HMAC_KEY=... DPDPGATE_CONFIG_PATH=config/gateway.yaml uv run dpdpgate serve
-```
+## Open source and paid
 
-## Self-host
+Everything here is Apache-2.0, including every detector and rule pack, ML ones too. Paid features
+for security teams and DPOs (SSO, roles, signed audit, evidence reports) will live in `ee/` under
+a separate licence; none exist yet ([ee/README.md](ee/README.md)).
 
-`gateway/Dockerfile` (non-root, read-only FS, digest-pinned) and `deploy/docker-compose.yml`.
-Railway demo infra in `.railway/railway.ts` (`npm ci && railway config plan`).
-
-Only synthetic personal data is used anywhere in this repo (`dpdpgate.fakes`).
-
-## Open source vs paid
-
-Everything is Apache-2.0, including every detector (ML ones too) and every rule pack, except `ee/`
-directories. Those hold features for security teams and DPOs (SSO/SCIM, roles, signed audit,
-DPO evidence reports) and need a licence key. See [ee/README.md](ee/README.md).
-
-## Contributing
-
-New detectors and rule packs are the most useful contributions. Read [CONTRIBUTING.md](CONTRIBUTING.md)
-(commits need a DCO sign-off; fake data only).
-
-## Security
-
-Report vulnerabilities to security@euleanai.com, not in public issues. See [SECURITY.md](SECURITY.md).
-
-## License
-
-[Apache-2.0](LICENSE), except `ee/` directories ([ee/LICENSE](ee/LICENSE)). Copyright Eulean AI Pvt Ltd.
+Security issues: security@euleanai.com, not public issues ([SECURITY.md](SECURITY.md)).
+Licence: [Apache-2.0](LICENSE). Built by Eulean AI Pvt Ltd, India ([contact@euleanai.com](mailto:contact@euleanai.com)).

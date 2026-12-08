@@ -1,0 +1,10 @@
+# DPDP Gate docs
+
+| Read this | When you want to |
+|---|---|
+| [README](../README.md) | Try it in two minutes and see what it does |
+| [DEPLOY.md](DEPLOY.md) | Run it for real: config, keys, Docker, settings |
+| [EXTENSIONS.md](EXTENSIONS.md) | Add your organisation's own identifiers and rules |
+| [NAMES.md](NAMES.md) | Turn on person-name detection; accuracy and speed |
+| [BENCHMARK.md](BENCHMARK.md) | Check the added latency claims |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Understand the design, security posture and roadmap |

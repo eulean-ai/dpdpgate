@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    if a.cmd == "ext":
+    if a.cmd in ("ext", "scan"):
         return int(a.fn(a))
 
     if a.cmd == "new-key":

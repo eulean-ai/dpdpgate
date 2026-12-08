@@ -1,0 +1,60 @@
+# Publishes container images to ghcr.io/eulean-ai/dpdpgate (amd64 + arm64) with SBOM and
+# provenance attestations. main -> :main and :main-ner; tag vX.Y.Z -> :X.Y.Z, :latest, :X.Y.Z-ner, :ner
+name: image
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        target: [core, ner]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: arm64 emulation
+        run: docker run --privileged --rm tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0 --install arm64
+      - name: tags
+        id: tags
+        env:
+          REF: ${{ github.ref }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          img=ghcr.io/eulean-ai/dpdpgate
+          sfx=$([ "$TARGET" = ner ] && echo "-ner" || echo "")
+          if [ "${REF#refs/tags/v}" != "$REF" ]; then
+            v=${REF#refs/tags/v}
+            latest=$([ "$TARGET" = ner ] && echo "ner" || echo "latest")
+            echo "list=-t $img:$v$sfx -t $img:$latest" >> "$GITHUB_OUTPUT"
+          else
+            echo "list=-t $img:main$sfx" >> "$GITHUB_OUTPUT"
+          fi
+      - name: build and push
+        working-directory: gateway
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+          TAGS: ${{ steps.tags.outputs.list }}
+          TARGET: ${{ matrix.target }}
+          SRC: ${{ github.server_url }}/${{ github.repository }}
+          REV: ${{ github.sha }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          docker buildx create --use --name multi >/dev/null
+          # shellcheck disable=SC2086
+          docker buildx build --push --platform linux/amd64,linux/arm64 \
+            --target "$TARGET" --provenance=mode=max --sbom=true \
+            --label org.opencontainers.image.source="$SRC" \
+            --label org.opencontainers.image.revision="$REV" \
+            --label org.opencontainers.image.licenses=Apache-2.0 \
+            --label "org.opencontainers.image.description=DPDP Gate: AI gateway that keeps Indian personal data out of LLM prompts" \
+            $TAGS .
