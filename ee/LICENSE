@@ -1,0 +1,17 @@
+DPDP Gate Enterprise License
+
+Copyright 2026 Eulean AI Pvt Ltd. All rights reserved.
+
+The source code in this "ee" directory (and any other directory named "ee")
+is made available for reading, auditing and evaluation only. Using it in
+production, or running it with the enterprise features enabled, requires a
+valid license key and agreement from Eulean AI Pvt Ltd.
+
+You may modify these files for evaluation and to contribute changes back.
+You may not distribute, sublicense or sell them, or remove or circumvent
+the license-key checks.
+
+Everything outside "ee" directories is licensed under the Apache License,
+Version 2.0 (see /LICENSE).
+
+DRAFT: pending legal review before the repository is made public.
