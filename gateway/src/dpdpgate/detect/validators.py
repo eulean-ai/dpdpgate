@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 _VERHOEFF_D = (
     (0, 1, 2, 3, 4, 5, 6, 7, 8, 9),
     (1, 2, 3, 4, 0, 6, 7, 8, 9, 5),
@@ -83,3 +85,36 @@ def gstin_valid(gstin: str) -> bool:
     if len(g) != 15 or any(ch not in _B36 for ch in g):
         return False
     return gstin_check_char(g[:14]) == g[14]
+
+
+def mod97_valid(digits: str) -> bool:
+    """ISO 7064 MOD 97-10 (as used by IBAN/LEI after letter->number mapping): value mod 97 == 1."""
+    s = "".join(str(_B36.index(ch)) for ch in digits.upper()) if digits.isalnum() else ""
+    return bool(s) and int(s) % 97 == 1
+
+
+# Named validators for declarative (YAML) detectors. Input is the normalised match.
+# Adding one here is a core change: extensions reference them by name only.
+NAMED: dict[str, Callable[[str], bool]] = {
+    "luhn": luhn_valid,
+    "verhoeff": verhoeff_valid,
+    "gstin": gstin_valid,
+    "mod97": mod97_valid,
+}
+
+
+def with_check(algo: str, value: str) -> str | None:
+    """Return `value` with its check digit(s) corrected for `algo` (value already normalised).
+
+    Lets extension authors (and agents) produce valid fake examples. None if not applicable.
+    """
+    if algo == "luhn" and value.isdigit() and len(value) >= 2:
+        return value[:-1] + luhn_check_digit(value[:-1])
+    if algo == "verhoeff" and value.isdigit() and len(value) >= 2:
+        return value[:-1] + verhoeff_check_digit(value[:-1])
+    if algo == "gstin" and len(value) == 15 and all(c in _B36 for c in value.upper()):
+        return value[:14] + gstin_check_char(value[:14].upper())
+    if algo == "mod97" and value.isdigit() and len(value) >= 3:
+        body = value[:-2]
+        return body + f"{98 - int(body + '00') % 97:02d}"
+    return None

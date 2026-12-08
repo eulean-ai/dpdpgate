@@ -1,0 +1,15 @@
+id: acme.bank.cif
+label: CUSTOMER_ID
+description: Customer information file (CIF) number, "CIF" + 10 digits with a Luhn check digit.
+pattern: 'CIF ?\d{10}'
+ignore_case: true
+validate: luhn
+normalize: digits
+confidence: 0.95
+examples:
+  match:
+    - "Customer CIF4001234568 called about a blocked card"
+    - "cif 4001234568 needs re-KYC"
+  no_match:
+    - "CIF 4001234560 has a wrong check digit"
+    - "CIF 40012345681 is too long"

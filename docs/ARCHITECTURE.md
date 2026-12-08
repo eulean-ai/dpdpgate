@@ -56,8 +56,11 @@ BH series), passport, voter ID (EPIC), secrets (known prefixes incl. Razorpay, e
 Confidence: validation sets a base; nearby context words ("aadhaar", "PAN", "passport", "A/c") raise it.
 Weak formats (passport, voter ID: plain letter+digit shapes) score below the default threshold unless context is present.
 
-ML detectors (M4): names/addresses via small CPU NER, prompt injection via small CPU classifier. Both behind
-the same `Detector` contract, so packs reference them like any other detector. They get their own latency budget.
+ML detectors: person names ship (pack `names`, detector `ner.person`): GLiNER PII model, int8 ONNX on CPU
+via onnxruntime (no torch), loaded from a local folder pinned by revision + sha256, telemetry off and no
+network at runtime. Inspection runs in a worker thread when an ML detector is active; text over
+`DPDPGATE_NER_MAX_CHARS` is refused (413), never skipped. Accuracy and latency: [NAMES.md](NAMES.md).
+Planned: addresses, prompt-injection classifier, behind the same `Detector` contract.
 
 ## 4. Actions
 
@@ -118,7 +121,7 @@ after the switch, one worker holds 1000 req/s at +0.3 ms p95. httpx remains a de
 | **M1 gateway core** (done) | OpenAI + Anthropic passthrough incl. streaming, deterministic Indian detectors + secrets, packs, policy overrides, tokenise/restore (incl. streaming + tool args), redact, block, audit JSONL, Docker, bench | 105 tests green incl. control tests and real-SDK e2e; p95 added < 50 ms |
 | **M2 control plane** | Postgres (tenants, users, apps, gateway keys, encrypted provider keys, policies, audit), Alembic migrations, admin API, policy hot reload, shared rate limit, audit export CSV + PDF evidence report per date range, fail-closed audit option | export reproduces a date range exactly; policy edit takes effect without restart |
 | **M3 web UI** | React + Vite + TS: login (multi-tenant, roles), playground (paste fake PII, see redaction live, streaming), policy editor, audit dashboard, API key management | playwright e2e for each screen |
-| **M4 ML detectors** | names/addresses NER on CPU (candidates: GLiNER small/multi, ai4bharat IndicNER, spaCy); build a synthetic Indian-name eval set (Hindi, Tamil, Bengali, Punjabi, Marathi names in English and native script); prompt-injection classifier on CPU (candidates: Prompt-Guard class, deberta-v3 injection models) via ONNX; document precision/recall and latency | published accuracy table; ML path p95 budget defined and met |
+| **M4 ML detectors** (names done) | names/addresses NER on CPU (candidates: GLiNER small/multi, ai4bharat IndicNER, spaCy); build a synthetic Indian-name eval set (Hindi, Tamil, Bengali, Punjabi, Marathi names in English and native script); prompt-injection classifier on CPU (candidates: Prompt-Guard class, deberta-v3 injection models) via ONNX; document precision/recall and latency | published accuracy table; ML path p95 budget defined and met |
 | **M5 demo + hardening** | Railway demo, provider matrix (Azure OpenAI deployments, Gemini OpenAI endpoint, Bedrock SigV4, vLLM, Ollama), self-host guide, threat model, load test on a Linux host | demo URL live; every provider in the matrix tested |
 | later | MCP + A2A inspection, agent discovery, human Y/N approvals, LLM judge, GDPR/HIPAA packs | - |
 
@@ -140,3 +143,5 @@ customer's cloud (BYOC), enterprise license + support SLA. Contributions under D
 - Placeholders rely on the model copying `[LABEL_n]` verbatim; models do this reliably in practice, but
   paraphrased placeholders are not restored. M2 option: a short system hint telling the model to keep them.
 - Audit sink is a local JSONL file with a synchronous write per request.
+- Name detection: romanised names only (native scripts not yet); about 0.4 ms per word on 4 CPU threads,
+  so very long prompts (RAG) add hundreds of ms. See [NAMES.md](NAMES.md).

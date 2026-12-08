@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 import uuid
@@ -17,6 +18,7 @@ from fastapi.responses import Response, StreamingResponse
 from . import __version__
 from .audit import AuditEvent, AuditSink, Hasher, JsonlSink, now, records
 from .config import GATEWAY_KEY_PREFIX, AppRuntime, Registry, Settings, UpstreamConfig
+from .detect.base import DetectionRefused
 from .inspect import Finding, Inspection, Inspector
 from .proxy.protocols import Anthropic, OpenAI, restore_visitor
 from .proxy.sse import SSEDecoder
@@ -249,10 +251,16 @@ def create_app(
             # Audit failure must be loud. M2: fail-closed option per tenant.
             log.exception("audit write failed request_id=%s", ctx.request_id)
 
-    def scan_response(rt: AppRuntime, texts: list[str]) -> list[Finding]:
+    async def scan_response(rt: AppRuntime, texts: list[str]) -> tuple[list[Finding], str | None]:
+        """Audit-only scan of the model's answer (already on its way to the client)."""
         if not rt.cfg.policy.inspect_response or not texts:
-            return []
-        return rt.inspector.scan("".join(texts), "response")
+            return [], None
+        text = "".join(texts)
+        if rt.inspector.offload:
+            found, skipped = await asyncio.to_thread(rt.inspector.scan_lenient, text, "response")
+        else:
+            found, skipped = rt.inspector.scan_lenient(text, "response")
+        return found, (f"response_not_scanned_by:{','.join(skipped)}" if skipped else None)
 
     # ------------------------------------------------------------------ core handler
 
@@ -277,7 +285,13 @@ def create_app(
             ctx.model = body.get("model") if isinstance(body.get("model"), str) else None
             ctx.stream = body.get("stream") is True
 
-            insp = rt.inspector.inspect(body, proto.walk_request)
+            try:
+                if rt.inspector.offload:  # ML detectors: keep the event loop free
+                    insp = await asyncio.to_thread(rt.inspector.inspect, body, proto.walk_request)
+                else:
+                    insp = rt.inspector.inspect(body, proto.walk_request)
+            except DetectionRefused as e:
+                raise GatewayError(413, "request_too_large", str(e)) from None
             ctx.inspection = insp
             if insp.blocking:
                 ctx.gateway_ms = (time.perf_counter() - ctx.t0) * 1000
@@ -330,6 +344,7 @@ def create_app(
                 headers=resp_headers(None, ctx),
             )
         resp_findings: list[Finding] = []
+        resp_note: str | None = None
         if upstream.status == 200 and upstream.headers.get("content-type", "").startswith(
             "application/json"
         ):
@@ -345,11 +360,11 @@ def create_app(
                     return t
 
                 proto.walk_response(out, collect)
-                resp_findings = scan_response(rt, texts)
+                resp_findings, resp_note = await scan_response(rt, texts)
                 if insp.vault:
                     proto.walk_response(out, restore_visitor(insp.vault))
                     content = orjson.dumps(out)
-        audit(ctx, resp_findings)
+        audit(ctx, resp_findings, error=resp_note)
         return Response(
             content,
             status_code=upstream.status,
@@ -376,7 +391,12 @@ def create_app(
             error = f"upstream_stream_error:{e.kind}"
         finally:
             upstream.close()
-            audit(ctx, scan_response(rt, tx.raw_text), error=error)
+            try:
+                found, note = await scan_response(rt, tx.raw_text)
+            except asyncio.CancelledError:  # client went away mid-scan: still audit the request
+                audit(ctx, [], error=error or "response_scan_cancelled")
+                raise
+            audit(ctx, found, error=error or note)
 
     # ------------------------------------------------------------------ routes
 

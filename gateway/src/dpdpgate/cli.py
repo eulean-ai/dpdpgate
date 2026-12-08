@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import getpass
 import sys
+from pathlib import Path
 
 from cryptography.fernet import Fernet
 
 from .config import hash_key, new_gateway_key
+from .ext.cli import add_parser as add_ext_parser
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -24,7 +26,33 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8080)
     serve.add_argument("--workers", type=int, default=1)
+    add_ext_parser(sub)
+    models = sub.add_parser("models", help="fetch or verify the pinned ML model (name detection)")
+    ms = models.add_subparsers(dest="models_cmd", required=True)
+    for name, helptext in (
+        ("fetch", "download the pinned name model (sha256-checked) into --dir"),
+        ("verify", "check the files in --dir against the pinned sha256"),
+    ):
+        m = ms.add_parser(name, help=helptext)
+        m.add_argument("--dir", type=Path, required=True)
     a = p.parse_args(argv)
+
+    if a.cmd == "models":
+        from .ner.models import NAMES_MODEL, ModelError, fetch, verify
+
+        try:
+            (fetch if a.models_cmd == "fetch" else verify)(NAMES_MODEL, a.dir)
+        except (ModelError, OSError) as e:
+            print(e, file=sys.stderr)
+            return 1
+        print(
+            f"ok {NAMES_MODEL.name} ({NAMES_MODEL.license}) in {a.dir}. "
+            f"Set DPDPGATE_NER_MODEL_DIR={a.dir} and add pack 'names' to a policy."
+        )
+        return 0
+
+    if a.cmd == "ext":
+        return int(a.fn(a))
 
     if a.cmd == "new-key":
         k = new_gateway_key()

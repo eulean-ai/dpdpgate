@@ -41,7 +41,9 @@ never raw personal data. You keep your own model and your own key.
 ## Features
 
 - **Drop-in**: OpenAI-compatible `POST /v1/chat/completions` and Anthropic-native `POST /v1/messages`, streaming included. Change the base URL, nothing else.
-- **Validated Indian detectors**: Aadhaar (Verhoeff), PAN (holder type), GSTIN (mod-36 checksum), UPI, IFSC, mobile, card (Luhn), bank account, passport, voter ID, vehicle registration, email, API keys, passwords. Names and addresses via a local ML model are in development, free like the rest.
+- **Validated Indian detectors**: Aadhaar (Verhoeff), PAN (holder type), GSTIN (mod-36 checksum), UPI, IFSC, mobile, card (Luhn), bank account, passport, voter ID, vehicle registration, email, API keys, passwords.
+- **Person names**: opt-in local ML model on CPU (no data leaves the gateway, no GPU), tuned and benchmarked on Indian names ([details](docs/NAMES.md)). Free like the rest.
+- **Extensions**: add your bank's or hospital's own identifiers and rules as a folder of YAML, written and tested by your coding agent ([guide](docs/EXTENSIONS.md)).
 - **Your policy**: allow, flag, tokenise and restore, redact or block, per app, with per-rule overrides.
 - **Rule packs are data**: DPDP is one YAML pack, secrets another. Add GDPR or HIPAA without code changes.
 - **Restore everywhere**: placeholders come back in streamed replies and inside tool-call arguments.
@@ -83,7 +85,7 @@ Blocked requests return 403 with the rule, pack, data type, JSON path and reason
 ```bash
 cd gateway
 uv sync
-uv run pytest                         # 108 tests: detectors, streaming restore, controls, real-SDK e2e
+uv run pytest                         # 134 tests: detectors, streaming restore, controls, real-SDK e2e
 uv run ruff check . && uv run mypy    # lint + strict types
 uv run python bench/latency.py        # latency benchmark
 ```

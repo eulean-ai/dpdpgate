@@ -20,8 +20,9 @@ from cryptography.fernet import Fernet
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from .catalog import Catalog, NerOptions, load_catalog
 from .inspect import Inspector
-from .policy import CompiledPolicy, Policy, RulePack, compile_policy, load_builtin_packs
+from .policy import CompiledPolicy, Policy, compile_policy
 
 GATEWAY_KEY_PREFIX = "dpg_"
 ProviderKind = Literal["openai", "anthropic"]
@@ -34,7 +35,12 @@ class Settings(BaseSettings):
     # Inline registry YAML, wins over config_path. For PaaS (Railway) where files are awkward.
     # Holds only key hashes and env-var names, never secrets.
     config_yaml: str | None = None
-    extra_pack_dirs: list[Path] = Field(default_factory=list)
+    # Extension folders (or folders of extension folders). Env: JSON list.
+    extension_dirs: list[Path] = Field(default_factory=list)
+    # Person-name detection (pack 'names'): local model folder from `dpdpgate models fetch`.
+    ner_model_dir: Path | None = None
+    ner_threads: int = Field(default=2, ge=1, le=64)  # onnxruntime threads per inference
+    ner_max_chars: int = Field(default=20_000, ge=1)  # longer texts are refused, not skipped
     master_key: SecretStr | None = None  # Fernet key; required only if any app stores a key
     audit_hmac_key: SecretStr  # keys the value hashes in audit records; required
     audit_log_path: Path | None = None  # JSONL audit sink; stdout if unset
@@ -112,11 +118,11 @@ class Registry:
     def __init__(
         self,
         cfg: GatewayConfig,
-        packs: dict[str, RulePack],
+        catalog: Catalog,
         master_key: SecretStr | None,
         env: Mapping[str, str] | None = None,
     ) -> None:
-        self.packs = packs
+        self.catalog = catalog
         env = os.environ if env is None else env
         self._env_keys: dict[str, str] = {}
         self._fernet = Fernet(master_key.get_secret_value().encode()) if master_key else None
@@ -137,7 +143,7 @@ class Registry:
                     if not val:  # fail fast: a missing key must not surface as upstream 401s
                         raise ValueError(f"app {app.id}/{kind}: env var {up.key_env} is not set")
                     self._env_keys[up.key_env] = val
-            compiled = compile_policy(app.policy, packs)
+            compiled = compile_policy(app.policy, catalog)
             self._by_hash[app.key_sha256] = AppRuntime(app, compiled, Inspector(compiled))
 
     def lookup(self, gateway_key: str) -> AppRuntime | None:
@@ -154,6 +160,8 @@ class Registry:
     def from_settings(cls, s: Settings) -> Registry:
         text = s.config_yaml or s.config_path.read_text(encoding="utf-8")
         raw = yaml.safe_load(text)
-        return cls(
-            GatewayConfig.model_validate(raw), load_builtin_packs(s.extra_pack_dirs), s.master_key
+        ner = (
+            NerOptions(s.ner_model_dir, s.ner_threads, s.ner_max_chars) if s.ner_model_dir else None
         )
+        catalog = load_catalog(s.extension_dirs, ner)
+        return cls(GatewayConfig.model_validate(raw), catalog, s.master_key)
