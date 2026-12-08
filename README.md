@@ -42,7 +42,7 @@ never raw personal data. You keep your own model and your own key.
 
 - **Drop-in**: OpenAI-compatible `POST /v1/chat/completions` and Anthropic-native `POST /v1/messages`, streaming included. Change the base URL, nothing else.
 - **Validated Indian detectors**: Aadhaar (Verhoeff), PAN (holder type), GSTIN (mod-36 checksum), UPI, IFSC, mobile, card (Luhn), bank account, passport, voter ID, vehicle registration, email, API keys, passwords.
-- **Person names**: opt-in local ML model on CPU (no data leaves the gateway, no GPU), tuned and benchmarked on Indian names ([details](docs/NAMES.md)). Free like the rest.
+- **Person names**: opt-in local ML model on CPU (no data leaves the gateway, no GPU), benchmarked on Indian names ([details](docs/NAMES.md)). Free like the rest.
 - **Extensions**: add your bank's or hospital's own identifiers and rules as a folder of YAML, written and tested by your coding agent ([guide](docs/EXTENSIONS.md)).
 - **Your policy**: allow, flag, tokenise and restore, redact or block, per app, with per-rule overrides.
 - **Rule packs are data**: DPDP is one YAML pack, secrets another. Add GDPR or HIPAA without code changes.
