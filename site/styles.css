@@ -49,8 +49,8 @@ code { font: 0.92em var(--mono); }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding-block: 1.25rem; flex-wrap: wrap;
 }
-.mark { font-weight: 700; font-size: 1.125rem; text-decoration: none; }
-.mark-box { font-family: var(--mono); color: var(--stamp); margin-right: 0.15rem; }
+.mark { font-weight: 700; font-size: 1.125rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
+.mark-box { flex: none; }
 .top nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .top nav a { text-decoration: none; color: var(--muted); }
 .top nav a:hover { color: var(--ink); }

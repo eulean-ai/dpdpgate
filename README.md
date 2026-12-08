@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-mark-dark.svg">
+    <img src="docs/assets/logo-mark.svg" alt="" width="72" height="72">
+  </picture>
+</p>
+
 <h1 align="center">DPDP Gate</h1>
 
 <p align="center">
