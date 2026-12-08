@@ -5,10 +5,11 @@ finds them with a small ML model that runs on the gateway's own CPU: nothing is 
 
 ## Turn it on
 
+Use the `ghcr.io/eulean-ai/dpdpgate:ner` image: the model is inside, checked at startup.
+Without Docker:
+
 ```bash
-docker build --target ner -t dpdpgate:ner gateway     # image with the model baked in
-# or, without Docker:
-uv sync --extra ner
+uv tool install "dpdpgate[ner] @ git+https://github.com/eulean-ai/dpdpgate#subdirectory=gateway"
 dpdpgate models fetch --dir /opt/dpdpgate/models/names   # pinned revision, sha256-checked
 export DPDPGATE_NER_MODEL_DIR=/opt/dpdpgate/models/names
 ```
@@ -17,7 +18,7 @@ Then add the pack to an app's policy: `packs: [dpdp, secrets, names]`. Names are
 default (`Rahul Sharma` becomes `[PERSON_1]`, and the answer gets the real name back); override
 per app like any rule, e.g. `names.person: { action: redact }`.
 
-Try it: `dpdpgate ext scan --packs dpdp,names --text "Refund for Gurpreet Singh Bains, UPI gurpreet.b@okhdfc"`
+Try it: `dpdpgate scan --packs dpdp,names --text "Refund for Gurpreet Singh Bains, UPI gurpreet.b@okhdfc"`
 
 ```
 tokenise  names.person   'Gurpreet Singh Bains'

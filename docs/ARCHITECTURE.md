@@ -1,6 +1,6 @@
 # DPDP Gate - Architecture and v1 plan
 
-Status: M1 built (2026-12-06). Owner lane: dpdp. Product of Eulean AI Pvt Ltd.
+Design notes and roadmap. Product of Eulean AI Pvt Ltd.
 
 ## 1. What it does
 
@@ -107,11 +107,9 @@ after the switch, one worker holds 1000 req/s at +0.3 ms p95. httpx remains a de
 ## 7. Deploy
 
 - Self-host: `gateway/Dockerfile`, `deploy/docker-compose.yml` (gateway; `--profile demo` adds a mock LLM).
-- Railway demo: project `dpdpgate`, service `gateway`, region asia-southeast1 (Singapore, nearest to India).
-  Infra as code in `.railway/railway.ts` (`railway config plan` / `apply`); Railway's old `railway.json`
-  format was retired on 2026-12-01. Variables are unmanaged by IaC: secrets live only in Railway.
-  The registry comes from `DPDPGATE_CONFIG_YAML` (hashes and env-var names only) and the provider key from
-  `ANTHROPIC_API_KEY` via `key_mode: env`.
+- Production guide: [DEPLOY.md](DEPLOY.md).
+- Our demo instance (fake data only) runs on a PaaS from `.railway/railway.ts`; its config comes from
+  `DPDPGATE_CONFIG_YAML` (hashes and env-var names only) and the provider key from an env var.
 - Scale-out: stateless except the in-process rate limiter (M2 moves it to Postgres/Redis).
 
 ## 8. v1 plan

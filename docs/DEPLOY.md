@@ -2,7 +2,12 @@
 
 Quickstart (`DPDPGATE_QUICKSTART=1`) is for trying it. For anything real, use a config file:
 it gives each app its own gateway key, its own policy and, optionally, a provider key the app
-never sees.
+never sees. The steps below use files from this repository:
+`git clone https://github.com/eulean-ai/dpdpgate && cd dpdpgate`.
+
+The CLI without Docker:
+`uv tool install "dpdpgate @ git+https://github.com/eulean-ai/dpdpgate#subdirectory=gateway"`
+(`dpdpgate[ner] @ ...` for names), then `dpdpgate --help`.
 
 ## 1. Generate secrets
 
@@ -59,9 +64,26 @@ docker compose -f deploy/docker-compose.yml up -d
 The compose file runs the container read-only, non-root, with all capabilities dropped, and
 binds to 127.0.0.1: put your own TLS proxy or load balancer in front. Health: `GET /healthz`.
 
-Images: `ghcr.io/eulean-ai/dpdpgate:<version>` (core) and `:<version>-ner` (with the name
-model), for amd64 and arm64. Pin a version in production with `DPDPGATE_IMAGE` (see the top of
-the compose file); `:main` follows the main branch.
+Images, for amd64 and arm64, with an SBOM and build provenance attached:
+
+| Tag | |
+|---|---|
+| `ghcr.io/eulean-ai/dpdpgate:latest`, `:<version>` | core |
+| `ghcr.io/eulean-ai/dpdpgate:ner`, `:<version>-ner` | core plus the name model |
+| `:main`, `:main-ner` | latest main branch, for testing |
+
+Pin a version in production with `DPDPGATE_IMAGE` (see the top of the compose file).
+
+Extensions: mount the folder and point the gateway at it, e.g. add
+`- ./extensions:/etc/dpdpgate/extensions:ro` to the compose volumes and set
+`DPDPGATE_EXTENSION_DIRS='["/etc/dpdpgate/extensions"]'`.
+
+## Availability
+
+The gateway keeps no state between requests (placeholder values live in memory for one request
+only and are never written anywhere), so run two or more containers behind your load balancer for
+failover. If every gateway is down, your app's LLM calls fail; they never bypass the gateway
+unless your app is coded to. Rate limits are counted per process today.
 
 ## Settings
 
@@ -79,11 +101,25 @@ the compose file); `:main` follows the main branch.
 | `DPDPGATE_NER_THREADS` / `DPDPGATE_NER_MAX_CHARS` | 2 / 20000 | name model CPU threads; longer messages get 413 |
 | `WORKERS` / `PORT` | 1 / 8080 | uvicorn worker processes / port |
 
+## Errors your app can get
+
+| Status | Meaning |
+|---|---|
+| 401 | missing or wrong `x-dpdpgate-key` |
+| 403 `policy_violation` | a rule stopped the request; the body names the rule and JSON path |
+| 413 | body over `DPDPGATE_MAX_BODY_BYTES`, or a message too long for name detection |
+| 429 | app over its rate limit |
+| 502 / 504 | the model provider is unreachable / timed out |
+
+Errors use the same JSON shape as OpenAI or Anthropic, so SDKs raise their usual exceptions.
+
 ## Audit log
 
-One JSON line per request: app, model, decision, and per finding the rule, JSON path,
-confidence, a masked value (`XXXXXXXXXXXXXXXXMNOP`) and a keyed hash, so you can count repeats of
-the same value without storing it. Raw personal data is never written.
+One JSON line per request (to `DPDPGATE_AUDIT_LOG_PATH`, else stdout): app, model, decision, and
+per finding the rule, JSON path, confidence, a masked value (`XXXXXXXXXXXXXXXXMNOP`) and a keyed
+hash, so you can count repeats of the same value without storing it. Raw personal data is never
+written. If a write fails, the error is logged and the request still completes; a fail-closed
+option is planned.
 
 ## Known limits
 

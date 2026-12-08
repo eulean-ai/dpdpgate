@@ -19,7 +19,7 @@
 
 ## What it does
 
-Your app sends:
+Your app sends (every identifier in this repo is fake):
 
 ```text
 Customer Neha (Aadhaar 3588 1399 8697, PAN RXYPY7973A) says her refund to neha556@okaxis failed.
@@ -37,7 +37,8 @@ contains the personal data itself. You keep your own model provider and your own
 
 Why it matters: under India's DPDP Act 2023, the company that sends customer data to a model
 provider is responsible for protecting it, and failing to take reasonable security safeguards
-can cost up to ₹250 crore (section 8(5) and the Schedule). Every identifier in this repo is fake.
+can cost up to ₹250 crore (section 8(5) and the Schedule). DPDP Gate is one such safeguard, not
+compliance by itself: see [what it does not cover](#what-it-does-not-cover).
 
 ## Try it in two minutes
 
@@ -56,17 +57,18 @@ decision: tokenise
 model sees: Refund for Neha, PAN [PAN_1], mobile [PHONE_1], UPI [UPI_1]
 ```
 
-Names need the optional ML model: use the `ghcr.io/eulean-ai/dpdpgate:ner` image and "Neha"
-becomes `[PERSON_1]` too.
+Names need the optional ML model: use the `ghcr.io/eulean-ai/dpdpgate:ner` image (about 900 MB
+instead of 300 MB) and "Neha" becomes `[PERSON_1]` too.
 
 **2. Put it in front of your app:**
 
 ```bash
-docker run -p 8080:8080 -e DPDPGATE_QUICKSTART=1 ghcr.io/eulean-ai/dpdpgate
+docker run --rm -p 127.0.0.1:8080:8080 -e DPDPGATE_QUICKSTART=1 ghcr.io/eulean-ai/dpdpgate
 ```
 
-It prints a gateway key (`dpg_...`). Your app keeps its own OpenAI or Anthropic key. Change the
-base URL and add one header:
+It prints a gateway key (`dpg_...`), a new one on every start; to keep one, pass
+`-e DPDPGATE_QUICKSTART_KEY=dpg_<at least 32 random characters>`. Your app keeps its own OpenAI
+or Anthropic key. Change the base URL and add one header:
 
 ```python
 from openai import OpenAI
@@ -112,6 +114,9 @@ replaced for good. **request stopped**: refused with a 403. **flag**: sent, and 
 
 ## Set the policy per app
 
+In the gateway's config file ([DEPLOY.md](docs/DEPLOY.md); quickstart uses every rule set with
+default actions), each app gets its own policy:
+
 ```yaml
 policy:
   packs: [dpdp, secrets, names]             # the rule sets above
@@ -137,23 +142,37 @@ value (`XXXXXXXXXXXXXXXXMNOP`) and a keyed hash.
 
 ## Models and providers
 
-Any OpenAI-compatible API (`/v1/chat/completions`, with streaming and tool calls) and the
-Anthropic Messages API (`/v1/messages`). Tested end to end: Anthropic (live) and the official
-OpenAI and Anthropic SDKs. Same API, not yet tested by us: Azure OpenAI, Gemini's
-OpenAI-compatible endpoint, vLLM, Ollama.
+Chat Completions on any OpenAI-compatible API (`/v1/chat/completions`, with streaming and tool
+calls) and the Anthropic Messages API (`/v1/messages`). Not yet: the OpenAI Responses API,
+embeddings, legacy completions, AWS Bedrock.
+
+Tested against the live API: Anthropic. Tested with the official OpenAI and Anthropic SDKs
+against a mock server: both, including streaming. Same API, not yet tested by us: OpenAI live,
+Azure OpenAI, Gemini's OpenAI-compatible endpoint, vLLM, Ollama.
 
 ## Speed
 
 The standard checks add under 1.5 ms at p95, and under 5 ms at p95 up to 1,000 requests per
-second ([benchmark](docs/BENCHMARK.md)). Name detection adds about 13 ms for a short message and
-grows with length ([details](docs/NAMES.md#speed)).
+second, measured on one laptop against a mock provider; Linux server numbers are next
+([benchmark](docs/BENCHMARK.md)). Name detection adds about 13 ms for a short message and grows
+with length ([details](docs/NAMES.md#speed)).
 
-## Limits (v0.1)
+## What it does not cover
 
-- Text only: images and files in prompts are not inspected.
-- Model answers are checked and logged, not changed.
-- Names written in Indian scripts (Devanagari, Tamil...) are not detected yet.
-- Single node: config is read at start, no admin UI yet ([roadmap](docs/ARCHITECTURE.md#8-v1-plan)).
+This is v0.1: new, and not yet reviewed by a third party. Know what passes through:
+
+- **Data it does not detect:** addresses, dates of birth, balances and other free-text details;
+  bank account numbers without a nearby word like "A/c"; names in Indian scripts (Devanagari,
+  Tamil...). Images and files in prompts are not inspected.
+- **Placeholders** are restored when the model copies them exactly (`[PAN_1]`), which current
+  models do; a paraphrased placeholder stays a placeholder in the answer.
+- **Model answers** are checked and logged, not changed.
+- **Compliance:** the rest of each prompt still goes to your model provider, possibly abroad.
+  Consent, purpose limits, cross-border transfer (DPDP Act section 16) and sector rules such as
+  RBI's outsourcing and data-localisation directions remain your responsibility.
+- **Operations:** single node, config read at start, no admin UI; if the audit log cannot be
+  written the request still completes (logged as an error). Roadmap in
+  [ARCHITECTURE.md](docs/ARCHITECTURE.md#8-v1-plan).
 
 ## Ways to run it
 
@@ -162,9 +181,6 @@ grows with length ([details](docs/NAMES.md#speed)).
 | **Self-host** (free) | In your own network; personal data never touches us. [DEPLOY.md](docs/DEPLOY.md) |
 | **Cloud** (waitlist) | Hosted by Eulean AI in an Indian region. [Join](mailto:contact@euleanai.com?subject=DPDP%20Gate%20cloud%20waitlist) |
 | **Managed in your network** | We run and support it in your cloud account, with an SLA. [Talk to us](mailto:contact@euleanai.com?subject=DPDP%20Gate%20managed%20deployment) |
-
-Compared with other tools: it does the job of Protecto or LiteLLM + Presidio guardrails, with
-validated Indian identifiers built in and everything open source.
 
 ## Develop
 
@@ -186,4 +202,4 @@ for security teams and DPOs (SSO, roles, signed audit, evidence reports) will li
 a separate licence; none exist yet ([ee/README.md](ee/README.md)).
 
 Security issues: security@euleanai.com, not public issues ([SECURITY.md](SECURITY.md)).
-Licence: [Apache-2.0](LICENSE). Copyright Eulean AI Pvt Ltd.
+Licence: [Apache-2.0](LICENSE). Built by Eulean AI Pvt Ltd, India ([contact@euleanai.com](mailto:contact@euleanai.com)).
