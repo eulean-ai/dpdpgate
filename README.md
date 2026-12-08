@@ -172,6 +172,15 @@ second, measured on one laptop against a mock provider; Linux server numbers are
 ([benchmark](docs/BENCHMARK.md)). Name detection adds about 13 ms for a short message and grows
 with length ([details](docs/NAMES.md#speed)).
 
+## How it compares
+
+[Microsoft Presidio](https://github.com/microsoft/presidio) is an open source toolkit for finding
+personal data, with some Indian recognisers you can switch on; you build the LLM plumbing around
+it. DPDP Gate is the finished gateway: change a base URL, and Indian identifiers, putting real
+values back in streamed answers, per-app policies and the audit log work from the start.
+Commercial AI privacy gateways exist too; DPDP Gate is open source, so you can read and run all of
+it yourself. Details, with sources: [docs/COMPARISON.md](docs/COMPARISON.md).
+
 ## What it does not cover
 
 This is v0.1: new, and not yet reviewed by a third party. Know what passes through:
