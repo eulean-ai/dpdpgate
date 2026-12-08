@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .detect import Detector, all_detectors
 from .ext.loader import Extension, ExtensionError, Issue, load_extension
-from .policy import RulePack, load_builtin_packs
+from .policy import RulePack, load_builtin_packs, load_pack_file
 
 
 @dataclass(frozen=True)
@@ -31,9 +31,25 @@ def extension_folders(dirs: Sequence[Path]) -> list[Path]:
     return out
 
 
-def load_catalog(extension_dirs: Sequence[Path] = ()) -> Catalog:
+@dataclass(frozen=True)
+class NerOptions:
+    model_dir: Path
+    threads: int = 2
+    max_chars: int = 20_000
+
+
+def load_catalog(extension_dirs: Sequence[Path] = (), ner: NerOptions | None = None) -> Catalog:
     detectors = all_detectors()
     packs = load_builtin_packs()
+    if ner is not None:
+        try:
+            from .ner.detector import PersonDetector
+        except ImportError as e:
+            raise RuntimeError(f"name detection needs the ner extra: {e}") from None
+        det = PersonDetector(ner.model_dir, ner.threads, ner.max_chars)
+        detectors[det.id] = det
+        pack = load_pack_file(Path(__file__).with_name("ner") / "names.yaml", detectors)
+        packs[pack.id] = pack
     loaded: list[Extension] = []
     ids: set[str] = set()
     for folder in extension_folders(extension_dirs):

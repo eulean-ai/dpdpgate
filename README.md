@@ -9,6 +9,7 @@ policy. Every decision is audited without storing raw personal data. You keep yo
 - OpenAI-compatible `POST /v1/chat/completions` (+ `GET /v1/models`) and Anthropic-native `POST /v1/messages`, streaming included
 - Validated detectors: Aadhaar (Verhoeff), PAN, GSTIN (checksum), IFSC, UPI, mobile, email, card (Luhn), bank account, vehicle reg, passport, voter ID, API keys/secrets, passwords
 - Rule packs are data (`dpdp`, `secrets`); policy per app with per-rule overrides
+- Person names (opt-in, pack `names`): local ML model on CPU, no data leaves the gateway; see [docs/NAMES.md](docs/NAMES.md)
 - Extensions: add your own identifiers and rules as a folder of YAML, written and tested by an AI agent or a person; see [docs/EXTENSIONS.md](docs/EXTENSIONS.md)
 - Added latency: **p95 under 1.5 ms sequential, under 5 ms p95 at every tested load (budget 50 ms)**; see [docs/BENCHMARK.md](docs/BENCHMARK.md)
 
@@ -33,7 +34,7 @@ Blocked requests return 403 with the rule, pack, data type, JSON path and reason
 ```bash
 cd gateway
 uv sync
-uv run pytest                         # 121 tests: detectors, streaming restore, controls, real-SDK e2e
+uv run pytest                         # 134 tests: detectors, streaming restore, controls, real-SDK e2e
 uv run ruff check . && uv run mypy    # lint + strict types
 uv run python bench/latency.py        # latency benchmark
 ```

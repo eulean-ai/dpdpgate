@@ -20,7 +20,7 @@ from cryptography.fernet import Fernet
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from .catalog import Catalog, load_catalog
+from .catalog import Catalog, NerOptions, load_catalog
 from .inspect import Inspector
 from .policy import CompiledPolicy, Policy, compile_policy
 
@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     config_yaml: str | None = None
     # Extension folders (or folders of extension folders). Env: JSON list.
     extension_dirs: list[Path] = Field(default_factory=list)
+    # Person-name detection (pack 'names'): local model folder from `dpdpgate models fetch`.
+    ner_model_dir: Path | None = None
+    ner_threads: int = Field(default=2, ge=1, le=64)  # onnxruntime threads per inference
+    ner_max_chars: int = Field(default=20_000, ge=1)  # longer texts are refused, not skipped
     master_key: SecretStr | None = None  # Fernet key; required only if any app stores a key
     audit_hmac_key: SecretStr  # keys the value hashes in audit records; required
     audit_log_path: Path | None = None  # JSONL audit sink; stdout if unset
@@ -156,4 +160,8 @@ class Registry:
     def from_settings(cls, s: Settings) -> Registry:
         text = s.config_yaml or s.config_path.read_text(encoding="utf-8")
         raw = yaml.safe_load(text)
-        return cls(GatewayConfig.model_validate(raw), load_catalog(s.extension_dirs), s.master_key)
+        ner = (
+            NerOptions(s.ner_model_dir, s.ner_threads, s.ner_max_chars) if s.ner_model_dir else None
+        )
+        catalog = load_catalog(s.extension_dirs, ner)
+        return cls(GatewayConfig.model_validate(raw), catalog, s.master_key)

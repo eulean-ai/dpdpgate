@@ -7,6 +7,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from .detect import Span, resolve_overlaps
+from .detect.base import DetectionRefused
 from .policy import Action, CompiledPolicy, EffectiveRule
 from .tokens import Vault
 
@@ -55,20 +56,40 @@ class Inspector:
     def __init__(self, compiled: CompiledPolicy) -> None:
         self._compiled = compiled
         self._detectors = list(compiled.detectors.values())
+        # True when a detector is CPU-heavy (ML): callers should run inspect() off the event loop
+        self.offload = any(getattr(d, "offload", False) for d in self._detectors)
 
     def scan(self, text: str, path: str) -> list[Finding]:
+        """Findings in text. A detector that refuses the text (DetectionRefused) fails the scan."""
+        return self._scan(text, path, lenient=False)[0]
+
+    def scan_lenient(self, text: str, path: str) -> tuple[list[Finding], list[str]]:
+        """Like scan, but skips detectors that refuse the text and returns their ids.
+        Only for audit-only scanning (model responses), never to decide what is sent."""
+        return self._scan(text, path, lenient=True)
+
+    def _scan(self, text: str, path: str, lenient: bool) -> tuple[list[Finding], list[str]]:
+        skipped: list[str] = []
         if not text:
-            return []
+            return [], skipped
         candidates: list[tuple[Span, EffectiveRule]] = []
         for det in self._detectors:
             rules = self._compiled.by_detector[det.id]
-            for span in det.detect(text):
+            try:
+                spans = det.detect(text)
+            except DetectionRefused:
+                if not lenient:
+                    raise
+                skipped.append(det.id)
+                continue
+            for span in spans:
                 passing = [r for r in rules if span.confidence >= r.min_confidence]
                 if passing:
                     candidates.append((span, max(passing, key=lambda r: r.action.severity)))
         rule_of = {id(s): r for s, r in candidates}
         kept = resolve_overlaps(s for s, _ in candidates)
-        return [Finding(rule_of[id(s)], path, s.start, s.end, s.confidence, s.value) for s in kept]
+        found = [Finding(rule_of[id(s)], path, s.start, s.end, s.confidence, s.value) for s in kept]
+        return found, skipped
 
     def inspect(self, payload: object, walk: Walker) -> Inspection:
         """Scan all texts in payload. Does not modify it."""

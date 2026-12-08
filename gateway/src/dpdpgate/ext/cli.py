@@ -134,9 +134,12 @@ def cmd_new(a: argparse.Namespace) -> int:
 
 
 def _load(dirs: list[Path]) -> Any:
-    from ..catalog import load_catalog
+    import os
 
-    return load_catalog(dirs)
+    from ..catalog import NerOptions, load_catalog
+
+    ner_dir = os.environ.get("DPDPGATE_NER_MODEL_DIR")
+    return load_catalog(dirs, NerOptions(Path(ner_dir)) if ner_dir else None)
 
 
 def cmd_test(a: argparse.Namespace) -> int:

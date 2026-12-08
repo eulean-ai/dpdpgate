@@ -15,3 +15,4 @@ gateway/config/*.yaml
 !gateway/config/gateway.example.yaml
 deploy/config/
 deploy/.env
+!gateway/eval/names/names.jsonl
