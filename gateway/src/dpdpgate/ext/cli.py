@@ -74,13 +74,18 @@ This folder adds detectors and rules to DPDP Gate. It loads only when every chec
 1. Edit files under `detectors/` (one detector per file) and `packs/`.
 2. Run `dpdpgate ext test . --json`. It lists every problem with the file, field and a hint.
 3. Fix all problems and repeat until it prints `"ok": true`.
-4. Try real-looking (fake) text: `dpdpgate ext scan . --text "..."`.
+4. Try real-looking (fake) text: `dpdpgate ext scan . --text "..."`. It shows each finding's
+   action and exactly what the model would receive (or that the request is blocked).
 
 ## Rules
 - Use ONLY fake data in examples. Never a real customer, patient or employee identifier.
 - Ids: every detector, pack and rule id starts with the extension id from `extension.yaml`.
 - Patterns are RE2: no lookahead, lookbehind or backreferences. Use `boundary` instead.
 - Prefer a check digit (`validate: luhn | verhoeff | gstin | mod97`) over a looser pattern.
+  Make valid fake values with `dpdpgate ext checkdigit luhn 400123456` (prints 4001234568).
+- Quote YAML strings that contain ': ', e.g. `description: "Format: SH + 7 digits"`.
+- `confidence` (detector) is how sure a match is; `min_confidence` (pack rule) is the bar a
+  finding must reach for the rule to act. Keep min_confidence at or below confidence.
 - Weak formats (a plain run of digits) need `require_context: true` and good `context` words.
 - Every detector needs `examples.match` and `examples.no_match`. Put near misses in `no_match`:
   wrong check digit, same length but different meaning, the format embedded in a longer number.
@@ -177,37 +182,62 @@ def cmd_list(a: argparse.Namespace) -> int:
 
 
 def cmd_scan(a: argparse.Namespace) -> int:
-    from ..detect import resolve_overlaps
+    """Inspect text like the gateway does, with every loaded pack (or --packs)."""
+    from ..inspect import Inspector
+    from ..policy import Policy, compile_policy
+    from ..proxy.protocols import OpenAI
 
     try:
         cat = _load(a.dirs)
-    except ExtensionError as e:
+        packs = a.packs.split(",") if a.packs else list(cat.packs)
+        insp = Inspector(compile_policy(Policy(packs=packs), cat))
+    except (ExtensionError, ValueError) as e:
         print(e, file=sys.stderr)
         return 1
     text = a.text if a.text is not None else sys.stdin.read()
-    spans = resolve_overlaps(s for d in cat.detectors.values() for s in d.detect(text))
+    body = {"model": "scan", "messages": [{"role": "user", "content": text}]}
+    res = insp.inspect(body, OpenAI.walk_request)
     found = [
         {
-            "detector": s.detector,
-            "label": cat.detectors[s.detector].label,
-            "value": s.value,
-            "start": s.start,
-            "end": s.end,
-            "confidence": round(s.confidence, 2),
+            "detector": f.rule.detector,
+            "label": f.rule.label,
+            "value": f.value,
+            "rule": f.rule.rule_id,
+            "action": f.action.value,
+            "confidence": round(f.confidence, 2),
         }
-        for s in spans
+        for f in res.findings
     ]
-    lines = [f"{f['detector']:<28} {f['value']!r} conf={f['confidence']}" for f in found] or [
-        "nothing found"
-    ]
-    _out({"found": found}, a.json, "\n".join(lines))
+    out: dict[str, Any] = {"packs": packs, "decision": res.action.value, "found": found}
+    if res.blocking:
+        out["blocked_by"] = res.blocking[0].rule.rule_id
+        view = f"BLOCKED by {out['blocked_by']}: nothing is sent to the model"
+    else:
+        Inspector.apply(body, OpenAI.walk_request, res)
+        view = str(body["messages"][0]["content"])  # type: ignore[index]
+        out["model_sees"] = view
+    lines = [f"{f['action']:<9} {f['rule']:<34} {f['value']!r}" for f in found] or ["nothing found"]
+    _out(out, a.json, "\n".join(lines) + f"\ndecision: {out['decision']}\nmodel sees: {view}")
+    return 0
+
+
+def cmd_checkdigit(a: argparse.Namespace) -> int:
+    from ..detect.validators import with_check
+
+    fixed = with_check(a.algo, a.value)
+    if fixed is None:
+        print(f"{a.algo} does not apply to {a.value!r}", file=sys.stderr)
+        return 2
+    _out({"algo": a.algo, "valid": fixed}, a.json, fixed)
     return 0
 
 
 def cmd_schema(a: argparse.Namespace) -> int:
-    schema = SCHEMAS[a.kind].model_json_schema(by_alias=True)
-    schema["$comment"] = f"DPDP Gate extension schema_version {SCHEMA_VERSION}"
-    print(json.dumps(schema, indent=2))
+    kinds = [a.kind] if a.kind else sorted(SCHEMAS)
+    out = {k: SCHEMAS[k].model_json_schema(by_alias=True) for k in kinds}
+    for k, v in out.items():
+        v["$comment"] = f"DPDP Gate extension schema_version {SCHEMA_VERSION}: {k}"
+    print(json.dumps(out[a.kind] if a.kind else out, indent=2))
     return 0
 
 
@@ -224,15 +254,26 @@ def add_parser(sub: Any) -> None:
     for name, fn, helptext in (
         ("test", cmd_test, "validate extensions and run every example"),
         ("list", cmd_list, "list detectors and packs (built-in + given extensions)"),
-        ("scan", cmd_scan, "run all detectors on --text (or stdin) and show findings"),
+        (
+            "scan",
+            cmd_scan,
+            "inspect --text (or stdin) like the gateway: actions + what the model sees",
+        ),
     ):
         c = es.add_parser(name, help=helptext)
         c.add_argument("dirs", type=Path, nargs="*", default=[])
         c.add_argument("--json", action="store_true", help="machine-readable output")
         if name == "scan":
             c.add_argument("--text")
+            c.add_argument("--packs", help="comma-separated packs (default: all loaded)")
         c.set_defaults(fn=fn)
 
-    s = es.add_parser("schema", help="print the JSON Schema for a file type")
-    s.add_argument("kind", choices=sorted(SCHEMAS))
+    cd = es.add_parser("checkdigit", help="print VALUE with a correct check digit (for examples)")
+    cd.add_argument("algo", choices=["luhn", "verhoeff", "gstin", "mod97"])
+    cd.add_argument("value", help="digits; the last digit(s) are replaced")
+    cd.add_argument("--json", action="store_true")
+    cd.set_defaults(fn=cmd_checkdigit)
+
+    s = es.add_parser("schema", help="print JSON Schema (all file types, or one)")
+    s.add_argument("kind", nargs="?", choices=sorted(SCHEMAS))
     s.set_defaults(fn=cmd_schema)

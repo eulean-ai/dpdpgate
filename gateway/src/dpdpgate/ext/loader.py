@@ -25,6 +25,7 @@ from packaging.version import Version
 from pydantic import BaseModel, ValidationError
 
 from ..detect.base import Detector
+from ..detect.validators import with_check
 from ..policy import RulePack
 from .declarative import DeclarativeDetector, compile_pattern
 from .schema import DetectorSpec, Manifest
@@ -87,7 +88,14 @@ def _parse(model: type[BaseModel], path: Path, rel: str, issues: list[Issue]) ->
     try:
         raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     except (yaml.YAMLError, UnicodeDecodeError) as e:
-        issues.append(Issue(rel, f"not valid YAML: {e}"))
+        issues.append(
+            Issue(
+                rel,
+                f"not valid YAML: {e}",
+                hint="Quote string values that contain ': ' or start with a special character, "
+                'e.g. description: "Format: SH + 7 digits".',
+            )
+        )
         return None
     if not isinstance(raw, dict):
         issues.append(Issue(rel, "expected a YAML mapping at the top level"))
@@ -99,6 +107,31 @@ def _parse(model: type[BaseModel], path: Path, rel: str, issues: list[Issue]) ->
             loc = tuple(err["loc"])
             issues.append(Issue(rel, err["msg"], ".".join(map(str, loc)), _hint_for(model, loc)))
         return None
+
+
+def _why_no_match(det: DeclarativeDetector, spec: DetectorSpec, text: str) -> tuple[str, str]:
+    """Explain a failed match example as precisely as possible (agents fix what they are told)."""
+    cands = det.candidates(text)
+    if not cands:
+        return (
+            "example should match but the pattern found nothing",
+            "Check the pattern against the example and 'boundary' (a match touching letters or "
+            "digits on either side is rejected by default).",
+        )
+    s, e = cands[0]
+    value = text[s:e]
+    if not det.passes_check(value):
+        fixed = with_check(spec.validate_with, det.normalised(value))
+        tip = (
+            f"With a valid check digit the value would be {fixed!r}."
+            if fixed
+            else f"Compute one with: dpdpgate ext checkdigit {spec.validate_with} <value>"
+        )
+        return (f"pattern matched {value!r} but it fails the {spec.validate_with} check", tip)
+    return (
+        f"pattern matched {value!r} but no context word is nearby (require_context is true)",
+        f"Put one of {spec.context} within {spec.context_window} characters of the value.",
+    )
 
 
 def _in_namespace(ident: str, ns: str) -> bool:
@@ -139,10 +172,12 @@ def load_extension(path: Path, known_detectors: Mapping[str, Detector]) -> Exten
 
     detectors: dict[str, Detector] = {}
     examples = 0
+    failed_detector_files = 0
     for f in sorted((path / "detectors").glob("*.yaml")):
         rel = f"detectors/{f.name}"
         spec: DetectorSpec | None = _parse(DetectorSpec, f, rel, issues)
         if spec is None:
+            failed_detector_files += 1
             continue
         if not spec.id.startswith(ns + "."):
             issues.append(Issue(rel, f"id must start with '{ns}.'", "id"))
@@ -167,15 +202,8 @@ def load_extension(path: Path, known_detectors: Mapping[str, Detector]) -> Exten
         for i, text in enumerate(spec.examples.match):
             examples += 1
             if not det.detect(text):
-                issues.append(
-                    Issue(
-                        rel,
-                        "example should match but nothing was found",
-                        f"examples.match.{i}",
-                        "Check the pattern, 'boundary', 'normalize', the check digit "
-                        "and 'require_context' (context words must be near the value).",
-                    )
-                )
+                msg, hint = _why_no_match(det, spec, text)
+                issues.append(Issue(rel, msg, f"examples.match.{i}", hint))
         for i, text in enumerate(spec.examples.no_match):
             examples += 1
             found = det.detect(text)
@@ -210,8 +238,13 @@ def load_extension(path: Path, known_detectors: Mapping[str, Detector]) -> Exten
                         rel,
                         f"unknown detector {r.detector}",
                         f"rules.{i}.detector",
-                        "Use a detector from this extension or a built-in one; "
-                        "see: dpdpgate ext list",
+                        (
+                            "A detector file in this extension failed to load (see the issues "
+                            "above); fix it first."
+                            if failed_detector_files
+                            else "Use a detector id from this extension's detectors/ or a "
+                            "built-in one (dpdpgate ext list)."
+                        ),
                     )
                 )
         packs[pack.id] = pack

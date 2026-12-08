@@ -42,9 +42,9 @@ class DeclarativeDetector:
             return _SEPARATORS.sub("", s)
         return s
 
-    def detect(self, text: str) -> list[Span]:
-        out: list[Span] = []
-        sp = self.spec
+    def candidates(self, text: str) -> list[tuple[int, int]]:
+        """Pattern + boundary matches, before check digit and context. Used for diagnostics."""
+        out = []
         for m in self._re.finditer(text):
             s, e = m.start(), m.end()
             if s == e:
@@ -53,8 +53,21 @@ class DeclarativeDetector:
                 (s > 0 and self._edge(text[s - 1])) or (e < len(text) and self._edge(text[e]))
             ):
                 continue
+            out.append((s, e))
+        return out
+
+    def passes_check(self, value: str) -> bool:
+        return self._check is None or self._check(self._normalise(value))
+
+    def normalised(self, value: str) -> str:
+        return self._normalise(value)
+
+    def detect(self, text: str) -> list[Span]:
+        out: list[Span] = []
+        sp = self.spec
+        for s, e in self.candidates(text):
             value = text[s:e]
-            if self._check is not None and not self._check(self._normalise(value)):
+            if not self.passes_check(value):
                 continue
             ctx = has_context(text, s, e, self._ctx, sp.context_window)
             if sp.require_context and not ctx:

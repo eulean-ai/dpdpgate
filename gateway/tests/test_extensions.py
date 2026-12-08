@@ -243,3 +243,63 @@ def test_cli_new_test_scan_schema(tmp_path: Path, capsys: pytest.CaptureFixture[
     assert cli(["ext", "schema", "detector"]) == 0
     schema = json.loads(capsys.readouterr().out)
     assert "validate" in schema["properties"] and schema["properties"]["pattern"]["description"]
+
+
+# ------------------------------------------------------------- precise hints (agent trial)
+
+
+def test_wrong_check_digit_hint_gives_the_valid_value(tmp_path: Path) -> None:
+    det = """\
+id: t.ext.doc
+label: DOCTOR
+pattern: 'DR\\d{5}'
+normalize: digits
+validate: luhn
+examples:
+  match: ["signed by DR12345"]
+  no_match: ["bed DR1234"]
+"""
+    (i,) = issues(make_ext(tmp_path / "e", {"detectors/doc.yaml": det}))
+    assert "fails the luhn check" in i["message"] and "'12344'" in i["hint"]
+
+
+def test_missing_context_is_named(tmp_path: Path) -> None:
+    det = GOOD_DET.replace("examples:", "context: [employee]\nrequire_context: true\nexamples:")
+    (i,) = issues(make_ext(tmp_path / "e", {"detectors/emp.yaml": det}))
+    assert "no context word" in i["message"] and "employee" in i["hint"]
+
+
+def test_yaml_error_hint_and_no_misleading_cascade(tmp_path: Path) -> None:
+    bad = GOOD_DET.replace("label: EMPLOYEE_ID", "label: EMPLOYEE_ID\ndescription: Format: EMP")
+    pack = """\
+id: t.ext
+name: p
+version: "1"
+rules:
+  - id: t.ext.emp
+    detector: t.ext.emp
+    category: x
+    action: tokenise
+    min_confidence: 0.5
+    reason: r
+"""
+    got = issues(make_ext(tmp_path / "e", {"detectors/emp.yaml": bad, "packs/p.yaml": pack}))
+    assert "Quote string values" in got[0]["hint"]
+    assert "failed to load" in got[1]["hint"]
+
+
+def test_cli_checkdigit_and_scan_show_actions(capsys: pytest.CaptureFixture[str]) -> None:
+    assert cli(["ext", "checkdigit", "verhoeff", "358813998690"]) == 0
+    assert capsys.readouterr().out.strip() == "358813998697"
+
+    assert cli(["ext", "scan", str(EXAMPLE), "--json", "--text", "CIF4001234568 closed"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["decision"] == "tokenise" and out["model_sees"] == "[CUSTOMER_ID_1] closed"
+    assert out["found"][0]["rule"] == "acme.bank.cif"
+
+    assert cli(["ext", "scan", str(EXAMPLE), "--json", "--text", "Project Nandi plan"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["blocked_by"] == "acme.bank.codename" and "model_sees" not in out
+
+    assert cli(["ext", "schema"]) == 0
+    assert set(json.loads(capsys.readouterr().out)) == {"detector", "manifest", "pack"}

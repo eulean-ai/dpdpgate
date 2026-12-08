@@ -101,3 +101,20 @@ NAMED: dict[str, Callable[[str], bool]] = {
     "gstin": gstin_valid,
     "mod97": mod97_valid,
 }
+
+
+def with_check(algo: str, value: str) -> str | None:
+    """Return `value` with its check digit(s) corrected for `algo` (value already normalised).
+
+    Lets extension authors (and agents) produce valid fake examples. None if not applicable.
+    """
+    if algo == "luhn" and value.isdigit() and len(value) >= 2:
+        return value[:-1] + luhn_check_digit(value[:-1])
+    if algo == "verhoeff" and value.isdigit() and len(value) >= 2:
+        return value[:-1] + verhoeff_check_digit(value[:-1])
+    if algo == "gstin" and len(value) == 15 and all(c in _B36 for c in value.upper()):
+        return value[:14] + gstin_check_char(value[:14].upper())
+    if algo == "mod97" and value.isdigit() and len(value) >= 3:
+        body = value[:-2]
+        return body + f"{98 - int(body + '00') % 97:02d}"
+    return None
