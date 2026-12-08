@@ -1,0 +1,94 @@
+# Rule pack: India Digital Personal Data Protection Act, 2023 (+ DPDP Rules, 2025).
+# A pack maps generic detectors to legal categories and default actions.
+# Tenants pick packs and override action / threshold per rule; core code never references a pack id.
+id: dpdp
+name: India DPDP Act 2023
+version: "2026.12"
+description: >
+  Digital personal data of Data Principals in India. Default posture keeps the model useful
+  (tokenise identifiers, restore them in the answer) while the upstream model never sees them.
+rules:
+  - id: dpdp.aadhaar
+    detector: in.aadhaar
+    category: government_id
+    action: tokenise
+    min_confidence: 0.8
+    reason: Aadhaar number is personal data; Aadhaar Act s.29 restricts sharing of the core identifier.
+    reference: DPDP Act 2023 s.2(t), s.8(5); Aadhaar Act 2016 s.29
+  - id: dpdp.pan
+    detector: in.pan
+    category: government_id
+    action: tokenise
+    min_confidence: 0.8
+    reason: PAN identifies an individual taxpayer.
+    reference: DPDP Act 2023 s.2(t), s.8(5)
+  - id: dpdp.passport
+    detector: in.passport
+    category: government_id
+    action: tokenise
+    min_confidence: 0.8
+    reason: Passport number identifies an individual.
+    reference: DPDP Act 2023 s.2(t)
+  - id: dpdp.voter_id
+    detector: in.voter_id
+    category: government_id
+    action: tokenise
+    min_confidence: 0.8
+    reason: Voter ID (EPIC) identifies an individual.
+    reference: DPDP Act 2023 s.2(t)
+  - id: dpdp.vehicle_reg
+    detector: in.vehicle_reg
+    category: identifier
+    action: tokenise
+    min_confidence: 0.8
+    reason: Vehicle registration links to the registered owner.
+    reference: DPDP Act 2023 s.2(t)
+  - id: dpdp.mobile
+    detector: in.mobile
+    category: contact
+    action: tokenise
+    min_confidence: 0.7
+    reason: Mobile number is directly identifying contact data.
+    reference: DPDP Act 2023 s.2(t)
+  - id: dpdp.email
+    detector: contact.email
+    category: contact
+    action: tokenise
+    min_confidence: 0.8
+    reason: Email address is directly identifying contact data.
+    reference: DPDP Act 2023 s.2(t)
+  - id: dpdp.upi
+    detector: in.upi
+    category: financial
+    action: tokenise
+    min_confidence: 0.8
+    reason: UPI ID identifies an individual and their bank account.
+    reference: DPDP Act 2023 s.2(t), s.8(5)
+  - id: dpdp.bank_account
+    detector: in.bank_account
+    category: financial
+    action: tokenise
+    min_confidence: 0.8
+    reason: Bank account number is financial personal data.
+    reference: DPDP Act 2023 s.2(t), s.8(5)
+  - id: dpdp.payment_card
+    detector: fin.payment_card
+    category: financial
+    action: redact
+    min_confidence: 0.9
+    reason: Card numbers must not leave the cardholder data environment (also PCI DSS).
+    reference: DPDP Act 2023 s.8(5); PCI DSS 4.0 req 3
+  - id: dpdp.gstin
+    detector: in.gstin
+    category: business_id
+    action: flag
+    min_confidence: 0.9
+    reason: GSTIN embeds a PAN; personal data when the registrant is an individual or proprietor.
+    reference: DPDP Act 2023 s.2(t)
+  - id: dpdp.ifsc
+    detector: in.ifsc
+    category: financial
+    action: flag
+    min_confidence: 0.8
+    reason: IFSC is a branch code, not personal on its own; flagged as a signal of nearby bank data.
+    reference: DPDP Act 2023 s.8(5)

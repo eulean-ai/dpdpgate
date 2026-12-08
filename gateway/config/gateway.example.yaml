@@ -1,0 +1,24 @@
+# DPDP Gate app registry (M1: file-backed; M2 moves this to Postgres + the admin UI).
+# Secrets are never stored here in plaintext:
+#   key_sha256  sha256 of the gateway key           -> `dpdpgate new-key`
+#   key_enc     provider key, Fernet-encrypted      -> `dpdpgate encrypt-key` (needs DPDPGATE_MASTER_KEY)
+apps:
+  - id: support-bot
+    tenant: acme-bank
+    key_sha256: "0000000000000000000000000000000000000000000000000000000000000000"  # replace
+    rate_limit_rpm: 600          # 0 = unlimited; omit for gateway default
+    upstreams:
+      # OpenAI-compatible: OpenAI, Azure OpenAI v1 API, Gemini OpenAI endpoint, vLLM, Ollama, ...
+      openai:
+        base_url: https://api.openai.com/v1
+        key_mode: passthrough    # client sends its own provider key; we forward it
+      anthropic:
+        base_url: https://api.anthropic.com
+        key_mode: stored
+        key_enc: "gAAAA...replace"
+    policy:
+      packs: [dpdp, secrets]
+      inspect_response: true
+      overrides:
+        dpdp.aadhaar: { action: block }          # this app must never send Aadhaar, even tokenised
+        dpdp.ifsc: { enabled: false }
