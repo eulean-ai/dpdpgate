@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPDP Gate - keep Indian personal data out of LLM prompts</title>
+<meta name="description" content="Open source gateway that swaps Aadhaar, PAN, UPI and other Indian identifiers for placeholders before prompts reach OpenAI, Anthropic or any LLM, and restores them in the answer. Self-host free, Apache-2.0.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="DPDP Gate - open source AI data-protection gateway for India">
+<meta property="og:description" content="Use any LLM without handing it your customers' Aadhaar numbers.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="mark" href="#" aria-label="DPDP Gate home"><span class="mark-box" aria-hidden="true">[ ]</span> DPDP Gate</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#detects">What it detects</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://github.com/eulean-ai/dpdpgate">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <h1>Use any LLM without handing it your customers' Aadhaar numbers.</h1>
+  <p class="lede">DPDP Gate is an open source gateway between your app and OpenAI, Anthropic or any compatible model.
+    It swaps Aadhaar, PAN, UPI and other identifiers for placeholders before a prompt leaves your network,
+    and puts the real values back in the answer.</p>
+  <p class="ctas">
+    <a class="btn primary" href="#quickstart">Run it yourself</a>
+    <a class="btn" href="https://github.com/eulean-ai/dpdpgate">View the code on GitHub</a>
+  </p>
+</section>
+
+<section class="play" aria-labelledby="play-h">
+  <h2 id="play-h" class="sr-only">Try it</h2>
+  <div class="play-in">
+    <label for="prompt">Your app sends <span class="hint">edit it, use fake data only</span></label>
+    <textarea id="prompt" spellcheck="false" rows="3">Customer Neha (Aadhaar 3588 1399 8697, PAN RXYPY7973A) says her refund to neha556@okaxis failed. Call her on 6141707536 and update the KYC note. GST 02WLLCO6169R1ZF.</textarea>
+  </div>
+  <div class="play-out" aria-live="polite">
+    <div>
+      <h3>The model receives</h3>
+      <p id="sent" class="wire"></p>
+    </div>
+    <div>
+      <h3>Your user sees <span class="hint">example model reply, values restored</span></h3>
+      <p id="back" class="wire"></p>
+    </div>
+  </div>
+  <table class="findings" aria-label="What was found">
+    <thead><tr><th>Found</th><th>Type</th><th>Action</th></tr></thead>
+    <tbody id="found"></tbody>
+  </table>
+  <p class="note">This demo runs in your browser with the gateway's own checks (Verhoeff for Aadhaar,
+    mod-36 for GSTIN, Luhn for cards). Nothing you type is sent anywhere. Try a fake AWS key
+    like <code>AKIAABCDEFGHIJKLMNOP</code>.</p>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Change one line.</strong> Point your app's LLM base URL at the gateway.
+      Your provider, model and key stay yours.</li>
+    <li><strong>Every prompt is checked.</strong> Messages, system prompts, tool calls and tool results.
+      IDs are validated: a 12-digit number has to pass the Aadhaar checksum before it is treated as one.</li>
+    <li><strong>Your policy decides.</strong> Each finding is allowed, flagged, replaced with a placeholder,
+      redacted, or the request is blocked with a clear reason.</li>
+    <li><strong>Answers come back whole.</strong> Placeholders are restored in the reply, including streamed
+      replies and tool-call arguments.</li>
+    <li><strong>Every decision is recorded.</strong> The audit log keeps masked values and keyed hashes,
+      never the raw data.</li>
+  </ol>
+  <pre class="code" aria-label="Python example"><code><span class="c"># before</span>
+client = OpenAI(api_key=KEY)
+<span class="c"># after</span>
+client = OpenAI(base_url="https://gate.your-company.in/v1", api_key=KEY,
+                default_headers={"x-dpdpgate-key": GATE_KEY})</code></pre>
+</section>
+
+<section id="detects">
+  <h2>What it detects</h2>
+  <table class="spec">
+    <thead><tr><th>Identifier</th><th>How it is checked</th><th>Default action</th></tr></thead>
+    <tbody>
+      <tr><td>Aadhaar</td><td>12 digits, Verhoeff checksum, UIDAI number rules</td><td>Placeholder</td></tr>
+      <tr><td>PAN</td><td>Format plus holder-type character (person, company, trust...)</td><td>Placeholder</td></tr>
+      <tr><td>GSTIN</td><td>State code, embedded PAN, mod-36 check character</td><td>Placeholder</td></tr>
+      <tr><td>UPI ID</td><td>Known PSP handles; others when "UPI" is nearby</td><td>Placeholder</td></tr>
+      <tr><td>Mobile number</td><td>+91 or 0 prefix, starts 6-9, common groupings</td><td>Placeholder</td></tr>
+      <tr><td>Card number</td><td>Luhn checksum and issuer range</td><td>Placeholder</td></tr>
+      <tr><td>Bank account, IFSC</td><td>Format, and "A/c" or "IFSC" nearby</td><td>Placeholder</td></tr>
+      <tr><td>Passport, voter ID, vehicle registration</td><td>Format, RTO state codes, nearby context</td><td>Placeholder</td></tr>
+      <tr><td>Email</td><td>Address format</td><td>Placeholder</td></tr>
+      <tr><td>API keys and passwords</td><td>Known prefixes (AWS, OpenAI, Anthropic, Razorpay...) and entropy</td><td class="block">Block</td></tr>
+      <tr><td>Names and addresses</td><td>On-device ML model, free like everything above</td><td>In development</td></tr>
+    </tbody>
+  </table>
+  <p>Rules live in plain YAML rule packs that map each identifier to its DPDP category, action and reason.
+    Change a default per app, or add a pack for GDPR or HIPAA without touching code.</p>
+</section>
+
+<section id="fast">
+  <h2>Fast enough to leave on</h2>
+  <p>Measured on a laptop, added to each request: under 1.5 ms at p95 one at a time, under 5 ms at p95
+    up to 1,000 requests a second. Deployed in Singapore in front of Claude, the gateway's share of a 2.7 second
+    request was 3.5 ms. <a href="https://github.com/eulean-ai/dpdpgate/blob/main/docs/BENCHMARK.md">Read the benchmark</a>.</p>
+</section>
+
+<section id="quickstart">
+  <h2>Run it yourself</h2>
+  <p>One container, no database needed to start. Runs inside your network, so personal data
+    never passes through us.</p>
+  <pre class="code" aria-label="Shell commands"><code>git clone https://github.com/eulean-ai/dpdpgate
+cd dpdpgate/deploy
+docker compose up</code></pre>
+  <p>Tested with the official OpenAI and Anthropic SDKs; anything that lets you set a base URL should work.
+    <a href="https://github.com/eulean-ai/dpdpgate#readme">Full setup guide</a>.</p>
+</section>
+
+<section id="pricing">
+  <h2>Free to self-host. Paid when you want us to run it.</h2>
+  <div class="table-wrap">
+  <table class="plans">
+    <thead>
+      <tr><th></th><th scope="col">Open source</th><th scope="col">Cloud</th><th scope="col">Managed in your network</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Who runs it</th><td>You</td><td>Us, in an Indian region</td><td>Us, inside your cloud account</td></tr>
+      <tr><th scope="row">All detectors and rule packs</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Placeholders, redaction, blocking</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Audit log and CSV export</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">SSO, roles, signed audit, DPO evidence reports</th><td>Enterprise licence</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Support</th><td>Community</td><td>Email</td><td>SLA, named engineer</td></tr>
+      <tr><th scope="row">Price</th><td>Free, Apache-2.0</td><td>Join the waitlist</td><td>Talk to us</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="ctas">
+    <a class="btn primary" href="mailto:contact@euleanai.com?subject=DPDP%20Gate%20cloud%20waitlist">Join the cloud waitlist</a>
+    <a class="btn" href="mailto:contact@euleanai.com?subject=DPDP%20Gate%20managed%20deployment">Talk to us about managed deployment</a>
+  </p>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <dl class="faq">
+    <dt>Does my customers' data pass through Eulean AI?</dt>
+    <dd>Not when you self-host or we manage it in your network. It runs on your machines and talks
+      only to the model provider you configure.</dd>
+    <dt>Doesn't the model still see personal data?</dt>
+    <dd>It sees placeholders such as <code>[AADHAAR_1]</code>. We tested this against Claude by asking it to
+      spell the number back; it could only spell the placeholder.</dd>
+    <dt>Does this make us DPDP compliant?</dt>
+    <dd>No tool does that alone. DPDP Gate covers one real gap, personal data flowing into AI providers,
+      and gives you the audit trail to show it. Your DPO and lawyers own the rest.</dd>
+    <dt>Can we see and change the code?</dt>
+    <dd>Yes. The core is Apache-2.0, including every detector and rule pack. Enterprise features are in
+      a separate folder under a commercial licence.</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer>
+  <p>DPDP Gate is built by <a href="https://euleanai.com">Eulean AI Pvt Ltd</a>, India.
+    Report a vulnerability: <a href="mailto:security@euleanai.com">security@euleanai.com</a>.</p>
+  <p>Only synthetic personal data appears on this site.</p>
+</footer>
+</body>
+</html>
