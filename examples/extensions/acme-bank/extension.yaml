@@ -1,0 +1,7 @@
+schema_version: 1
+id: acme.bank
+version: 1.0.0
+requires: ">=0.1"
+name: Acme Bank (example)
+description: Example of a bank's own extension. Fictional bank, fake identifiers.
+owner: Information security team

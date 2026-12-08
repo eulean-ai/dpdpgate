@@ -6,7 +6,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from .detect import Span, get_detector, resolve_overlaps
+from .detect import Span, resolve_overlaps
 from .policy import Action, CompiledPolicy, EffectiveRule
 from .tokens import Vault
 
@@ -54,7 +54,7 @@ def redaction_marker(label: str) -> str:
 class Inspector:
     def __init__(self, compiled: CompiledPolicy) -> None:
         self._compiled = compiled
-        self._detectors = [get_detector(d) for d in compiled.detector_ids]
+        self._detectors = list(compiled.detectors.values())
 
     def scan(self, text: str, path: str) -> list[Finding]:
         if not text:

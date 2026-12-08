@@ -142,11 +142,12 @@ async def open_loop(
 
 
 def inspect_only(text: str, n: int) -> list[float]:
+    from dpdpgate.catalog import load_catalog
     from dpdpgate.inspect import Inspector
-    from dpdpgate.policy import Policy, compile_policy, load_builtin_packs
+    from dpdpgate.policy import Policy, compile_policy
     from dpdpgate.proxy.protocols import OpenAI
 
-    insp = Inspector(compile_policy(Policy(packs=["dpdp", "secrets"]), load_builtin_packs()))
+    insp = Inspector(compile_policy(Policy(packs=["dpdp", "secrets"]), load_catalog()))
     out = []
     for _ in range(n):
         body = {"model": "m", "messages": [{"role": "user", "content": text}]}

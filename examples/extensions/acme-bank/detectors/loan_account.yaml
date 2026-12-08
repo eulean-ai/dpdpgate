@@ -1,0 +1,11 @@
+id: acme.bank.loan_account
+label: LOAN_ACCOUNT
+description: Loan account number, "LN" + 2-letter product code + 8 digits.
+pattern: 'LN[A-Z]{2}\d{8}'
+confidence: 0.9
+examples:
+  match:
+    - "Foreclosure quote for LNHL20481234 please"
+  no_match:
+    - "LNHL2048123 is one digit short"
+    - "XLNHL20481234 is part of a longer code"
