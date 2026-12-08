@@ -1,3 +1,7 @@
+DRAFT - NOT YET IN EFFECT. No code is licensed under this file yet: the ee/ directory
+contains no code. Final terms will be published, after legal review, before the first
+ee/ release. Until then everything in this repository is Apache-2.0 (see /LICENSE).
+
 DPDP Gate Enterprise License
 
 Copyright 2026 Eulean AI Pvt Ltd. All rights reserved.
@@ -14,4 +18,3 @@ the license-key checks.
 Everything outside "ee" directories is licensed under the Apache License,
 Version 2.0 (see /LICENSE).
 
-DRAFT: pending legal review before the repository is made public.
