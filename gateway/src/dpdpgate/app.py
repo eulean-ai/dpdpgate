@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import secrets
 import time
 import uuid
 from collections.abc import AsyncIterator
@@ -123,7 +124,11 @@ def create_app(
 ) -> FastAPI:
     reg = registry or Registry.from_settings(settings)
     sink = audit_sink or JsonlSink(settings.audit_log_path)
-    hasher = Hasher(settings.audit_hmac_key.get_secret_value().encode())
+    if settings.audit_hmac_key is not None:
+        hmac_key = settings.audit_hmac_key.get_secret_value().encode()
+    else:  # quickstart only (Settings enforces): audit hashes are stable only until restart
+        hmac_key = secrets.token_bytes(32)
+    hasher = Hasher(hmac_key)
     limiter = RateLimiter(settings.rate_limit_rpm)
     upstream_client = UpstreamClient(
         settings.upstream_connect_timeout_s,
@@ -452,4 +457,4 @@ def create_app(
 def main_app() -> FastAPI:
     """Uvicorn factory: `uvicorn dpdpgate.app:main_app --factory`."""
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-    return create_app(Settings())  # type: ignore[call-arg]
+    return create_app(Settings())

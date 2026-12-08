@@ -219,7 +219,10 @@ def cmd_scan(a: argparse.Namespace) -> int:
         Inspector.apply(body, OpenAI.walk_request, res)
         view = str(body["messages"][0]["content"])  # type: ignore[index]
         out["model_sees"] = view
-    lines = [f"{f['action']:<9} {f['rule']:<34} {f['value']!r}" for f in found] or ["nothing found"]
+    w = max((len(str(f["rule"])) for f in found), default=0)
+    lines = [f"{f['action']:<9} {f['rule']:<{w}}  {f['value']!r}" for f in found] or [
+        "nothing found"
+    ]
     _out(out, a.json, "\n".join(lines) + f"\ndecision: {out['decision']}\nmodel sees: {view}")
     return 0
 
@@ -244,7 +247,18 @@ def cmd_schema(a: argparse.Namespace) -> int:
     return 0
 
 
+def add_scan_args(c: argparse.ArgumentParser) -> None:
+    c.add_argument("dirs", type=Path, nargs="*", default=[], help="extension folders to load")
+    c.add_argument("--text", help="text to inspect (default: read stdin)")
+    c.add_argument("--packs", help="comma-separated packs (default: all loaded)")
+    c.add_argument("--json", action="store_true", help="machine-readable output")
+    c.set_defaults(fn=cmd_scan)
+
+
 def add_parser(sub: Any) -> None:
+    add_scan_args(
+        sub.add_parser("scan", help="show what DPDP Gate would remove from --text (no key needed)")
+    )
     ext = sub.add_parser("ext", help="create, test and inspect extensions")
     es = ext.add_subparsers(dest="ext_cmd", required=True)
 
