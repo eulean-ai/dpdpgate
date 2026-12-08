@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 _VERHOEFF_D = (
     (0, 1, 2, 3, 4, 5, 6, 7, 8, 9),
     (1, 2, 3, 4, 0, 6, 7, 8, 9, 5),
@@ -83,3 +85,19 @@ def gstin_valid(gstin: str) -> bool:
     if len(g) != 15 or any(ch not in _B36 for ch in g):
         return False
     return gstin_check_char(g[:14]) == g[14]
+
+
+def mod97_valid(digits: str) -> bool:
+    """ISO 7064 MOD 97-10 (as used by IBAN/LEI after letter->number mapping): value mod 97 == 1."""
+    s = "".join(str(_B36.index(ch)) for ch in digits.upper()) if digits.isalnum() else ""
+    return bool(s) and int(s) % 97 == 1
+
+
+# Named validators for declarative (YAML) detectors. Input is the normalised match.
+# Adding one here is a core change: extensions reference them by name only.
+NAMED: dict[str, Callable[[str], bool]] = {
+    "luhn": luhn_valid,
+    "verhoeff": verhoeff_valid,
+    "gstin": gstin_valid,
+    "mod97": mod97_valid,
+}

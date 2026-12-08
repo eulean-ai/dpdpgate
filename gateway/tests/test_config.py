@@ -20,7 +20,7 @@ from dpdpgate.config import (
     hash_key,
     new_gateway_key,
 )
-from tests.conftest import PACKS
+from tests.conftest import CATALOG
 
 ENV_KEY = "sk-test-from-env-0000"
 
@@ -57,9 +57,9 @@ def test_env_mode_requires_key_env_and_stored_requires_key_enc() -> None:
 def test_missing_env_key_fails_fast() -> None:
     gc = GatewayConfig.model_validate(cfg("https://x", new_gateway_key()))
     with pytest.raises(ValueError, match="TEST_PROVIDER_KEY is not set"):
-        Registry(gc, PACKS, None, env={})
+        Registry(gc, CATALOG, None, env={})
     with pytest.raises(ValueError, match="is not set"):
-        Registry(gc, PACKS, None, env={"TEST_PROVIDER_KEY": "  "})
+        Registry(gc, CATALOG, None, env={"TEST_PROVIDER_KEY": "  "})
 
 
 async def test_inline_yaml_and_env_key_end_to_end(

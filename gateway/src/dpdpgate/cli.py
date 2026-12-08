@@ -9,6 +9,7 @@ import sys
 from cryptography.fernet import Fernet
 
 from .config import hash_key, new_gateway_key
+from .ext.cli import add_parser as add_ext_parser
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -24,7 +25,11 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8080)
     serve.add_argument("--workers", type=int, default=1)
+    add_ext_parser(sub)
     a = p.parse_args(argv)
+
+    if a.cmd == "ext":
+        return int(a.fn(a))
 
     if a.cmd == "new-key":
         k = new_gateway_key()

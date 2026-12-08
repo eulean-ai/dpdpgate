@@ -1,0 +1,23 @@
+id: acme.bank
+name: Acme Bank internal rules
+version: 1.0.0
+description: Internal identifiers and confidential names of Acme Bank.
+rules:
+  - id: acme.bank.cif
+    detector: acme.bank.cif
+    category: customer identifier
+    action: tokenise
+    min_confidence: 0.9
+    reason: CIF numbers link a prompt to a specific customer.
+  - id: acme.bank.loan_account
+    detector: acme.bank.loan_account
+    category: financial account
+    action: tokenise
+    min_confidence: 0.8
+    reason: Loan accounts are customer financial data.
+  - id: acme.bank.codename
+    detector: acme.bank.codename
+    category: confidential business information
+    action: block
+    min_confidence: 0.9
+    reason: Unannounced projects must not be sent to external model providers.

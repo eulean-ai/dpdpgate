@@ -12,6 +12,8 @@ services:
     environment:
       DPDPGATE_CONFIG_PATH: /etc/dpdpgate/gateway.yaml
       DPDPGATE_AUDIT_LOG_PATH: /var/log/dpdpgate/audit.jsonl
+      # Extensions: put folders in ./config/extensions and uncomment
+      # DPDPGATE_EXTENSION_DIRS: '["/etc/dpdpgate/extensions"]'
       WORKERS: "2"
     volumes:
       - ./config:/etc/dpdpgate:ro

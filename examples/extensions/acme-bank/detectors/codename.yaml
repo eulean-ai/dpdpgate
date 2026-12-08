@@ -1,0 +1,12 @@
+id: acme.bank.codename
+label: CODENAME
+description: Unannounced internal project names that must not reach external models.
+pattern: 'project (garuda|nandi)'
+ignore_case: true
+boundary: word
+confidence: 1.0
+examples:
+  match:
+    - "Summarise the Project Garuda launch plan"
+  no_match:
+    - "Garuda is a bird in Hindu mythology"

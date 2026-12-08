@@ -15,12 +15,12 @@ from pydantic import SecretStr
 
 from dpdpgate.app import create_app
 from dpdpgate.audit import MemorySink
+from dpdpgate.catalog import Catalog, load_catalog
 from dpdpgate.config import GatewayConfig, Registry, Settings, hash_key, new_gateway_key
 from dpdpgate.fakes import Fakes
-from dpdpgate.policy import load_builtin_packs
 from tools.mock_upstream import create_mock
 
-PACKS = load_builtin_packs()
+CATALOG = load_catalog()
 UPSTREAM_KEY = "sk-test-upstream-0000"  # fake provider key the mock receives
 
 
@@ -123,14 +123,20 @@ def harness_factory(mock_server: tuple[FastAPI, str]) -> Callable[..., Any]:
     mock, base = mock_server
 
     async def make(
-        policies: dict[str, dict[str, Any]] | None = None, **settings_kw: Any
+        policies: dict[str, dict[str, Any]] | None = None,
+        catalog: Catalog | None = None,
+        **settings_kw: Any,
     ) -> AsyncIterator[Harness]:
         mk = Fernet.generate_key()
         master = Fernet(mk)
         names = ["default", "stored", "limited", *(policies or {}).keys()]
         keys = {n: new_gateway_key() for n in dict.fromkeys(names)}
         settings = make_settings(master_key=SecretStr(mk.decode()), **settings_kw)
-        reg = Registry(build_config(keys, master, policies or {}, base), PACKS, settings.master_key)
+        reg = Registry(
+            build_config(keys, master, policies or {}, base),
+            catalog or CATALOG,
+            settings.master_key,
+        )
         mock.state.received = []
         sink = MemorySink()
         gw = create_app(settings, reg, audit_sink=sink)
