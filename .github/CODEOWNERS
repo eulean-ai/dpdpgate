@@ -1,0 +1,12 @@
+# Every change needs a maintainer's review. Security-sensitive paths are listed so a second
+# reviewer can be required for them once there is more than one maintainer.
+*                                   @sgurminder
+/gateway/src/dpdpgate/config.py     @sgurminder
+/gateway/src/dpdpgate/tokens.py     @sgurminder
+/gateway/src/dpdpgate/audit.py      @sgurminder
+/gateway/src/dpdpgate/proxy/        @sgurminder
+/gateway/src/dpdpgate/ner/models.py @sgurminder
+/gateway/Dockerfile                 @sgurminder
+/gateway/uv.lock                    @sgurminder
+/.github/                           @sgurminder
+/ee/                                @sgurminder

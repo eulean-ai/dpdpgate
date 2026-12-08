@@ -1,0 +1,12 @@
+# Default rules, plus an allowlist for known fakes. Add to it only with a comment saying why.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "fake credentials used in tests and the site demo; pinned model sha256 values"
+regexes = [
+  '''AKIAABCDEFGHIJKLMNOP''',  # obviously fake AWS key in tests/site
+]
+paths = [
+  '''gateway/src/dpdpgate/ner/models\.py''',  # sha256 pins look like keys
+]

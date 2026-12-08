@@ -1,0 +1,102 @@
+# Required checks for every pull request. Third-party actions are pinned to commit SHAs.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: gateway
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "0.13.6" }
+      - run: uv lock --check
+      - run: uv sync --frozen --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -q
+      - name: example extensions load and pass their examples
+        run: uv run dpdpgate ext test ../examples/extensions
+
+  names:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "0.13.6" }
+      - run: uv sync --frozen --extra ner
+      - name: fetch pinned model (sha256-checked)
+        run: uv run dpdpgate models fetch --dir "$RUNNER_TEMP/names"
+      - name: tests with the real model
+        run: DPDPGATE_TEST_NER_MODEL_DIR="$RUNNER_TEMP/names" uv run pytest -q tests/test_ner.py
+      - name: accuracy gate (precision >= 0.99, recall >= 0.97)
+        run: DPDPGATE_NER_MODEL_DIR="$RUNNER_TEMP/names" uv run python eval/names/check.py
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "0.13.6" }
+      - name: secrets in full history (gitleaks)
+        working-directory: .
+        run: >
+          docker run --rm -v "$PWD:/repo" -w /repo
+          ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git --redact --config .gitleaks.toml .
+      - name: known vulnerabilities in dependencies (pip-audit)
+        run: |
+          uv export --frozen --all-extras --no-emit-project -o "$RUNNER_TEMP/req.txt"
+          uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/req.txt" --require-hashes --disable-pip --strict
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: docker build -t dpdpgate:ci .
+      - name: container starts and runs as non-root
+        run: |
+          test "$(docker run --rm --entrypoint id dpdpgate:ci -u)" = "10001"
+          docker run --rm --entrypoint dpdpgate dpdpgate:ci ext list >/dev/null
+      - name: name model makes no outbound connections
+        run: tools/no_egress_check.sh
+
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: every commit is signed off (git commit -s)
+        working-directory: .
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bad=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git log -1 --format=%B "$c" | grep -q '^Signed-off-by: '; then
+              echo "missing Signed-off-by: $(git log -1 --format='%h %s' "$c")"; bad=1
+            fi
+          done
+          [ "$bad" = 0 ] || { echo "Sign off with: git commit -s (see CONTRIBUTING.md)"; exit 1; }
