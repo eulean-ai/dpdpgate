@@ -6,6 +6,7 @@
 | [DPDP.md](DPDP.md) | Understand the DPDP Act's duties for AI use, with links to the official texts |
 | [COMPARISON.md](COMPARISON.md) | Compare DPDP Gate with Presidio, LLM gateways and commercial tools |
 | [DEPLOY.md](DEPLOY.md) | Run it for real: config, keys, Docker, settings |
+| [LITELLM.md](LITELLM.md) | Run DPDP Gate as a guardrail inside a LiteLLM proxy you already have |
 | [EXTENSIONS.md](EXTENSIONS.md) | Add your organisation's own identifiers and rules |
 | [NAMES.md](NAMES.md) | Turn on person-name detection; accuracy and speed |
 | [BENCHMARK.md](BENCHMARK.md) | Check the added latency claims |

@@ -29,6 +29,12 @@ ner = [
     "onnxruntime==1.32.0",
     "tokenizers==0.23.3",
 ]
+# LiteLLM guardrail (dpdpgate.integrations.litellm). Core litellm only: the guardrail runs
+# inside a LiteLLM proxy install, which brings litellm[proxy] itself. 1.108.x is the LTS line;
+# see docs/LITELLM.md for why this version.
+litellm = [
+    "litellm==1.108.24",
+]
 
 [project.scripts]
 dpdpgate = "dpdpgate.cli:main"

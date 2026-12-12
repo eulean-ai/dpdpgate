@@ -110,6 +110,9 @@ client = Anthropic(base_url="http://localhost:8080", default_headers={"x-dpdpgat
 Quickstart is for trying it out. For production (a key and a policy per app, provider keys held
 by the gateway, audit to a file) follow [DEPLOY.md](docs/DEPLOY.md).
 
+Already run the LiteLLM proxy? Add DPDP Gate to it as a guardrail instead of running a
+second proxy: [docs/LITELLM.md](docs/LITELLM.md).
+
 Or ask your coding agent:
 
 ```text
