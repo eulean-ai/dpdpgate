@@ -5,8 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-import orjson
-
+from dpdpgate import jsonio
 from dpdpgate.fakes import Fakes
 from tests.conftest import UPSTREAM_KEY, Harness
 
@@ -29,7 +28,7 @@ def sse_data(raw: str) -> list[Any]:
     out = []
     for line in raw.splitlines():
         if line.startswith("data: ") and line != "data: [DONE]":
-            out.append(orjson.loads(line[6:]))
+            out.append(jsonio.loads(line[6:]))
     return out
 
 
@@ -63,7 +62,7 @@ def pii_prompt(f: Fakes) -> tuple[str, dict[str, str]]:
 
 
 def upstream_text(h: Harness) -> str:
-    return orjson.dumps(h.received[-1]["body"]).decode()
+    return jsonio.dumps(h.received[-1]["body"]).decode()
 
 
 # ---------------------------------------------------------------- passthrough
@@ -136,7 +135,7 @@ async def test_openai_tool_call_arguments_restored(h: Harness, fakes: Fakes) -> 
             )
         else:
             args = r.json()["choices"][0]["message"]["tool_calls"][0]["function"]["arguments"]
-        assert orjson.loads(args) == {"note": f"You said: aadhaar {a}"}
+        assert jsonio.loads(args) == {"note": f"You said: aadhaar {a}"}
         assert a not in upstream_text(h)
 
 
