@@ -2,8 +2,7 @@ from __future__ import annotations
 
 import itertools
 
-import orjson
-
+from dpdpgate import jsonio
 from dpdpgate.proxy.protocols import json_escape
 from dpdpgate.tokens import StreamRestorer, Vault
 
@@ -71,4 +70,4 @@ def test_stream_restore_json_escaped_inside_tool_args() -> None:
     v.token("NAME", 'Ravi "R" Kumar')
     args = '{"who": "[NAME_1]"}'
     out = _stream(v, [args[:9], args[9:13], args[13:]], escape=True)
-    assert orjson.loads(out) == {"who": 'Ravi "R" Kumar'}
+    assert jsonio.loads(out) == {"who": 'Ravi "R" Kumar'}

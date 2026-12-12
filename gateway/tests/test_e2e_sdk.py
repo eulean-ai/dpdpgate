@@ -93,9 +93,9 @@ def _prompt(f: Fakes) -> tuple[str, list[str]]:
 
 
 def _upstream_saw(stack: dict[str, Any]) -> str:
-    import orjson
+    from dpdpgate import jsonio
 
-    return orjson.dumps(stack["mock"].state.received[-1]["body"]).decode()
+    return jsonio.dumps(stack["mock"].state.received[-1]["body"]).decode()
 
 
 def test_openai_sdk_non_stream(oai: openai.OpenAI, stack: dict[str, Any]) -> None:

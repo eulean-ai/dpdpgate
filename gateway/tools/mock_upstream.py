@@ -9,14 +9,18 @@ Model "mock-tool" answers with a tool call whose arguments embed the user text.
 from __future__ import annotations
 
 import asyncio
+import json
 import os
 import time
 from collections.abc import AsyncIterator
 from typing import Any
 
-import orjson
 from fastapi import FastAPI, Request
 from fastapi.responses import Response, StreamingResponse
+
+
+def _dumps(obj: Any) -> bytes:
+    return json.dumps(obj).encode()
 
 
 def _last_user_text(messages: list[dict[str, Any]]) -> str:
@@ -38,11 +42,11 @@ def create_mock(chunk: int = 3, delay_ms: float = 0.0, max_echo: int | None = No
 
     def sse(obj: Any, event: str | None = None) -> bytes:
         head = f"event: {event}\n" if event else ""
-        return (head + "data: " + orjson.dumps(obj).decode() + "\n\n").encode()
+        return (head + "data: " + json.dumps(obj) + "\n\n").encode()
 
     @app.post("/v1/chat/completions")
     async def chat(request: Request) -> Response:
-        body = orjson.loads(await request.body())
+        body = json.loads(await request.body())
         app.state.received.append({"headers": dict(request.headers), "body": body})
         text = ("You said: " + _last_user_text(body.get("messages", [])))[:max_echo]
         model = body.get("model", "mock")
@@ -58,15 +62,15 @@ def create_mock(chunk: int = 3, delay_ms: float = 0.0, max_echo: int | None = No
             return StreamingResponse(drop(), media_type="text/event-stream")
         if model == "mock-error":
             return Response(
-                orjson.dumps({"error": {"message": "slow down", "type": "rate_limit_exceeded"}}),
+                _dumps({"error": {"message": "slow down", "type": "rate_limit_exceeded"}}),
                 status_code=429,
                 media_type="application/json",
             )
         if model == "mock-tool":
-            args = orjson.dumps({"note": text}).decode()
+            args = json.dumps({"note": text})
             if not body.get("stream"):
                 return Response(
-                    orjson.dumps(
+                    _dumps(
                         {
                             "id": cid,
                             "object": "chat.completion",
@@ -152,7 +156,7 @@ def create_mock(chunk: int = 3, delay_ms: float = 0.0, max_echo: int | None = No
 
         if not body.get("stream"):
             return Response(
-                orjson.dumps(
+                _dumps(
                     {
                         "id": cid,
                         "object": "chat.completion",
@@ -213,13 +217,13 @@ def create_mock(chunk: int = 3, delay_ms: float = 0.0, max_echo: int | None = No
 
     @app.post("/v1/messages")
     async def messages(request: Request) -> Response:
-        body = orjson.loads(await request.body())
+        body = json.loads(await request.body())
         app.state.received.append({"headers": dict(request.headers), "body": body})
         text = "You said: " + _last_user_text(body.get("messages", []))
         model = body.get("model", "mock")
         if not body.get("stream"):
             return Response(
-                orjson.dumps(
+                _dumps(
                     {
                         "id": "msg_mock",
                         "type": "message",
@@ -283,7 +287,7 @@ def create_mock(chunk: int = 3, delay_ms: float = 0.0, max_echo: int | None = No
     @app.get("/v1/models")
     async def models() -> Response:
         return Response(
-            orjson.dumps({"object": "list", "data": [{"id": "mock", "object": "model"}]}),
+            _dumps({"object": "list", "data": [{"id": "mock", "object": "model"}]}),
             media_type="application/json",
         )
 
