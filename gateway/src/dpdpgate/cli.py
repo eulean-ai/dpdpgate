@@ -11,6 +11,7 @@ from cryptography.fernet import Fernet
 
 from .config import hash_key, new_gateway_key
 from .ext.cli import add_parser as add_ext_parser
+from .scanlogs import add_parser as add_scanlogs_parser
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--port", type=int, default=8080)
     serve.add_argument("--workers", type=int, default=1)
     add_ext_parser(sub)
+    add_scanlogs_parser(sub)
     models = sub.add_parser("models", help="fetch or verify the pinned ML model (name detection)")
     ms = models.add_subparsers(dest="models_cmd", required=True)
     for name, helptext in (
@@ -51,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
-    if a.cmd in ("ext", "scan"):
+    if a.cmd in ("ext", "scan", "scan-logs"):
         return int(a.fn(a))
 
     if a.cmd == "new-key":

@@ -42,6 +42,9 @@ Your user gets the model's answer with the real values back, streamed or not. AP
 credentials in a prompt stop the request instead. Every decision goes to an audit log that never
 contains the personal data itself. You keep your own model provider and your own API key.
 
+Already using LLMs? `dpdpgate scan-logs` scans your exported LLM logs and reports how much
+personal data already went out, without ever printing it: [docs/SCAN-LOGS.md](docs/SCAN-LOGS.md).
+
 ## Why it matters: the DPDP Act
 
 India's [Digital Personal Data Protection Act, 2023](https://egazette.gov.in/WriteReadData/2023/248045.pdf)
