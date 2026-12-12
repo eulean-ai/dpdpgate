@@ -36,6 +36,8 @@ async def test_control_no_policy_leaks_raw_pii_upstream(
             "dpdp.passport",
             "dpdp.voter_id",
             "dpdp.vehicle_reg",
+            "dpdp.abha_number",
+            "dpdp.abha_address",
             "dpdp.bank_account",
             "dpdp.gstin",
             "dpdp.ifsc",
