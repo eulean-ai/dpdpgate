@@ -36,6 +36,20 @@ rules:
     min_confidence: 0.8
     reason: Voter ID (EPIC) identifies an individual.
     reference: DPDP Act 2023 s.2(t)
+  - id: dpdp.abha_number
+    detector: in.abha_number
+    category: health_id
+    action: tokenise
+    min_confidence: 0.8
+    reason: ABHA number links a person to their health records across ABDM.
+    reference: DPDP Act 2023 s.2(t), s.8(5)
+  - id: dpdp.abha_address
+    detector: in.abha_address
+    category: health_id
+    action: tokenise
+    min_confidence: 0.8
+    reason: ABHA address (name@abdm) identifies a person in the health records network.
+    reference: DPDP Act 2023 s.2(t), s.8(5)
   - id: dpdp.vehicle_reg
     detector: in.vehicle_reg
     category: identifier

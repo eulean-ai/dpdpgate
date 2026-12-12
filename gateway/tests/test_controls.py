@@ -10,10 +10,10 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-import orjson
 import pytest
 
 from dpdpgate import audit as audit_mod
+from dpdpgate import jsonio
 from dpdpgate.detect.base import RegexDetector, context_words
 from dpdpgate.fakes import Fakes
 from dpdpgate.tokens import Vault
@@ -36,6 +36,8 @@ async def test_control_no_policy_leaks_raw_pii_upstream(
             "dpdp.passport",
             "dpdp.voter_id",
             "dpdp.vehicle_reg",
+            "dpdp.abha_number",
+            "dpdp.abha_address",
             "dpdp.bank_account",
             "dpdp.gstin",
             "dpdp.ifsc",
@@ -113,5 +115,5 @@ def test_control_pack_reference_scanner_catches_hardcoding() -> None:
 def test_control_json_escape_needed_for_tool_args() -> None:
     v = Vault()
     v.token("NAME", 'Ravi "R" Kumar')
-    with pytest.raises(orjson.JSONDecodeError):
-        orjson.loads(v.restore('{"who": "[NAME_1]"}'))
+    with pytest.raises(jsonio.JSONDecodeError):
+        jsonio.loads(v.restore('{"who": "[NAME_1]"}'))

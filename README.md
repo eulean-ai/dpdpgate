@@ -130,6 +130,7 @@ README quickstart, then docs/DEPLOY.md. Use only fake personal data when testing
 | Bank account / IFSC | placeholder / flag | account numbers only near words like "A/c" |
 | Payment card | removed | card check digit (Luhn) and issuer range |
 | Passport, voter ID, vehicle number | placeholder | format, plus nearby words for weak formats |
+| ABHA health ID number and address (name@abdm) | placeholder | 2-4-4-4 grouping or nearby words (no public check digit); address by domain |
 | API keys / passwords | request stopped / removed | known key formats, randomness, nearby words |
 | Person names (optional) | placeholder | local ML model on your CPU ([accuracy](docs/NAMES.md)) |
 | Your own IDs: customer number, patient ID... | you choose | an [extension](docs/EXTENSIONS.md), a folder of YAML your coding agent can write and test |

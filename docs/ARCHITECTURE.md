@@ -51,7 +51,7 @@ Apps and agents point their LLM base URL at DPDP Gate. For every request the gat
 Deterministic (M1, done): Aadhaar (Verhoeff), PAN (holder-type char), GSTIN (state code + mod-36 checksum),
 IFSC, UPI VPA (known PSP handles, context for unknown), Indian mobile (+91/0 prefixes, 5-5 grouping), email,
 payment card (Luhn + IIN), bank account (9-18 digits, context required), vehicle registration (RTO state codes,
-BH series), passport, voter ID (EPIC), secrets (known prefixes incl. Razorpay, entropy + context), passwords.
+BH series), passport, voter ID (EPIC), ABHA number and ABHA address, secrets (known prefixes incl. Razorpay, entropy + context), passwords.
 
 Confidence: validation sets a base; nearby context words ("aadhaar", "PAN", "passport", "A/c") raise it.
 Weak formats (passport, voter ID: plain letter+digit shapes) score below the default threshold unless context is present.

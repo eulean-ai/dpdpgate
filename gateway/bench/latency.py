@@ -36,8 +36,9 @@ from pathlib import Path
 
 import aiohttp
 import httpx
-import orjson
 import yaml
+
+from dpdpgate import jsonio
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -255,7 +256,7 @@ def main() -> None:
         gw = {n: {**direct_h, "x-dpdpgate-key": k} for n, k in keys.items()}
 
         def body(kind: str, stream: bool) -> bytes:
-            return orjson.dumps(
+            return jsonio.dumps(
                 {
                     "model": "mock",
                     "stream": stream,
