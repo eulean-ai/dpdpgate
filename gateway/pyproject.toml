@@ -9,7 +9,7 @@ requires-python = ">=3.12"
 # Exact pins. Bump deliberately; uv.lock pins transitive deps.
 dependencies = [
     "aiohttp==3.14.5",
-    "cryptography==51.0.1",
+    "cryptography==50.0.2",
     "fastapi==0.165.2",
     "google-re2==1.1.20251105",
     "httptools==0.9.0",
