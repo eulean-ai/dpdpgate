@@ -10,8 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import orjson
-
+from .. import jsonio
 from ..inspect import Visitor
 from ..tokens import StreamRestorer, Vault
 from .sse import SSEEvent
@@ -21,7 +20,7 @@ Json = Any
 
 def json_escape(value: str) -> str:
     """Escape a value for insertion inside a JSON string literal."""
-    return orjson.dumps(value).decode()[1:-1]
+    return jsonio.dumps_str(value)[1:-1]
 
 
 def _walk_obj(obj: Json, path: str, visit: Visitor) -> Json:
@@ -132,8 +131,8 @@ class OpenAI:
             if ev.data.strip() == "[DONE]":
                 return [*self._drain(), ev]
             try:
-                obj = orjson.loads(ev.data)
-            except orjson.JSONDecodeError:
+                obj = jsonio.loads(ev.data)
+            except jsonio.JSONDecodeError:
                 return [ev]
             if not isinstance(obj, dict):
                 return [ev]
@@ -156,7 +155,7 @@ class OpenAI:
                         fn["arguments"] = self._a(i, tc.get("index", 0)).feed(fn["arguments"])
                 if ch.get("finish_reason"):
                     self._flush_choice(i, delta)
-            ev.data = orjson.dumps(obj).decode()
+            ev.data = jsonio.dumps_str(obj)
             return [ev]
 
         def _drain(self) -> list[SSEEvent]:
@@ -171,7 +170,7 @@ class OpenAI:
                         **(self._template or {"object": "chat.completion.chunk"}),
                         "choices": [{"index": i, "delta": delta, "finish_reason": None}],
                     }
-                    out.append(SSEEvent(data=orjson.dumps(obj).decode()))
+                    out.append(SSEEvent(data=jsonio.dumps_str(obj)))
             return out
 
         def finish(self) -> list[SSEEvent]:
@@ -235,8 +234,8 @@ class Anthropic:
             if ev.data is None or ev.event not in ("content_block_delta", "content_block_stop"):
                 return [ev]
             try:
-                obj = orjson.loads(ev.data)
-            except orjson.JSONDecodeError:
+                obj = jsonio.loads(ev.data)
+            except jsonio.JSONDecodeError:
                 return [ev]
             i = obj.get("index", 0)
             if ev.event == "content_block_stop":
@@ -254,7 +253,7 @@ class Anthropic:
                 entry = self._blocks[i] = (kind, StreamRestorer(self._vault, esc))
             self.raw_text.append(delta[field_name])
             delta[field_name] = entry[1].feed(delta[field_name])
-            ev.data = orjson.dumps(obj).decode()
+            ev.data = jsonio.dumps_str(obj)
             return [ev]
 
         def _flush(self, i: int) -> list[SSEEvent]:
@@ -268,7 +267,7 @@ class Anthropic:
                 "index": i,
                 "delta": {"type": kind, field_name: r.flush()},
             }
-            return [SSEEvent(event="content_block_delta", data=orjson.dumps(obj).decode())]
+            return [SSEEvent(event="content_block_delta", data=jsonio.dumps_str(obj))]
 
         def finish(self) -> list[SSEEvent]:
             out: list[SSEEvent] = []

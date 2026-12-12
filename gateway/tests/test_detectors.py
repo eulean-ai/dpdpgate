@@ -312,3 +312,56 @@ def test_clean_prose_has_no_findings() -> None:
         d: s for d, det in all_detectors().items() for s in det.detect(text) if s.confidence >= 0.7
     }
     assert found == {}
+
+
+# ---------------------------------------------------------------- ABHA
+
+
+def test_abha_number_grouped(fakes: Fakes) -> None:
+    v = fakes.abha_number()
+    assert hits("in.abha_number", f"patient {v} admitted", 0.8) == [v]
+    s = fakes.abha_number(sep=" ")
+    assert hits("in.abha_number", f"ref {s} ok", 0.8) == [s]
+
+
+def test_abha_number_bare_needs_context(fakes: Fakes) -> None:
+    bare = fakes.abha_number(sep="")
+    assert hits("in.abha_number", f"order {bare} shipped", 0.8) == []
+    assert hits("in.abha_number", f"ABHA no {bare}", 0.8) == [bare]
+    assert hits("in.abha_number", f"health id: {bare}", 0.8) == [bare]
+
+
+def test_abha_number_near_misses(fakes: Fakes) -> None:
+    bare = fakes.abha_number(sep="")
+    assert hits("in.abha_number", f"ABHA {bare}7") == []  # 15 digits
+    assert hits("in.abha_number", f"ABHA {bare[:-1]}") == []  # 13 digits
+    assert hits("in.abha_number", "ABHA 12-3456-7890 1234") == []  # mixed separators
+    assert hits("in.abha_number", "ABHA 123-456-7890-1234") == []  # wrong grouping
+    assert hits("in.abha_number", "ABHA 9" + bare) == []  # part of a longer number
+
+
+def test_abha_number_does_not_yield_aadhaar_or_mobile(fakes: Fakes) -> None:
+    v = fakes.abha_number()
+    assert hits("in.aadhaar", f"ABHA {v}") == []
+    assert hits("in.mobile", f"ABHA {v}") == []
+    assert hits("in.mobile", "ABHA 91-7226-8461-5040") == []
+
+
+def test_abha_address(fakes: Fakes) -> None:
+    a = fakes.abha_address()
+    assert hits("in.abha_address", f"my health address is {a}.") == [a]
+    assert hits("in.abha_address", "use neha_44@NDHM for records") == ["neha_44@NDHM"]
+    assert hits("in.abha_address", "sandbox test01@sbx") == ["test01@sbx"]
+
+
+def test_abha_address_near_misses() -> None:
+    assert hits("in.abha_address", "mail neha@abdm.gov.in") == []  # an email domain
+    assert hits("in.abha_address", "neha@abdmx") == []
+    assert hits("in.abha_address", "ab@abdm") == []  # too short
+    assert hits("in.abha_address", "neha@okaxis") == []
+
+
+def test_abha_address_is_not_upi(fakes: Fakes) -> None:
+    a = fakes.abha_address()
+    assert hits("in.upi", f"upi {a}") == []
+    assert hits("in.upi", "upi neha556@okaxis") == ["neha556@okaxis"]
