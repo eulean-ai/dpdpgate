@@ -5,6 +5,7 @@
 | [README](../README.md) | Try it in two minutes and see what it does |
 | [DPDP.md](DPDP.md) | Understand the DPDP Act's duties for AI use, with links to the official texts |
 | [COMPARISON.md](COMPARISON.md) | Compare DPDP Gate with Presidio, LLM gateways and commercial tools |
+| [SCAN-LOGS.md](SCAN-LOGS.md) | Find out how much personal data your existing LLM logs already sent |
 | [DEPLOY.md](DEPLOY.md) | Run it for real: config, keys, Docker, settings |
 | [EXTENSIONS.md](EXTENSIONS.md) | Add your organisation's own identifiers and rules |
 | [NAMES.md](NAMES.md) | Turn on person-name detection; accuracy and speed |
