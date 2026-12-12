@@ -69,5 +69,12 @@ class Fakes:
             + str(self.r.randint(1, 9))
         )
 
+    def abha_number(self, sep: str = "-") -> str:
+        d = str(self.r.randint(1, 9)) + self._digits(13)
+        return sep.join((d[:2], d[2:6], d[6:10], d[10:]))
+
+    def abha_address(self) -> str:
+        return f"{self.r.choice(['ravi', 'asha', 'neha', 'arjun'])}.{self._digits(4)}@abdm"
+
     def voter_id(self) -> str:
         return self._letters(3) + self._digits(7)

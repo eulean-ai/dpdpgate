@@ -53,10 +53,13 @@ def pii_prompt(f: Fakes) -> tuple[str, dict[str, str]]:
         "email": f.email(),
         "upi": f.upi(),
         "card": f.card(),
+        "abha": f.abha_number(),
+        "abha_address": f.abha_address(),
     }
     text = (
         f"Customer aadhaar {vals['aadhaar']}, PAN {vals['pan']}, mobile {vals['mobile']}, "
-        f"email {vals['email']}, UPI {vals['upi']}, card {vals['card']}. "
+        f"email {vals['email']}, UPI {vals['upi']}, card {vals['card']}, "
+        f"ABHA {vals['abha']}, health address {vals['abha_address']}. "
         f"Again: aadhaar {vals['aadhaar']}."
     )
     return text, vals

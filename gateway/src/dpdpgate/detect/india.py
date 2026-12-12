@@ -122,6 +122,10 @@ _UPI_HANDLES = frozenset(
 )
 
 
+# ABHA address domains: @abdm (current), @ndhm (legacy), @sbx (ABDM sandbox).
+_ABHA_HANDLES = frozenset(["abdm", "ndhm", "sbx"])
+
+
 def _aadhaar(m: re.Match[str]) -> float | None:
     digits = re.sub(r"[ -]", "", m.group(0))
     return 0.9 if verhoeff_valid(digits) else None
@@ -184,6 +188,8 @@ register(
 
 def _upi(m: re.Match[str]) -> float | None:
     handle = m.group(2).lower()
+    if handle in _ABHA_HANDLES:  # an ABHA address, not a payment address
+        return None
     return 0.95 if handle in _UPI_HANDLES else 0.5
 
 
@@ -289,5 +295,39 @@ register(
         validate=lambda m: 0.55,
         context=context_words("voter", "epic", "election", "electoral"),
         context_confidence=0.92,
+    )
+)
+
+
+# ABHA number (Ayushman Bharat Health Account): 14 digits, usually shown 2-4-4-4. NHA publishes no
+# check digit, so a bare 14-digit run is weak on its own; the grouping or nearby words make it.
+def _abha_number(m: re.Match[str]) -> float | None:
+    return 0.85 if m.group(1) else 0.5
+
+
+register(
+    RegexDetector(
+        id="in.abha_number",
+        label="ABHA",
+        pattern=re.compile(
+            _NO_DIGIT_BEFORE + r"\d{2}(?:([ -])\d{4}\1\d{4}\1\d{4}|\d{12})" + _NO_DIGIT_AFTER
+        ),
+        validate=_abha_number,
+        context=context_words(
+            "abha", "health id", "healthid", "health account", "abdm", "ndhm", "आभा"
+        ),
+        context_confidence=0.97,
+    )
+)
+
+register(
+    RegexDetector(
+        id="in.abha_address",
+        label="ABHA_ADDRESS",
+        # name@abdm style health address; same shape as a UPI ID, told apart by the domain.
+        pattern=re.compile(
+            r"(?<![\w.+\-@])[A-Za-z0-9][A-Za-z0-9._]{2,31}@(?i:abdm|ndhm|sbx)(?![\w@\-]|\.\w)"
+        ),
+        validate=lambda m: 0.95,
     )
 )
