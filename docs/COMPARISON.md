@@ -39,6 +39,30 @@ pipeline, it is a fine choice. DPDP Gate is for teams that want the finished gat
 If you already run one of these for routing, budgets or logging, you can keep it and put DPDP Gate
 in front of it, or behind it, for the Indian data protection.
 
+## Other open source privacy proxies
+
+Checked on 12 December 2026.
+
+- **[MaskFlow](https://github.com/maskflow/maskflow)** (MIT) is the closest to DPDP Gate: an SDK
+  and an OpenAI/Anthropic-compatible gateway for Indian personal data, with check digits,
+  reversible placeholders and streaming. It also has things we do not have yet: `maskflow scan`
+  for logs that were already sent to an LLM, a code audit, and ABHA health IDs. Names and addresses
+  come from a general spaCy model. If you are choosing between the two, try both on your own
+  (fake) data.
+- **[PasteGuard](https://github.com/sgasser/pasteguard)** (Apache-2.0) is a local privacy proxy
+  with a browser extension and a mode for coding agents. It is general-purpose rather than
+  India-specific.
+- **[LLM Guard](https://github.com/protectai/llm-guard)** (MIT) had anonymise and restore
+  scanners built on Presidio. The repository was archived in July 2026.
+- **[NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails)** and
+  **[Guardrails AI](https://github.com/guardrails-ai/guardrails)** can detect and mask PII
+  (through Presidio or GLiNER), but do not put the real values back in the answer, and have no
+  Indian validators of their own.
+
+What DPDP Gate adds across these: an Indian-name model measured on Indian names
+([NAMES.md](NAMES.md)), policy packs that map each rule to the DPDP Act, per-app policies, and an
+audit log that proves what was removed without storing it.
+
 ## Commercial privacy products
 
 - **[Protecto](https://protecto.ai/)** is a commercial AI privacy gateway and vault that can run in

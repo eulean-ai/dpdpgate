@@ -12,11 +12,10 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any
 
-import orjson
 from fastapi import FastAPI, Request
 from fastapi.responses import Response, StreamingResponse
 
-from . import __version__
+from . import __version__, jsonio
 from .audit import AuditEvent, AuditSink, Hasher, JsonlSink, now, records
 from .config import GATEWAY_KEY_PREFIX, AppRuntime, Registry, Settings, UpstreamConfig
 from .detect.base import DetectionRefused
@@ -66,7 +65,7 @@ def _error_body(proto: Proto, err: GatewayError, request_id: str) -> bytes:
             "error": {"message": err.message, "type": err.kind, "code": err.kind, "param": None},
             "dpdpgate": meta,
         }
-    return orjson.dumps(body)
+    return jsonio.dumps(body)
 
 
 def _block_error(proto: Proto, blocking: list[Finding]) -> GatewayError:
@@ -280,8 +279,8 @@ def create_app(
                 )
             raw = await read_body(request)
             try:
-                body = orjson.loads(raw)
-            except orjson.JSONDecodeError:
+                body = jsonio.loads(raw)
+            except jsonio.JSONDecodeError:
                 raise GatewayError(
                     400, "invalid_request_error", "Body is not valid JSON."
                 ) from None
@@ -311,7 +310,7 @@ def create_app(
                     f"No {proto.name} upstream configured for this app.",
                 )
             headers = upstream_headers(request, rt, up, proto, via_auth)
-            payload = orjson.dumps(body)
+            payload = jsonio.dumps(body)
             ctx.gateway_ms = (time.perf_counter() - ctx.t0) * 1000
             upstream = await call_upstream("POST", up.base_url + path, headers, payload)
             ctx.upstream_status = upstream.status
@@ -354,8 +353,8 @@ def create_app(
             "application/json"
         ):
             try:
-                out = orjson.loads(content)
-            except orjson.JSONDecodeError:
+                out = jsonio.loads(content)
+            except jsonio.JSONDecodeError:
                 out = None
             if out is not None:
                 texts: list[str] = []
@@ -368,7 +367,7 @@ def create_app(
                 resp_findings, resp_note = await scan_response(rt, texts)
                 if insp.vault:
                     proto.walk_response(out, restore_visitor(insp.vault))
-                    content = orjson.dumps(out)
+                    content = jsonio.dumps(out)
         audit(ctx, resp_findings, error=resp_note)
         return Response(
             content,
