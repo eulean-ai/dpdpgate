@@ -126,11 +126,11 @@ Client = httpx.AsyncClient
 
 
 @asynccontextmanager
-async def gateway(url: str) -> AsyncIterator[Client]:
+async def gateway(url: str, poll: float = POLL) -> AsyncIterator[Client]:
     settings = Settings(
         audit_hmac_key=SecretStr("t" * 40),
         database_url=SecretStr(url),
-        db_poll_seconds=POLL,
+        db_poll_seconds=poll,
         master_key=SecretStr(MASTER.decode()),
         _env_file=None,  # type: ignore[call-arg]
     )
@@ -250,6 +250,23 @@ async def test_app_lifecycle_without_restart(db: Db, url: str, fakes: Fakes) -> 
             return r.status_code == 401
 
         await eventually(app_off)
+
+
+async def test_new_key_works_on_its_first_request(db: Db, url: str) -> None:
+    # Slow poll: without the reload on an unknown key, this key would be refused for 30 s.
+    async with gateway(url, poll=30) as c:
+        db.tenant()
+        key = db.app()
+        loop = asyncio.get_running_loop()
+        t0 = loop.time()
+        r = await c.post("/v1/chat/completions", json=chat("hi"), headers=hdr(key))
+        assert r.status_code == 200
+        assert loop.time() - t0 < 2
+        # a key that does not exist is still refused, after a bounded wait
+        t0 = loop.time()
+        r = await c.post("/v1/chat/completions", json=chat("hi"), headers=hdr(new_gateway_key()))
+        assert r.status_code == 401
+        assert loop.time() - t0 < 2.5
 
 
 async def test_disabled_tenant_is_403(db: Db, url: str) -> None:

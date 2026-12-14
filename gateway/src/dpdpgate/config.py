@@ -209,6 +209,13 @@ class Registry:
         """File-backed apps have no tenant state: always OK. Postgres mode overrides this."""
         return Admission.OK
 
+    async def reload_soon(self, timeout_s: float) -> bool:
+        """Ask for an immediate reload of the app list and wait for it (Postgres mode).
+
+        Returns True if a reload finished in time. File-backed registries never change: False.
+        """
+        return False
+
     def close(self) -> None:
         """Stop background work (Postgres mode). Nothing to do for a file-backed registry."""
 

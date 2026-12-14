@@ -201,8 +201,8 @@ def create_app(
 
     # ------------------------------------------------------------------ helpers
 
-    def authenticate(request: Request) -> tuple[AppRuntime, bool]:
-        """Returns (app, client_auth_is_gateway_key)."""
+    def gateway_key(request: Request) -> tuple[str, bool]:
+        """Returns (key, client_auth_is_gateway_key)."""
         key = request.headers.get("x-dpdpgate-key")
         via_auth = False
         if not key:
@@ -215,7 +215,16 @@ def create_app(
             raise GatewayError(
                 401, "authentication_error", "Missing DPDP Gate key (x-dpdpgate-key header)."
             )
+        return key, via_auth
+
+    async def authenticate(request: Request) -> tuple[AppRuntime, bool]:
+        """Returns (app, client_auth_is_gateway_key). In Postgres mode an unknown key triggers one
+        immediate reload, so a key created a moment ago works on its first request instead of
+        after the next poll."""
+        key, via_auth = gateway_key(request)
         rt = reg.lookup(key)
+        if rt is None and await reg.reload_soon(1.5):
+            rt = reg.lookup(key)
         if rt is None:
             raise GatewayError(401, "authentication_error", "Invalid DPDP Gate key.")
         return rt, via_auth
@@ -323,7 +332,7 @@ def create_app(
     async def handle(request: Request, proto: Proto, path: str) -> Response:
         ctx = Ctx(request_id=uuid.uuid4().hex, t0=time.perf_counter(), proto=proto)
         try:
-            rt, via_auth = authenticate(request)
+            rt, via_auth = await authenticate(request)
             admit(rt)
             ctx.app = rt
             if not limiter.allow(rt.cfg.id, rt.cfg.rate_limit_rpm):
@@ -469,7 +478,7 @@ def create_app(
     async def models(request: Request) -> Response:
         ctx = Ctx(request_id=uuid.uuid4().hex, t0=time.perf_counter(), proto=OpenAI)
         try:
-            rt, via_auth = authenticate(request)
+            rt, via_auth = await authenticate(request)
             admit(rt, quota=False)  # listing models is not a request to the model: no quota
             up = rt.cfg.upstreams.get("openai")
             if up is None:
@@ -512,7 +521,7 @@ def create_app(
             protocol=INSPECT_PROTOCOL,
         )
         try:
-            rt, _ = authenticate(request)
+            rt, _ = await authenticate(request)
             admit(rt)
             ctx.app = rt
             if not limiter.allow(rt.cfg.id, rt.cfg.rate_limit_rpm):

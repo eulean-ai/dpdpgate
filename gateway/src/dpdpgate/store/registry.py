@@ -9,10 +9,12 @@ the other apps keep working. If the database is unreachable the last snapshot ke
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import json
 import logging
 import threading
+import time
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
@@ -102,6 +104,9 @@ class PgRegistry(Registry):
         self._usage = _Usage(None, {}, {})
         self._conn: psycopg.Connection[tuple[Any, ...]] | None = None
         self._stop = threading.Event()
+        self._kick = threading.Event()  # set: reload now instead of waiting for the next poll
+        self._started = 0  # polls started / finished, for reload_soon waiters
+        self._polls = 0
         self._thread = threading.Thread(target=self._run, name="dpdpgate-registry", daemon=True)
         if conninfo is not None:
             try:
@@ -261,8 +266,35 @@ class PgRegistry(Registry):
             }
         self.apply_usage(month, usage, settled)
 
+    async def reload_soon(self, timeout_s: float) -> bool:
+        """A key we do not know may be brand new: poll now rather than in up to poll_seconds."""
+        if self._conninfo is None or not self._thread.is_alive():
+            return False
+        # Wait for a poll that STARTS after this call: one already running may have read the
+        # tables before the key was written.
+        target = self._started + 1
+        self._kick.set()
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            await asyncio.sleep(0.05)
+            if self._polls >= target:
+                return True
+        return False
+
     def _run(self) -> None:
-        while not self._stop.wait(self._poll):
+        last = 0.0
+        while True:
+            self._kick.wait(self._poll)
+            if self._stop.is_set():
+                return
+            # Forced reloads (unknown keys) are capped at 4 a second, so a flood of bad keys
+            # costs the database at most that many small reads.
+            wait = last + 0.25 - time.monotonic()
+            if wait > 0 and self._stop.wait(wait):
+                return
+            self._kick.clear()
+            last = time.monotonic()
+            self._started += 1
             try:
                 self.refresh()
             except Exception as e:
@@ -273,9 +305,11 @@ class PgRegistry(Registry):
                     self._config.version,
                 )
                 self._close_conn()
+            self._polls += 1
 
     def close(self) -> None:
         self._stop.set()
+        self._kick.set()
         if self._thread.is_alive():
             self._thread.join(10)
         self._close_conn()
