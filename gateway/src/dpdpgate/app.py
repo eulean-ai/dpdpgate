@@ -1,4 +1,4 @@
-"""FastAPI gateway: OpenAI-compatible and Anthropic-native endpoints."""
+"""FastAPI gateway: OpenAI-compatible and Anthropic-native endpoints, plus a dry-run inspect API."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import logging
 import secrets
 import time
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any
@@ -16,8 +16,15 @@ from fastapi import FastAPI, Request
 from fastapi.responses import Response, StreamingResponse
 
 from . import __version__, jsonio
-from .audit import AuditEvent, AuditSink, Hasher, JsonlSink, now, records
-from .config import GATEWAY_KEY_PREFIX, AppRuntime, Registry, Settings, UpstreamConfig
+from .audit import AuditEvent, AuditSink, Hasher, JsonlSink, mask, now, records
+from .config import (
+    GATEWAY_KEY_PREFIX,
+    Admission,
+    AppRuntime,
+    Registry,
+    Settings,
+    UpstreamConfig,
+)
 from .detect.base import DetectionRefused
 from .inspect import Finding, Inspection, Inspector
 from .proxy.protocols import Anthropic, OpenAI, restore_visitor
@@ -48,8 +55,27 @@ Proto = type[OpenAI] | type[Anthropic]
 
 
 class GatewayError(Exception):
-    def __init__(self, status: int, kind: str, message: str, extra: dict[str, Any] | None = None):
+    def __init__(
+        self,
+        status: int,
+        kind: str,
+        message: str,
+        extra: dict[str, Any] | None = None,
+        headers: dict[str, str] | None = None,
+    ):
         self.status, self.kind, self.message, self.extra = status, kind, message, extra or {}
+        self.headers = headers or {}
+
+
+TENANT_DISABLED_MESSAGE = "This organisation is disabled."
+QUOTA_MESSAGE = "Monthly request limit reached for this plan. Upgrade or contact us."
+INSPECT_PROTOCOL = "inspect"  # audit protocol of POST /v1/dpdpgate/inspect
+
+
+def _inspect_walk(body: object, visit: Callable[[str, str], str]) -> None:
+    """Walker for the inspect API body {"text": "..."}: one text at path 'text'."""
+    if isinstance(body, dict) and isinstance(body.get("text"), str):
+        body["text"] = visit("text", body["text"])
 
 
 def _error_body(proto: Proto, err: GatewayError, request_id: str) -> bytes:
@@ -113,6 +139,7 @@ class Ctx:
     inspection: Inspection | None = None
     gateway_ms: float = 0.0
     upstream_status: int | None = None
+    protocol: str | None = None  # audit protocol when not proto.name (the inspect API)
 
 
 def create_app(
@@ -121,8 +148,18 @@ def create_app(
     *,
     audit_sink: AuditSink | None = None,
 ) -> FastAPI:
-    reg = registry or Registry.from_settings(settings)
-    sink = audit_sink or JsonlSink(settings.audit_log_path)
+    reg: Registry
+    sink: AuditSink
+    if registry is None and settings.database_url is not None:
+        from .store import open_postgres  # needs the postgres extra
+
+        reg, pg_sink = open_postgres(settings)
+        if audit_sink is not None:
+            pg_sink.close()
+        sink = audit_sink or pg_sink
+    else:
+        reg = registry or Registry.from_settings(settings)
+        sink = audit_sink or JsonlSink(settings.audit_log_path)
     if settings.audit_hmac_key is not None:
         hmac_key = settings.audit_hmac_key.get_secret_value().encode()
     else:  # quickstart only (Settings enforces): audit hashes are stable only until restart
@@ -152,6 +189,11 @@ def create_app(
             yield
         finally:
             await upstream_client.close()
+            # Postgres mode: stop polling, flush queued audit events (in a thread: it may wait)
+            close = getattr(sink, "close", None)
+            if close is not None:
+                await asyncio.to_thread(close)
+            await asyncio.to_thread(reg.close)
 
     app = FastAPI(
         title="DPDP Gate", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None
@@ -159,8 +201,8 @@ def create_app(
 
     # ------------------------------------------------------------------ helpers
 
-    def authenticate(request: Request) -> tuple[AppRuntime, bool]:
-        """Returns (app, client_auth_is_gateway_key)."""
+    def gateway_key(request: Request) -> tuple[str, bool]:
+        """Returns (key, client_auth_is_gateway_key)."""
         key = request.headers.get("x-dpdpgate-key")
         via_auth = False
         if not key:
@@ -173,10 +215,29 @@ def create_app(
             raise GatewayError(
                 401, "authentication_error", "Missing DPDP Gate key (x-dpdpgate-key header)."
             )
+        return key, via_auth
+
+    async def authenticate(request: Request) -> tuple[AppRuntime, bool]:
+        """Returns (app, client_auth_is_gateway_key). In Postgres mode an unknown key triggers one
+        immediate reload, so a key created a moment ago works on its first request instead of
+        after the next poll."""
+        key, via_auth = gateway_key(request)
         rt = reg.lookup(key)
+        if rt is None and await reg.reload_soon(1.5):
+            rt = reg.lookup(key)
         if rt is None:
             raise GatewayError(401, "authentication_error", "Invalid DPDP Gate key.")
         return rt, via_auth
+
+    def admit(rt: AppRuntime, *, quota: bool = True) -> None:
+        """Tenant checks (Postgres mode). Rejected requests are neither audited nor counted."""
+        state = reg.admit(rt)
+        if state is Admission.TENANT_DISABLED:
+            raise GatewayError(403, "permission_error", TENANT_DISABLED_MESSAGE)
+        if quota and state is Admission.QUOTA_EXCEEDED:
+            raise GatewayError(
+                429, "rate_limit_error", QUOTA_MESSAGE, headers={"x-dpdpgate-quota": "exceeded"}
+            )
 
     async def read_body(request: Request) -> bytes:
         limit = settings.max_body_bytes
@@ -239,7 +300,7 @@ def create_app(
                     request_id=ctx.request_id,
                     tenant=tenant,
                     app=ctx.app.cfg.id,
-                    protocol=ctx.proto.name,
+                    protocol=ctx.protocol or ctx.proto.name,
                     model=ctx.model,
                     stream=ctx.stream,
                     decision=insp.action.value if insp else "error",
@@ -271,7 +332,8 @@ def create_app(
     async def handle(request: Request, proto: Proto, path: str) -> Response:
         ctx = Ctx(request_id=uuid.uuid4().hex, t0=time.perf_counter(), proto=proto)
         try:
-            rt, via_auth = authenticate(request)
+            rt, via_auth = await authenticate(request)
+            admit(rt)
             ctx.app = rt
             if not limiter.allow(rt.cfg.id, rt.cfg.rate_limit_rpm):
                 raise GatewayError(
@@ -320,7 +382,7 @@ def create_app(
                 _error_body(proto, e, ctx.request_id),
                 status_code=e.status,
                 media_type="application/json",
-                headers=resp_headers(None, ctx),
+                headers={**resp_headers(None, ctx), **e.headers},
             )
 
         is_sse = upstream.headers.get("content-type", "").startswith("text/event-stream")
@@ -416,7 +478,8 @@ def create_app(
     async def models(request: Request) -> Response:
         ctx = Ctx(request_id=uuid.uuid4().hex, t0=time.perf_counter(), proto=OpenAI)
         try:
-            rt, via_auth = authenticate(request)
+            rt, via_auth = await authenticate(request)
+            admit(rt, quota=False)  # listing models is not a request to the model: no quota
             up = rt.cfg.upstreams.get("openai")
             if up is None:
                 raise GatewayError(
@@ -431,6 +494,7 @@ def create_app(
                 _error_body(OpenAI, e, ctx.request_id),
                 status_code=e.status,
                 media_type="application/json",
+                headers=e.headers,
             )
         except UpstreamError as e:
             err = GatewayError(502, "api_error", f"Upstream response failed ({e.kind}).")
@@ -444,6 +508,79 @@ def create_app(
             status_code=r.status,
             media_type=r.headers.get("content-type"),
             headers=resp_headers(r, ctx),
+        )
+
+    @app.post("/v1/dpdpgate/inspect")
+    async def inspect_text(request: Request) -> Response:
+        """Dry run: the app's policy on {"text": ...}, no upstream call. Always 200 on success,
+        including a block decision. 'redacted' is the text the model would receive."""
+        ctx = Ctx(
+            request_id=uuid.uuid4().hex,
+            t0=time.perf_counter(),
+            proto=OpenAI,
+            protocol=INSPECT_PROTOCOL,
+        )
+        try:
+            rt, _ = await authenticate(request)
+            admit(rt)
+            ctx.app = rt
+            if not limiter.allow(rt.cfg.id, rt.cfg.rate_limit_rpm):
+                raise GatewayError(
+                    429, "rate_limit_error", "DPDP Gate rate limit exceeded for this app."
+                )
+            raw = await read_body(request)
+            try:
+                body = jsonio.loads(raw)
+            except jsonio.JSONDecodeError:
+                raise GatewayError(
+                    400, "invalid_request_error", "Body is not valid JSON."
+                ) from None
+            if not isinstance(body, dict) or not isinstance(body.get("text"), str):
+                raise GatewayError(
+                    400, "invalid_request_error", 'Body must be {"text": "..."} with a string.'
+                )
+            body = {"text": body["text"]}
+            try:
+                if rt.inspector.offload:
+                    insp = await asyncio.to_thread(rt.inspector.inspect, body, _inspect_walk)
+                else:
+                    insp = rt.inspector.inspect(body, _inspect_walk)
+            except DetectionRefused as e:
+                raise GatewayError(413, "request_too_large", str(e)) from None
+            ctx.inspection = insp
+            Inspector.apply(body, _inspect_walk, insp)  # same rewrite the proxy routes send
+            ctx.gateway_ms = (time.perf_counter() - ctx.t0) * 1000
+        except GatewayError as e:
+            audit(ctx, [], error=e.kind)
+            return Response(
+                _error_body(OpenAI, e, ctx.request_id),
+                status_code=e.status,
+                media_type="application/json",
+                headers={**resp_headers(None, ctx), **e.headers},
+            )
+        audit(ctx, [])
+        out = {
+            "request_id": ctx.request_id,
+            "decision": insp.action.value,
+            "redacted": body["text"],
+            "findings": [
+                {
+                    "rule_id": f.rule.rule_id,
+                    "category": f.rule.category,
+                    "action": f.action.value,
+                    "confidence": round(f.confidence, 3),
+                    "masked": mask(f.value),
+                    "start": f.start,
+                    "end": f.end,
+                }
+                for f in sorted(insp.findings, key=lambda f: f.start)
+            ],
+        }
+        return Response(
+            jsonio.dumps(out),
+            status_code=200,
+            media_type="application/json",
+            headers=resp_headers(None, ctx),
         )
 
     @app.get("/healthz")

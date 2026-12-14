@@ -34,6 +34,11 @@ ner = [
 litellm = [
     "litellm==1.108.24",
 ]
+# Postgres mode (DPDPGATE_DATABASE_URL): registry, audit and usage in Postgres. psycopg 3 with
+# its binary wheel (bundles libpq), so the image needs no system packages.
+postgres = [
+    "psycopg[binary]==3.3.10",
+]
 
 [project.scripts]
 dpdpgate = "dpdpgate.cli:main"

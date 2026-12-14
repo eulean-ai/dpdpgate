@@ -99,6 +99,8 @@ unless your app is coded to. Rate limits are counted per process today.
 | `DPDPGATE_EXTENSION_DIRS` | `[]` | JSON list of extension folders ([EXTENSIONS.md](EXTENSIONS.md)) |
 | `DPDPGATE_NER_MODEL_DIR` | - | name model folder; set in the `-ner` image ([NAMES.md](NAMES.md)) |
 | `DPDPGATE_NER_THREADS` / `DPDPGATE_NER_MAX_CHARS` | 2 / 20000 | name model CPU threads; longer messages get 413 |
+| `DPDPGATE_DATABASE_URL` | - | Postgres mode instead of a config file ([POSTGRES.md](POSTGRES.md)) |
+| `DPDPGATE_DB_POLL_SECONDS` | 2 | Postgres mode: how often config changes are picked up |
 | `WORKERS` / `PORT` | 1 / 8080 | uvicorn worker processes / port |
 
 ## Errors your app can get
@@ -107,8 +109,9 @@ unless your app is coded to. Rate limits are counted per process today.
 |---|---|
 | 401 | missing or wrong `x-dpdpgate-key` |
 | 403 `policy_violation` | a rule stopped the request; the body names the rule and JSON path |
+| 403 `permission_error` | Postgres mode: the organisation (tenant) is disabled |
 | 413 | body over `DPDPGATE_MAX_BODY_BYTES`, or a message too long for name detection |
-| 429 | app over its rate limit |
+| 429 | app over its rate limit; with header `x-dpdpgate-quota: exceeded`, the organisation's monthly request limit (Postgres mode) |
 | 502 / 504 | the model provider is unreachable / timed out |
 
 Errors use the same JSON shape as OpenAI or Anthropic, so SDKs raise their usual exceptions.
@@ -123,6 +126,8 @@ option is planned.
 
 ## Known limits
 
-Single node today: rate limits are per worker process and the config is read at start (restart
-to change). Postgres-backed config, hot reload and an admin UI are next
-([roadmap](ARCHITECTURE.md#8-v1-plan)).
+With a config file the config is read at start (restart to change). [Postgres
+mode](POSTGRES.md) reloads apps, keys and policies without a restart and shares audit and
+usage across replicas. Rate limits are per worker process in both. An admin UI is next
+([roadmap](ARCHITECTURE.md#8-v1-plan)). To test a policy without calling a model, use the
+[inspect API](INSPECT.md).

@@ -42,9 +42,10 @@ Apps and agents point their LLM base URL at DPDP Gate. For every request the gat
 | `proxy/protocols.py` | Where text lives per wire protocol (request walkers, response walkers, stream transformers) for OpenAI chat completions and Anthropic messages, including tool calls (JSON-escaped restore inside arguments). |
 | `proxy/sse.py` | Push-based SSE decoder/encoder; all events from one network read are forwarded as one write. |
 | `proxy/upstream.py` | aiohttp client (see 6.2 for why not httpx). Maps network failures to 502/504. |
-| `config.py` | Env settings + app registry (file, or inline YAML in `DPDPGATE_CONFIG_YAML`). Gateway keys stored as sha256; provider keys passthrough, Fernet-encrypted with `DPDPGATE_MASTER_KEY`, or from a named env var. File-backed in M1, Postgres in M2 behind the same `Registry` shape. |
-| `audit.py` | `AuditEvent` per request: tenant, app, protocol, model, decision, findings (rule, detector, category, action, confidence, path, HMAC, masked), response findings, upstream status, gateway ms, total ms. JSONL sink in M1. |
-| `app.py` | FastAPI routes: `POST /v1/chat/completions`, `POST /v1/messages`, `GET /v1/models`, `GET /healthz`. |
+| `config.py` | Env settings + app registry (file, or inline YAML in `DPDPGATE_CONFIG_YAML`). Gateway keys stored as sha256; provider keys passthrough, Fernet-encrypted with `DPDPGATE_MASTER_KEY`, or from a named env var. |
+| `store/` | Postgres mode (`DPDPGATE_DATABASE_URL`, extra `postgres`): `migrate.py` (numbered SQL files, `gw_schema_migrations`, advisory lock), `registry.py` (`PgRegistry`: same `lookup` as `Registry`, rebuilt off the request path when `gw_config_version` moves, atomic swap, bad rows skipped; tenant disabled + monthly quota via `admit`), `audit.py` (`PgAuditSink`: bounded queue, batch insert + `gw_usage` upsert from a thread). See [POSTGRES.md](POSTGRES.md). |
+| `audit.py` | `AuditEvent` per request: tenant, app, protocol, model, decision, findings (rule, detector, category, action, confidence, path, HMAC, masked), response findings, upstream status, gateway ms, total ms. JSONL sink (file modes) or `store.audit.PgAuditSink` (Postgres mode). |
+| `app.py` | FastAPI routes: `POST /v1/chat/completions`, `POST /v1/messages`, `GET /v1/models`, `POST /v1/dpdpgate/inspect` (dry run, [INSPECT.md](INSPECT.md)), `GET /healthz`. |
 
 ## 3. Detection
 
@@ -110,14 +111,15 @@ after the switch, one worker holds 1000 req/s at +0.3 ms p95. httpx remains a de
 - Production guide: [DEPLOY.md](DEPLOY.md).
 - Our demo instance (fake data only) runs on a PaaS from `.railway/railway.ts`; its config comes from
   `DPDPGATE_CONFIG_YAML` (hashes and env-var names only) and the provider key from an env var.
-- Scale-out: stateless except the in-process rate limiter (M2 moves it to Postgres/Redis).
+- Scale-out: in Postgres mode replicas share config, audit and the monthly quota through the
+  database ([POSTGRES.md](POSTGRES.md)); the per-app rate limiter is still per process.
 
 ## 8. v1 plan
 
 | milestone | scope | exit criteria |
 |---|---|---|
 | **M1 gateway core** (done) | OpenAI + Anthropic passthrough incl. streaming, deterministic Indian detectors + secrets, packs, policy overrides, tokenise/restore (incl. streaming + tool args), redact, block, audit JSONL, Docker, bench | 105 tests green incl. control tests and real-SDK e2e; p95 added < 50 ms |
-| **M2 control plane** | Postgres (tenants, users, apps, gateway keys, encrypted provider keys, policies, audit), Alembic migrations, admin API, policy hot reload, shared rate limit, audit export CSV + PDF evidence report per date range, fail-closed audit option | export reproduces a date range exactly; policy edit takes effect without restart |
+| **M2 control plane** (Postgres mode done) | Done: Postgres mode in the gateway (gw_* tables for tenants, apps, gateway keys, encrypted provider keys, policies, audit, monthly usage; plain SQL migrations under an advisory lock; hot reload by polling a config version; tenant disable and monthly quota; batched audit sink), `POST /v1/dpdpgate/inspect`. The hosted product's control plane (users, admin API, UI) writes the gw_* tables. Open: shared rate limit, audit export CSV + PDF evidence report, fail-closed audit option | policy edit takes effect without restart (done, tested against Postgres); export reproduces a date range exactly |
 | **M3 web UI** | React + Vite + TS: login (multi-tenant, roles), playground (paste fake PII, see redaction live, streaming), policy editor, audit dashboard, API key management | playwright e2e for each screen |
 | **M4 ML detectors** (names done) | names/addresses NER on CPU (candidates: GLiNER small/multi, ai4bharat IndicNER, spaCy); build a synthetic Indian-name eval set (Hindi, Tamil, Bengali, Punjabi, Marathi names in English and native script); prompt-injection classifier on CPU (candidates: Prompt-Guard class, deberta-v3 injection models) via ONNX; document precision/recall and latency | published accuracy table; ML path p95 budget defined and met |
 | **M5 demo + hardening** | Railway demo, provider matrix (Azure OpenAI deployments, Gemini OpenAI endpoint, Bedrock SigV4, vLLM, Ollama), self-host guide, threat model, load test on a Linux host | demo URL live; every provider in the matrix tested |
@@ -140,6 +142,10 @@ customer's cloud (BYOC), enterprise license + support SLA. Contributions under D
 - OpenAI Responses API and legacy completions not proxied yet; Bedrock needs SigV4 (M5).
 - Placeholders rely on the model copying `[LABEL_n]` verbatim; models do this reliably in practice, but
   paraphrased placeholders are not restored. M2 option: a short system hint telling the model to keep them.
-- Audit sink is a local JSONL file with a synchronous write per request.
+- File modes: audit sink is a local JSONL file with a synchronous write per request. Postgres
+  mode: audit is asynchronous and drops events (counted, logged) if the database is down long
+  enough to fill its 10,000-event queue; no fail-closed option yet.
+- Postgres mode: the per-app rate limit is per process; the monthly quota sees other replicas'
+  requests one poll later, so a tenant can exceed it slightly.
 - Name detection: romanised names only (native scripts not yet); about 0.4 ms per word on 4 CPU threads,
   so very long prompts (RAG) add hundreds of ms. See [NAMES.md](NAMES.md).

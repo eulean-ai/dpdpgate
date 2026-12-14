@@ -17,6 +17,16 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    services:
+      # Postgres mode integration tests (tests/test_postgres.py). Throwaway CI database.
+      postgres:
+        image: postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s --health-timeout 5s --health-retries 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -27,7 +37,13 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
-      - run: uv run pytest -q
+      - name: tests, including Postgres mode against the service container
+        env:
+          DPDPGATE_TEST_DATABASE_URL: postgresql://postgres:ci-only@127.0.0.1:5432/postgres
+        run: |
+          set -o pipefail
+          uv run pytest -q -rs | tee "$RUNNER_TEMP/pytest.log"
+          ! grep -q "SKIPPED.*DPDPGATE_TEST_DATABASE_URL" "$RUNNER_TEMP/pytest.log"
       - name: example extensions load and pass their examples
         run: uv run dpdpgate ext test ../examples/extensions
 

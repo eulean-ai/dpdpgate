@@ -27,6 +27,9 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8080)
     serve.add_argument("--workers", type=int, default=1)
+    db = sub.add_parser("db", help="Postgres mode: manage the gw_* schema")
+    dbs = db.add_subparsers(dest="db_cmd", required=True)
+    dbs.add_parser("migrate", help="apply pending migrations (uses DPDPGATE_DATABASE_URL)")
     add_ext_parser(sub)
     add_scanlogs_parser(sub)
     models = sub.add_parser("models", help="fetch or verify the pinned ML model (name detection)")
@@ -52,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
             f"Set DPDPGATE_NER_MODEL_DIR={a.dir} and add pack 'names' to a policy."
         )
         return 0
+
+    if a.cmd == "db":
+        return _db(a.db_cmd)
 
     if a.cmd in ("ext", "scan", "scan-logs"):
         return int(a.fn(a))
@@ -88,6 +94,39 @@ def main(argv: list[str] | None = None) -> int:
             access_log=False,
             server_header=False,
         )
+    return 0
+
+
+def _db(cmd: str) -> int:
+    import os
+
+    from .store import MISSING_DRIVER
+
+    url = os.environ.get("DPDPGATE_DATABASE_URL", "").strip()
+    if not url:
+        print("DPDPGATE_DATABASE_URL not set", file=sys.stderr)
+        return 2
+    try:
+        from .store.migrate import migrate
+    except ImportError:
+        print(MISSING_DRIVER, file=sys.stderr)
+        return 2
+    import psycopg
+
+    assert cmd == "migrate"
+    try:
+        applied = migrate(url)
+    except psycopg.OperationalError as e:
+        # libpq connection errors name host, port and user, never the password.
+        print(f"migrate failed: {str(e).strip().splitlines()[0]}", file=sys.stderr)
+        return 1
+    except psycopg.Error as e:
+        print(f"migrate failed: {type(e).__name__} (sqlstate {e.sqlstate})", file=sys.stderr)
+        return 1
+    if applied:
+        print("applied migrations: " + ", ".join(f"{v:04d}" for v in applied))
+    else:
+        print("database schema is up to date")
     return 0
 
 

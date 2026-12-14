@@ -1,4 +1,4 @@
-"""Settings (env) and app registry (file-backed in M1; Postgres-backed in M2).
+"""Settings (env) and app registry (file or inline YAML here; Postgres in dpdpgate.store).
 
 Secrets never live in the config file in plaintext:
   - gateway API keys are stored as sha256 (keys are 256-bit random, so a plain hash is safe)
@@ -13,6 +13,7 @@ import os
 import secrets
 from collections.abc import Mapping
 from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 from typing import Literal
 
@@ -56,12 +57,23 @@ class Settings(BaseSettings):
     rate_limit_rpm: int = 600  # per app, default if app sets none
     upstream_connect_timeout_s: float = 10.0
     upstream_read_timeout_s: float = 600.0
+    # Postgres mode: registry, audit and usage in the database (docs/POSTGRES.md). Needs the
+    # postgres extra. Replaces the config file; cannot be combined with quickstart/config_yaml.
+    database_url: SecretStr | None = None
+    db_poll_seconds: float = Field(default=2.0, gt=0, le=3600)  # config_version poll interval
 
     @field_validator("audit_hmac_key")
     @classmethod
     def _long_enough(cls, v: SecretStr | None) -> SecretStr | None:
         if v is not None and len(v.get_secret_value()) < 32:
             raise ValueError("audit_hmac_key must be at least 32 chars")
+        return v
+
+    @field_validator("database_url")
+    @classmethod
+    def _pg_url(cls, v: SecretStr | None) -> SecretStr | None:
+        if v is not None and not v.get_secret_value().startswith(("postgresql://", "postgres://")):
+            raise ValueError("database_url must start with postgresql:// or postgres://")
         return v
 
     @field_validator("quickstart_key")
@@ -77,6 +89,10 @@ class Settings(BaseSettings):
     def _modes(self) -> Settings:
         if self.quickstart and self.config_yaml:
             raise ValueError("quickstart and config_yaml are both set; use one")
+        if self.database_url is not None and (self.quickstart or self.config_yaml):
+            raise ValueError(
+                "database_url cannot be combined with quickstart or config_yaml; use one"
+            )
         if not self.quickstart and self.audit_hmac_key is None:
             raise ValueError("DPDPGATE_AUDIT_HMAC_KEY is required (or set DPDPGATE_QUICKSTART=1)")
         return self
@@ -139,6 +155,14 @@ class AppRuntime:
     inspector: Inspector
 
 
+class Admission(StrEnum):
+    """Whether an authenticated app may make a request now (tenant state, Postgres mode)."""
+
+    OK = "ok"
+    TENANT_DISABLED = "tenant_disabled"
+    QUOTA_EXCEEDED = "quota_exceeded"
+
+
 class Registry:
     def __init__(
         self,
@@ -155,24 +179,45 @@ class Registry:
         for app in cfg.apps:
             if app.key_sha256 in self._by_hash:
                 raise ValueError(f"duplicate gateway key for app {app.id}")
-            for kind, up in app.upstreams.items():
-                if up.key_mode == "stored":
-                    if not up.key_enc or self._fernet is None:
-                        raise ValueError(
-                            f"app {app.id}/{kind}: stored key needs key_enc + master_key"
-                        )
-                    self._fernet.decrypt(up.key_enc.encode())  # fail fast on bad token
-                elif up.key_mode == "env":
-                    assert up.key_env is not None
-                    val = env.get(up.key_env, "").strip()
-                    if not val:  # fail fast: a missing key must not surface as upstream 401s
-                        raise ValueError(f"app {app.id}/{kind}: env var {up.key_env} is not set")
-                    self._env_keys[up.key_env] = val
-            compiled = compile_policy(app.policy, catalog)
-            self._by_hash[app.key_sha256] = AppRuntime(app, compiled, Inspector(compiled))
+            self._by_hash[app.key_sha256] = self.build_runtime(app, env)
+
+    def build_runtime(
+        self, app: AppConfig, env: Mapping[str, str] | None, allow_env: bool = True
+    ) -> AppRuntime:
+        """Checks the app's upstream keys and compiles its policy. Raises ValueError (or
+        cryptography.fernet.InvalidToken) on a bad app; messages never contain key material."""
+        for kind, up in app.upstreams.items():
+            if up.key_mode == "stored":
+                if not up.key_enc or self._fernet is None:
+                    raise ValueError(f"app {app.id}/{kind}: stored key needs key_enc + master_key")
+                self._fernet.decrypt(up.key_enc.encode())  # fail fast on bad token
+            elif up.key_mode == "env":
+                if not allow_env or env is None:
+                    raise ValueError(f"app {app.id}/{kind}: key_mode env is not allowed here")
+                assert up.key_env is not None
+                val = env.get(up.key_env, "").strip()
+                if not val:  # fail fast: a missing key must not surface as upstream 401s
+                    raise ValueError(f"app {app.id}/{kind}: env var {up.key_env} is not set")
+                self._env_keys[up.key_env] = val
+        compiled = compile_policy(app.policy, self.catalog)
+        return AppRuntime(app, compiled, Inspector(compiled))
 
     def lookup(self, gateway_key: str) -> AppRuntime | None:
         return self._by_hash.get(hash_key(gateway_key))
+
+    def admit(self, rt: AppRuntime) -> Admission:
+        """File-backed apps have no tenant state: always OK. Postgres mode overrides this."""
+        return Admission.OK
+
+    async def reload_soon(self, timeout_s: float) -> bool:
+        """Ask for an immediate reload of the app list and wait for it (Postgres mode).
+
+        Returns True if a reload finished in time. File-backed registries never change: False.
+        """
+        return False
+
+    def close(self) -> None:
+        """Stop background work (Postgres mode). Nothing to do for a file-backed registry."""
 
     def upstream_key(self, up: UpstreamConfig) -> str:
         if up.key_mode == "env":
@@ -183,14 +228,19 @@ class Registry:
 
     @classmethod
     def from_settings(cls, s: Settings) -> Registry:
-        ner = (
-            NerOptions(s.ner_model_dir, s.ner_threads, s.ner_max_chars) if s.ner_model_dir else None
-        )
-        catalog = load_catalog(s.extension_dirs, ner)
+        catalog = settings_catalog(s)
+        if s.database_url is not None:
+            raise ValueError("Postgres mode: use dpdpgate.store.open_postgres(settings)")
         if s.quickstart:
             return cls(quickstart_config(s, catalog), catalog, s.master_key)
         raw = yaml.safe_load(s.config_yaml or s.config_path.read_text(encoding="utf-8"))
         return cls(GatewayConfig.model_validate(raw), catalog, s.master_key)
+
+
+def settings_catalog(s: Settings) -> Catalog:
+    """Packs and detectors: built-ins, extensions, and names if a model folder is set."""
+    ner = NerOptions(s.ner_model_dir, s.ner_threads, s.ner_max_chars) if s.ner_model_dir else None
+    return load_catalog(s.extension_dirs, ner)
 
 
 def quickstart_config(s: Settings, catalog: Catalog) -> GatewayConfig:

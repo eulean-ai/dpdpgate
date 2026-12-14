@@ -154,6 +154,10 @@ policy:
     dpdp.ifsc: { enabled: false }
 ```
 
+To see what a policy does to a text without calling a model, send it to
+`POST /v1/dpdpgate/inspect` ([INSPECT.md](docs/INSPECT.md)). Apps and policies can also live in
+Postgres and change without a restart ([POSTGRES.md](docs/POSTGRES.md)).
+
 ## What a stopped request looks like
 
 ```json
@@ -208,7 +212,8 @@ This is v0.1: new, and not yet reviewed by a third party. Know what passes throu
 - **Compliance:** the rest of each prompt still goes to your model provider, possibly abroad.
   Consent, purpose limits, cross-border transfer (DPDP Act section 16) and sector rules such as
   RBI's outsourcing and data-localisation directions remain your responsibility.
-- **Operations:** single node, config read at start, no admin UI; if the audit log cannot be
+- **Operations:** no admin UI; with a config file, config is read at start (use
+  [Postgres mode](docs/POSTGRES.md) to reload without restart). If the audit log cannot be
   written the request still completes (logged as an error). Roadmap in
   [ARCHITECTURE.md](docs/ARCHITECTURE.md#8-v1-plan).
 
@@ -216,7 +221,7 @@ This is v0.1: new, and not yet reviewed by a third party. Know what passes throu
 
 | | |
 |---|---|
-| **Self-host** (free) | In your own network; personal data never touches us. [DEPLOY.md](docs/DEPLOY.md) |
+| **Self-host** (free) | In your own network; personal data never touches us. [DEPLOY.md](docs/DEPLOY.md); apps, policies and audit in your Postgres: [POSTGRES.md](docs/POSTGRES.md) |
 | **Cloud** (waitlist) | Hosted by Eulean AI in an Indian region. [Join](mailto:contact@euleanai.com?subject=DPDP%20Gate%20cloud%20waitlist) |
 | **Managed in your network** | We run and support it in your cloud account, with an SLA. [Talk to us](mailto:contact@euleanai.com?subject=DPDP%20Gate%20managed%20deployment) |
 
